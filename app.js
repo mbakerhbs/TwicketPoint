@@ -10,7 +10,7 @@ const IMG = n => `img/${n}.jpg`;
 const today = new Date(); today.setHours(0,0,0,0);
 const mail = (to, subject, body) => `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 const MAILNOTE = `<p class="note">This opens an email to ${S.contact_email} in your own mail app. Press send to submit, and you'll keep a copy in your Sent folder.</p>`;
-const VA = 'the TwicketPoint virtual administrator';
+const VA = 'Michael Twicket';
 
 const pages = [
   ['home','Home'],['schedule','Summer schedule'],['calendar','Calendar'],['projects','Projects'],['visit','Visitor guide'],
@@ -87,6 +87,19 @@ home: () => `
   <h1>Twicket Point</h1>
   <p>Our family's place on Barton's Island, Vinalhaven, since Mitchell and Barbara Gratwick. Five branches, one point, every summer.</p>
 </div></section>
+<section class="band story"><div class="wrap split">
+  <div class="telegram" aria-label="The 1935 telegram">
+    <div class="tg-head">TELEGRAM · 1935</div>
+    <div class="tg-body">MR AND MRS MICHAEL TWICKET</div>
+    <div class="tg-foot">From Bill and H</div>
+  </div>
+  <div>
+    <h2>Why "Twicket"?</h2>
+    <p>In 1935 Mitchell ("Pin") Gratwick's brother Bill and his wife H sent Mitchell and Barbara a telegram. Somewhere along the wire, Mr. and Mrs. Mitchell Gratwick became <b>Mr. and Mrs. Michael Twicket</b>.</p>
+    <p>The name stuck. Mitchell and Barbara's place on Barton's Island became Twicket, and the point became Twicket Point. Today Michael Twicket is also the name of our virtual assistant, who answers <a href="mailto:${S.contact_email}">${S.contact_email}</a>.</p>
+    <p><a href="#about">Where the family comes from</a></p>
+  </div>
+</div></section>
 <section class="band"><div class="wrap split">
   <div>
     <h2>Coming up</h2>
@@ -102,7 +115,7 @@ home: () => `
   <img class="photo" src="${IMG('boathouse')}" alt="Sunset reflected in the boathouse windows">
   <div>
     <h2>Run by the family, for the family</h2>
-    <p>Five branch managers look after Twicket Point. Requests, bills, reminders and meeting notes go through the TwicketPoint virtual administrator. Email <a href="mailto:${S.contact_email}">${S.contact_email}</a>.</p>
+    <p>Five branch managers look after Twicket Point. Requests, bills, reminders and meeting notes go through Michael Twicket, our virtual assistant. Email <a href="mailto:${S.contact_email}">${S.contact_email}</a>.</p>
     <div class="chips">${D.officers.map(o => `<span class="tag">${esc(o.name)}: ${esc(o.role)}</span>`).join('')}</div>
     <p><a href="#about">Family tree and bylaws</a> · <a href="#projects">Projects</a></p>
   </div>
@@ -187,7 +200,8 @@ ${head('Calendar', 'Meetings, bills, deadlines and the season.', 'rays')}
   </div>
 </div></section>
 <section class="band"><div class="wrap">
-  <h2>How the virtual administrator works</h2>
+  <h2>How Michael Twicket works</h2>
+  <p>Michael Twicket is our virtual assistant: an AI that reads and sends the property's email, with the chair approving what goes out.</p>
   <div class="grid">
     <div class="card"><h3>Reading mail</h3><p>It checks ${S.contact_email} about 8 am and 5 pm Eastern: week requests, agenda items, project updates and file requests.</p></div>
     <div class="card"><h3>Sending</h3><p>For now, the chair approves every email and every change before it goes out, so replies usually follow within a day.</p></div>
@@ -334,6 +348,32 @@ ${head('Family and bylaws', 'Five branches, one place, and the rules we keep it 
     <div class="kids">${[['Harry','Philip'],['Katharine','Malcolm'],['Joel','Joel'],['Geoff','Geoff'],['Jane','Nell']].map(([n,m]) => `<div class="person"><div class="face">${n[0]}</div><b>${n}</b><span class="note">Branch manager: ${m}</span></div>`).join('')}</div>
     <p class="note">Portraits to come.</p>
   </div>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2>Where we come from</h2>
+  <p>Twicket Point joins two families: the Gratwicks of Buffalo and the Burnetts of Boston, who reach back to the founder of the New York Times.</p>
+  <div class="lines">
+    <div class="line">
+      <h3>Mitchell's side: the Gratwicks</h3>
+      <ol class="gen">
+        <li><b>Edward H. Gratwick</b> and <b>Ann Goffe</b><span>Came from England in 1830; Edward was a merchant in Albany.</span></li>
+        <li><b>William Henry Gratwick</b> (1839–1899) and <b>Martha Weare</b> (1839–1916)<span>Albany lumber merchant who moved to Buffalo in 1877 and built Gratwick, Smith &amp; Fryer into one of the country's largest lumber firms, with lake ships of its own. Their house at 776 Delaware Avenue was H. H. Richardson's last commission. After he died of cancer, Martha funded the Gratwick Research Laboratory, a beginning of Roswell Park.</span></li>
+        <li><b>William H. "Harry" Gratwick Jr.</b> (1870–1934) and <b>Emilie Mitchell</b><span>Ran the family lumber business and built Linwood, the summer place in Pavilion, N.Y. Emilie's father, the Rev. Dr. S. S. Mitchell, was pastor of Buffalo's First Presbyterian Church; Mitchell carried the family name.</span></li>
+        <li><b>Mitchell "Pin" Gratwick</b> (1900–1982)<span>Brother of Roger, Theresa and Bill (W. H. Gratwick III), who grew tree peonies at Linwood with his wife Harriet, the "H" of the telegram.</span></li>
+      </ol>
+    </div>
+    <div class="line">
+      <h3>Barbara's side: the Burnetts, Masons and Raymonds</h3>
+      <ol class="gen">
+        <li><b>Joseph Burnett</b> (1820–1894) and <b>Josephine Cutter</b><span>Boston pharmacist who mixed the ether for the first public surgery under anesthesia in 1846, then made the first vanilla extract sold commercially in America. Founded St. Mark's School and Deerfoot Farm in Southborough. Twelve children.</span></li>
+        <li><b>Edward Burnett</b> (1849–1925), Joseph's eldest<span>Harvard 1871; congressman from Massachusetts, 1887–89; farm manager and farm architect for great estates; one of the originators of the Boston terrier. His first wife was Mabel Lowell, daughter of the poet James Russell Lowell.</span></li>
+        <li><b>Henry Jarvis Raymond</b> (1820–1869)<span>Founded the New York Times on September 18, 1851, edited it until he died, and helped found the Republican Party. The Times marked its 175th anniversary in 2026.</span></li>
+        <li><b>Ethel Mason Burnett</b> (born 1874), Edward's second wife<span>Daughter of Earl Philip Mason and Mary Elizabeth Raymond (1849–1897), and so Henry Raymond's granddaughter.</span></li>
+        <li><b>Barbara Burnett Gratwick</b>, "Granny"<span>Daughter of Edward and Ethel. Married Mitchell Gratwick; Granny's cabin is named for her.</span></li>
+      </ol>
+    </div>
+  </div>
+  <p class="note">Compiled from family accounts, Buffalo Architecture and History (Gratwicks in Buffalo), the Southborough Historical Society, and published biographies of Edward Burnett and Henry J. Raymond. Corrections welcome at ${S.contact_email}.</p>
 </div></section>
 <section class="band alt"><div class="wrap split">
   <div>

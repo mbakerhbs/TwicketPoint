@@ -1,5 +1,5 @@
 // Twicket Point site data. Kept in this repository and updated by the
-// TwicketPoint virtual administrator (with the chair's approval) from the
+// virtual assistant, Michael Twicket (with the chair's approval) from the
 // "Twicket Data" sheet, meeting notes and email. Nothing private goes here:
 // no codes, Wi-Fi, street address, bills, account numbers or family phone numbers.
 window.TP = {
