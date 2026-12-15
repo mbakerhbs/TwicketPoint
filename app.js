@@ -4,31 +4,86 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const pd = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d || 1); };
 const fmt = (d, o) => d.toLocaleDateString('en-US', o);
 const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const money = n => '$' + Number(n).toLocaleString('en-US');
 const IMG = n => `img/${n}.jpg`;
 const today = new Date(); today.setHours(0,0,0,0);
 const mail = (to, subject, body) => `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+const MAILNOTE = `<p class="note">This opens an email to ${S.contact_email} in your own mail app. Press send to submit, and you'll keep a copy in your Sent folder.</p>`;
+const VA = 'the TwicketPoint virtual administrator';
 
 const pages = [
-  ['home','Home'],['schedule','Summer schedule'],['calendar','Calendar'],['visit','Visitor guide'],
-  ['island','Island guide'],['projects','Projects'],['contacts','Contacts'],['about','Family and bylaws'],['access','Files access']
+  ['home','Home'],['schedule','Summer schedule'],['calendar','Calendar'],['projects','Projects'],['visit','Visitor guide'],
+  ['island','Island guide'],['contacts','Contacts'],['about','Family and bylaws'],['access','Files']
 ];
+const state = { year: S.season_year, schedView: 'list', calView: 'list', islandTab: 'Getting here' };
 
 const head = (title, sub, img) => `<section class="pagehead" style="background-image:url(${IMG(img)})"><div class="wrap"><h1>${title}</h1><p>${sub}</p></div></section>`;
+const toggle = (key, cur) => `<div class="seg" role="group" aria-label="View">${[['list','List'],['cal','Calendar']].map(([v,l]) => `<button type="button" data-${key}="${v}" aria-pressed="${cur===v}">${l}</button>`).join('')}</div>`;
 
-// Season weeks
-const weeks = Array.from({length: S.season_weeks}, (_, i) => addDays(pd(S.season_first_saturday), 7*i));
-const units = { twicket: 'Twicket and Rockhouse', grannys: "Granny's and the Motel" };
-const cell = (w, u) => {
-  const key = fmt(w, {year:'numeric'}) + '-' + String(w.getMonth()+1).padStart(2,'0') + '-' + String(w.getDate()).padStart(2,'0');
-  const b = D.schedule.find(r => r.week === key && (r.unit === u || r.unit === 'whole'));
-  return b ? `<td class="booked">${esc(b.who)}</td>` : `<td class="open">Open</td>`;
+// ---------- Summer schedule ----------
+const units = { t: 'Twicket, Rockhouse and Brown Wolf', g: "Granny's and the Motel" };
+const season = y => {
+  if (y !== S.season_year) return D.seasons[y] || [];
+  const booked = D.seasons[y] || [];
+  return Array.from({length: S.season_weeks}, (_, i) => {
+    const s = addDays(pd(S.season_first_saturday), 7*i), k = iso(s);
+    return booked.find(b => b.s === k) || { s: k, e: iso(addDays(s, 7)), t: '', g: '' };
+  });
 };
-const range = w => `${fmt(w,{month:'short',day:'numeric'})} to ${fmt(addDays(w,7),{month:'short',day:'numeric'})}`;
+const range = w => `${fmt(pd(w.s),{month:'short',day:'numeric'})} to ${fmt(pd(w.e),{month:'short',day:'numeric'})}`;
+const cellOf = (w, u) => w[u] ? `<td class="booked${w.r ? ' renter' : ''}">${esc(w[u])}${w.r ? ' <small>(rental)</small>' : ''}</td>` : `<td class="open">Open</td>`;
 
+function monthGrid(y, m, startDow, dayHtml, rowExtra) {
+  const first = new Date(y, m, 1), last = new Date(y, m + 1, 0);
+  let d = addDays(first, -((first.getDay() - startDow + 7) % 7));
+  const names = Array.from({length:7}, (_, i) => fmt(addDays(new Date(2023,0,1+((startDow+i)%7)),0),{weekday:'short'}).slice(0,2));
+  let rows = '';
+  while (d <= last) {
+    const days = Array.from({length:7}, (_, i) => addDays(d, i));
+    rows += `<div class="mrow">${days.map(x => `<div class="mday${x.getMonth()!==m?' out':''}${+x===+today?' now':''}">${x.getMonth()===m ? dayHtml(x) : ''}</div>`).join('')}${rowExtra ? rowExtra(days, m) : ''}</div>`;
+    d = addDays(d, 7);
+  }
+  return `<div class="month"><h3>${fmt(first,{month:'long',year:'numeric'})}</h3><div class="mhead">${names.map(n=>`<span>${n}</span>`).join('')}</div>${rows}</div>`;
+}
+
+function seasonCalendar(weeks) {
+  if (!weeks.length) return '<p class="note">No weeks recorded.</p>';
+  const who = (x, u) => weeks.find(w => pd(w.s) <= x && x < pd(w.e));
+  const bars = (days, m) => ['t','g'].map(u => {
+    let html = '', i = 0;
+    while (i < 7) {
+      const w = days[i].getMonth() === m ? who(days[i], u) : null; let j = i + 1;
+      while (j < 7 && days[j].getMonth() === m && (days[j].getMonth() === m ? who(days[j], u) : null) === w) j++;
+      if (w && w[u]) html += `<div class="bar ${u}${w.r?' r':''}" style="grid-column:${i+1}/${j+1}" title="${esc(units[u])}: ${esc(w[u])}">${esc(w[u])}</div>`;
+      i = j;
+    }
+    return `<div class="bars">${html}</div>`;
+  }).join('');
+  const months = [...new Set(weeks.flatMap(w => [pd(w.s).getMonth(), addDays(pd(w.e),-1).getMonth()]))].sort((a,b)=>a-b);
+  const y = pd(weeks[0].s).getFullYear();
+  return `<div class="legend"><span><i class="sw t"></i>${units.t}</span><span><i class="sw g"></i>${units.g}</span><span><i class="sw r"></i>Rental</span></div>
+    <div class="months">${months.map(m => monthGrid(y, m, 6, x => `<span>${x.getDate()}</span>`, bars)).join('')}</div>`;
+}
+
+// ---------- Org calendar ----------
 const kindColor = { meeting: 'var(--sun)', money: '#3d7ea6', schedule: 'var(--ok)', work: '#8a7d6b' };
 const evRow = e => { const d = pd(e.date); return `<div class="ev"><b>${fmt(d,{month:'short',day:'numeric'})}<small>${fmt(d,{weekday:'short', year:'numeric'})}</small></b><div><span class="dot" style="background:${kindColor[e.kind]}"></span>${esc(e.title)}${e.time ? ` <small>${esc(e.time)}</small>` : ''}</div></div>`; };
 const upcoming = D.events.filter(e => pd(e.date) >= today);
+const nextMeeting = upcoming.find(e => e.kind === 'meeting');
+function eventsCalendar() {
+  const ms = [...new Set(upcoming.map(e => e.date.slice(0,7)))];
+  return `<div class="months">${ms.map(k => { const [y, m] = k.split('-').map(Number);
+    const evs = upcoming.filter(e => e.date.startsWith(k));
+    return `<div>${monthGrid(y, m-1, 0, x => `<span>${x.getDate()}</span>${evs.filter(e => e.date === iso(x)).map(e => `<i class="edot" style="background:${kindColor[e.kind]}" title="${esc(e.title)}"></i>`).join('')}`)}
+      <ul class="mlist">${evs.map(e => `<li><span class="dot" style="background:${kindColor[e.kind]}"></span><b>${pd(e.date).getDate()}</b> ${esc(e.title)}${e.time ? ` <small class="note">${esc(e.time)}</small>` : ''}</li>`).join('')}</ul></div>`; }).join('')}</div>`;
+}
+
+// ---------- Projects ----------
+const PRI = [['High','This season'],['Medium','Next year or two'],['Low','Set aside for now'],['Someday','Someday']];
+const projTable = list => `<div class="scroll"><table class="stack"><thead><tr><th>Project</th><th>Who</th><th>Status</th><th>Area</th><th>Notes</th></tr></thead><tbody>
+  ${list.map(p => `<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.owner)}</td><td><span class="tag${p.status==='In progress'?' sun':''}">${esc(p.status)}</span></td><td>${esc(p.area)}</td><td>${esc(p.notes)}</td></tr>`).join('')}
+</tbody></table></div>`;
 
 const views = {
 home: () => `
@@ -43,7 +98,7 @@ home: () => `
     <p><a href="#calendar">Full calendar</a></p>
   </div>
   <div class="grid">
-    <div class="card"><h3>Book a week</h3><p>Saturday to Saturday, ${range(weeks[0]).split(' to ')[0]} to ${fmt(addDays(weeks.at(-1),7),{month:'short',day:'numeric'})}. Whole point ${money(S.rate_whole)}, half ${money(S.rate_half)}, cleaning included.</p><a class="btn" href="#schedule">See open weeks</a></div>
+    <div class="card"><h3>Book a week</h3><p>Saturday to Saturday, ${fmt(pd(S.season_first_saturday),{month:'short',day:'numeric'})} to ${fmt(addDays(pd(S.season_first_saturday),7*S.season_weeks),{month:'short',day:'numeric'})}. Whole point ${money(S.rate_whole)}, half ${money(S.rate_half)}, cleaning included.</p><a class="btn" href="#schedule">See open weeks</a></div>
     <div class="card"><h3>Heading up?</h3><p>Ferry, arrival, house rules and closing-up steps, all in one place.</p><a class="btn ghost" href="#visit">Visitor guide</a></div>
   </div>
 </div></section>
@@ -51,72 +106,139 @@ home: () => `
   <img class="photo" src="${IMG('boathouse')}" alt="Sunset reflected in the boathouse windows">
   <div>
     <h2>Run by the family, for the family</h2>
-    <p>Five branch managers look after Twicket Point. Requests, bills, reminders and meeting notes go through our virtual administrator, Mitchell Twicket, at <a href="mailto:${S.contact_email}">${S.contact_email}</a>.</p>
+    <p>Five branch managers look after Twicket Point. Requests, bills, reminders and meeting notes go through the TwicketPoint virtual administrator. Email <a href="mailto:${S.contact_email}">${S.contact_email}</a>.</p>
     <div class="chips">${D.officers.map(o => `<span class="tag">${esc(o.name)}: ${esc(o.role)}</span>`).join('')}</div>
-    <p><a href="#about">Family tree and bylaws</a> · <a href="#projects">This year's projects</a></p>
+    <p><a href="#about">Family tree and bylaws</a> · <a href="#projects">Projects</a></p>
   </div>
 </div></section>`,
 
-schedule: () => `
-${head(`Summer ${S.season_year}`, 'Saturday to Saturday. Book the whole point or one half.', 'boats')}
-<section class="band"><div class="wrap split">
+schedule: () => {
+  const y = state.year, weeks = season(y), years = Object.keys(D.seasons).map(Number).sort((a,b)=>b-a);
+  return `
+${head(`Summer schedule`, 'Saturday to Saturday. Book the whole point or one half.', 'boats')}
+<section class="band"><div class="wrap">
+  <div class="row" style="justify-content:space-between">
+    <div class="tabs" role="tablist">${years.map(v => `<button type="button" role="tab" data-year="${v}" aria-selected="${v===y}">${v}</button>`).join('')}</div>
+    ${toggle('sv', state.schedView)}
+  </div>
+  <h2 style="margin-top:20px">Summer ${y}${y < S.season_year ? ' <small class="note">(past season)</small>' : ''}</h2>
+  ${y === S.season_year && !weeks.some(w => w.t || w.g) ? `<p class="note">All weeks are open. Requests open ${fmt(pd(S.requests_open),{month:'long',day:'numeric'})}; confirmed bookings appear here.</p>` : ''}
+  ${state.schedView === 'list'
+    ? `<div class="scroll"><table class="weeks"><thead><tr><th>Week</th><th>${units.t}</th><th>${units.g}</th></tr></thead><tbody>
+      ${weeks.map(w => `<tr><td>${range(w)}</td>${cellOf(w,'t')}${cellOf(w,'g')}</tr>`).join('')}
+      </tbody></table></div>`
+    : seasonCalendar(weeks)}
+  <p class="note">The Boathouse is shared by everyone on the point and by the satellite households, whichever half you book.</p>
+</div></section>
+<section class="band alt"><div class="wrap split">
   <div>
     <h2>Rates</h2>
     <div class="grid">
       <div class="card"><div class="big">${money(S.rate_whole)}</div><p>Whole point, per week</p></div>
-      <div class="card"><div class="big">${money(S.rate_half)}</div><p>Half: Twicket and Rockhouse, or Granny's and the Motel</p></div>
+      <div class="card"><div class="big">${money(S.rate_half)}</div><p>Half: ${units.t}, or ${units.g}</p></div>
     </div>
     <p class="note">Rates include cleaning. Bills go out ${fmt(pd(S.bills_sent),{month:'long',day:'numeric'})}; payment is due ${fmt(pd(S.fees_due),{month:'long',day:'numeric'})}, to Joel. Arrive after ${S.arrival}, leave by ${S.departure}.</p>
-    <h3>How weeks are assigned</h3>
+  </div>
+  <div>
+    <h2>How weeks are assigned</h2>
     <ol class="steps">
-      <li>Requests open ${fmt(pd(S.requests_open),{month:'long',day:'numeric'})}: reply to Mitchell's email, write to Nell, or use the form below.</li>
-      <li>If two branches want the same half for the same week, we first suggest sharing it.</li>
-      <li>If sharing doesn't work, this year's branch order breaks the tie: ${S.rotation_2027.join(', ')}. The order shifts by one each year.</li>
+      <li>Requests open ${fmt(pd(S.requests_open),{month:'long',day:'numeric'})}: write to Nell, email ${S.contact_email}, or use the form below.</li>
+      <li>If two branches want the same week, we first suggest sharing it.</li>
+      <li>If sharing doesn't work, a branch order breaks the tie: ${S.rotation_2027.join(', ')}, shifting by one each year. <span class="tag">Proposed, not yet approved</span></li>
       <li>From ${fmt(pd(S.renters_from),{month:'long',day:'numeric'})}, open weeks go first come, first served, to family and friends alike.</li>
     </ol>
   </div>
-  <div>
-    <h2>Weeks</h2>
-    <p class="note">Prototype: bookings shown are samples.</p>
-    <div class="scroll"><table class="weeks"><thead><tr><th>Week</th><th>${units.twicket}</th><th>${units.grannys}</th></tr></thead><tbody>
-      ${weeks.map(w => `<tr><td>${range(w)}</td>${cell(w,'twicket')}${cell(w,'grannys')}</tr>`).join('')}
-    </tbody></table></div>
-  </div>
 </div></section>
-<section class="band alt"><div class="wrap">
+<section class="band"><div class="wrap">
   <h2>Request a week</h2>
   <form id="req">
     <label>Your name<input id="rq-name" required autocomplete="name"></label>
-    <label>Your email<input id="rq-email" type="email" required autocomplete="email"></label>
-    <label>Week<select id="rq-week">${weeks.map(w => `<option>${range(w)}</option>`).join('')}</select></label>
-    <label>Which part<select id="rq-unit"><option>Whole point</option><option>${units.twicket}</option><option>${units.grannys}</option></select></label>
+    <label>Week<select id="rq-week">${season(S.season_year).map(w => `<option>${range(w)}, ${S.season_year}</option>`).join('')}</select></label>
+    <label>Which part<select id="rq-unit"><option>Whole point</option><option>${units.t}</option><option>${units.g}</option></select></label>
     <label>Anything Nell should know<textarea id="rq-note" rows="3"></textarea></label>
-    <div class="row"><button class="btn">Prepare request</button></div>
+    <div class="row"><button class="btn">Email my request</button></div>
+    ${MAILNOTE}
   </form>
   <div id="rq-out"></div>
-</div></section>`,
+</div></section>`; },
 
 calendar: () => `
-${head('Calendar', 'Meetings, bills, deadlines and the season, in one list.', 'rays')}
-<section class="band"><div class="wrap split">
-  <div class="cal">${D.events.map(evRow).join('')}</div>
-  <div class="card">
-    <h3>Key</h3>
-    ${[['meeting','Meetings'],['money','Bills and payments'],['schedule','Summer schedule'],['work','Opening, closing and upkeep']].map(([k,l]) => `<p><span class="dot" style="background:${kindColor[k]}"></span>${l}</p>`).join('')}
-    <p class="note">Meeting invitations come by email with the agenda and financials attached a week ahead. Dates marked "to confirm" are set at the meeting before.</p>
+${head('Calendar', 'Meetings, bills, deadlines and the season.', 'rays')}
+<section class="band"><div class="wrap">
+  <div class="row" style="justify-content:space-between"><h2 style="margin:0">Coming up</h2>${toggle('cv', state.calView)}</div>
+  <div class="row legend" style="margin:14px 0">${[['meeting','Meetings'],['money','Bills and payments'],['schedule','Summer schedule'],['work','Opening, closing and upkeep']].map(([k,l]) => `<span><span class="dot" style="background:${kindColor[k]}"></span>${l}</span>`).join('')}</div>
+  ${state.calView === 'list' ? `<div class="cal">${upcoming.map(evRow).join('')}</div>` : eventsCalendar()}
+  <p class="note">Dates marked "to confirm" are set at the meeting before.</p>
+</div></section>
+<section class="band alt"><div class="wrap split">
+  <div>
+    <h2>Agenda items</h2>
+    <p>Anyone in the family can propose an item for the next meeting${nextMeeting ? `, ${fmt(pd(nextMeeting.date),{weekday:'long',month:'long',day:'numeric'})}` : ''}. Email Malcolm, email <a href="mailto:${S.contact_email}">${S.contact_email}</a>, or use the form.</p>
+    <h3>Proposed so far</h3>
+    ${D.agenda_items.length ? `<div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Proposed by</th><th>Meeting</th></tr></thead><tbody>${D.agenda_items.map(a => `<tr><td>${esc(a.item)}</td><td>${esc(a.by)}</td><td>${esc(a.meeting)}</td></tr>`).join('')}</tbody></table></div>`
+      : `<p class="note">Nothing posted yet. Items appear here, with who proposed them, after the chair reviews them.</p>`}
+  </div>
+  <div>
+    <h3>Propose an item</h3>
+    <form id="ag">
+      <label>Your name<input id="ag-name" required autocomplete="name"></label>
+      <label>Item<input id="ag-item" required></label>
+      <label>Background (optional)<textarea id="ag-note" rows="3"></textarea></label>
+      <div class="row"><button class="btn">Email my item</button></div>
+      ${MAILNOTE}
+    </form>
+    <div id="ag-out"></div>
+  </div>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2>How the virtual administrator works</h2>
+  <div class="grid">
+    <div class="card"><h3>Reading mail</h3><p>It checks ${S.contact_email} about 8 am and 5 pm Eastern: week requests, agenda items, project updates and file requests.</p></div>
+    <div class="card"><h3>Sending</h3><p>For now, the chair approves every email and every change before it goes out, so replies usually follow within a day.</p></div>
+    <div class="card"><h3>Reminders</h3><p>No reply in 72 hours brings a reminder; after another 72 hours, a second one with the chair copied. Then it stops and tells the chair.</p></div>
+    <div class="card"><h3>Meetings</h3><p>It collects items, drafts the agenda a week ahead in the usual format, sends it with the financials once approved, and files agendas and notes in Dropbox.</p></div>
+    <div class="card"><h3>Privacy</h3><p>It never posts codes, Wi-Fi, the address, bills, account numbers or family phone numbers here. Guests get those by email.</p></div>
   </div>
 </div></section>`,
 
+projects: () => {
+  const open = D.projects.filter(p => p.status !== 'Completed');
+  const done = D.projects.filter(p => p.status === 'Completed');
+  const yrs = [...new Set(done.map(p => p.done.slice(0,4)))].sort().reverse();
+  return `
+${head('Projects', 'What we are working on, what can wait, and what is done.', 'dories')}
+<section class="band"><div class="wrap">
+  <div class="row" style="gap:28px;margin-bottom:12px">
+    ${PRI.map(([k]) => `<div><div class="big">${open.filter(p=>p.priority===k).length}</div><p>${k}</p></div>`).join('')}
+    <div><div class="big">${done.length}</div><p>Completed</p></div>
+  </div>
+  <p class="note">Priority: High is this season; Medium is the next year or two; Low is set aside; Someday is an idea worth keeping. Geoff manages priorities, and the list is updated from meeting notes. Send updates to Geoff or ${S.contact_email}.</p>
+  ${PRI.map(([k, l]) => { const list = open.filter(p => p.priority === k); return list.length ? `<h2 class="pri"><span class="tag pri-${k.toLowerCase()}">${k}</span> ${l}</h2>${projTable(list)}` : ''; }).join('')}
+</div></section>
+<section class="band alt"><div class="wrap">
+  <h2>Completed</h2>
+  <p class="note">Everyone who spent time at Twicket Point contributed labor. Thank you.</p>
+  ${yrs.map(y => `<h3 style="margin-top:20px">${y}</h3><div class="grid">${done.filter(p => p.done.startsWith(y)).map(p => `<div class="card"><h3>${esc(p.name)}</h3>${p.notes ? `<p>${esc(p.notes)}</p>` : ''}${p.owner ? `<p class="note">${esc(p.owner)}</p>` : ''}</div>`).join('')}</div>`).join('')}
+</div></section>`; },
+
 visit: () => `
 ${head('Visitor guide', `Arrive after ${S.arrival}, leave by ${S.departure}. Leave Twicket nicer than you found it.`, 'gangway')}
-<section class="band"><div class="wrap split">
+<section class="band"><div class="wrap">
+  <h2>The cabins</h2>
+  <div class="grid">
+    <div class="card"><h3>Twicket half</h3><p>Twicket, Rockhouse and Brown Wolf.</p></div>
+    <div class="card"><h3>Granny's half</h3><p>Granny's and the Motel.</p></div>
+    <div class="card"><h3>The Boathouse</h3><p>Shared by everyone on the point and by all the satellite households. Even if you have the whole point, the Boathouse isn't yours alone.</p></div>
+  </div>
+</div></section>
+<section class="band alt"><div class="wrap split">
   <div>
     <h2>Before you go</h2>
     <ol class="steps">
-      <li>Book the ferry from Rockland: about five round trips a day on the Maine State Ferry Service (maine.gov/mdot/ferry). Candi Barton can make reservations for you for a fee: 207-863-2001.</li>
-      <li>Look for Mitchell's welcome email on the Thursday before you arrive: directions, the gate code, Wi-Fi and who is before and after you.</li>
+      <li>Book the ferry from Rockland; car reservations open a month ahead. Candi Barton can book for you for a fee. See <a href="#island">Getting here</a>.</li>
+      <li>Look for the welcome email from ${VA} on the Thursday before you arrive: directions, the padlock code, Wi-Fi and who is before and after you.</li>
       <li>Coordinate early arrival with the people leaving that morning, so Donna has time to clean.</li>
-      <li>Bring food for the week; Carver's Market in town has the basics.</li>
+      <li>Bring food for the week; Carver's Harbor Market in town has the basics.</li>
     </ol>
   </div>
   <div>
@@ -126,11 +248,11 @@ ${head('Visitor guide', `Arrive after ${S.arrival}, leave by ${S.departure}. Lea
       <li>Be very careful with fire. No smoking on the point; if you must, go below the tide line.</li>
       <li>Report anything broken or missing to Nell, who runs weekly operations.</li>
       <li>Problems with the house: call Dana Barton, the caretaker, at 207-863-4898. Emergencies: 911.</li>
-      <li>The day sailboat is for everyone once you've been checked out by Chris or Geoff.</li>
+      <li>The catboat Swallow is for everyone once you've been checked out by Geoff.</li>
     </ol>
   </div>
 </div></section>
-<section class="band alt"><div class="wrap split">
+<section class="band"><div class="wrap split">
   <div>
     <h2>Closing up your week</h2>
     <ol class="steps">
@@ -142,44 +264,47 @@ ${head('Visitor guide', `Arrive after ${S.arrival}, leave by ${S.departure}. Lea
     </ol>
   </div>
   <img class="photo" src="${IMG('dock')}" alt="The dock and float on a clear morning">
-</div></section>`,
-
-island: () => `
-${head('Island guide', 'Swims timed to the tide, trails, boats, food and shops on Vinalhaven and North Haven.', 'island')}
-<section class="band"><div class="wrap split">
-  <div>
-    <h2>Tides this week</h2>
-    <p>Basin falls: jump about <b>3.5 hours after dead low</b>. Gooseberry Island: within an hour of low.</p>
-    <div id="tides" class="tide"><p class="note">Loading NOAA predictions for Vinalhaven (station ${S.tide_station})…</p></div>
-  </div>
-  <img class="photo" src="${IMG('trail')}" alt="Boardwalk trail through the spruce">
-</div></section>
-${['Swim and walk','Out on the water','Food','Shops and town'].map((c,i) => `
-<section class="band${i%2===0?' alt':''}"><div class="wrap">
-  <h2>${c}</h2>
-  <div class="grid">${D.island.filter(x => x.cat === c).map(x => `<div class="card"><h3>${esc(x.name)}</h3>${x.where ? `<p class="note">${esc(x.where)}</p>` : ''}<p>${esc(x.what)}</p></div>`).join('')}</div>
-</div></section>`).join('')}
-<section class="band"><div class="wrap"><p class="note">Hours were last confirmed in summer ${Math.max(...D.island.map(x=>x.checked))}. Mitchell rechecks every listing each June 15.</p></div></section>`,
-
-projects: () => {
-  const cur = D.projects.filter(p => p.status !== 'Completed' && p.status !== 'Dropped');
-  const done = D.projects.filter(p => p.status === 'Completed');
-  return `
-${head('Projects', 'What we are working on, and what has been done.', 'dories')}
-<section class="band"><div class="wrap">
-  <div class="row" style="gap:28px;margin-bottom:12px">
-    <div><div class="big">${cur.filter(p=>p.status==='In progress').length}</div><p>In progress</p></div>
-    <div><div class="big">${cur.filter(p=>p.status==='Planned').length}</div><p>Planned</p></div>
-    <div><div class="big">${done.length}</div><p>Completed</p></div>
-  </div>
-  <div class="scroll"><table class="stack"><thead><tr><th>Project</th><th>Area</th><th>Who</th><th>Status</th><th>Notes</th></tr></thead><tbody>
-    ${cur.map(p => `<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.area)}</td><td>${esc(p.owner)}</td><td><span class="tag${p.status==='In progress'?' sun':''}">${esc(p.status)}</span></td><td>${esc(p.notes)}</td></tr>`).join('')}
-  </tbody></table></div>
-  <p class="note">Geoff keeps this list current; send him updates or reply to Mitchell's project emails.</p>
 </div></section>
 <section class="band alt"><div class="wrap">
-  <h2>Completed</h2>
-  <div class="grid">${done.map(p => `<div class="card"><span class="tag ok">Completed ${esc(p.done)}</span><h3 style="margin-top:8px">${esc(p.name)}</h3><p>${esc(p.notes || 'Notes from Geoff to come.')}</p><p class="note">${esc(p.owner)}</p></div>`).join('')}</div>
+  <h2>For satellite households</h2>
+  <p>Family houses nearby that pay the waterfront fee (${money(S.waterfront_fee)} a year, billed ${fmt(pd(S.bills_sent),{month:'long',day:'numeric'})} and due ${fmt(pd(S.fees_due),{month:'long',day:'numeric'})}) share the waterfront with whoever is staying on the point.</p>
+  <div class="grid">
+    <div class="card"><h3>What you can use</h3><p>The float, the moorings, the Boathouse and the catboat Swallow (after a checkout with Geoff).</p></div>
+    <div class="card"><h3>Good manners</h3><p>Check in with whoever has the point that week, leave the Boathouse as you found it, and don't leave boats on the float.</p></div>
+    <div class="card"><h3>Questions</h3><p>Waterfront and boats: Geoff. Bills: Joel. Anything else: <a href="mailto:${S.contact_email}">${S.contact_email}</a>.</p></div>
+  </div>
+</div></section>`,
+
+island: () => {
+  const cats = ['Getting here','Swim and walk','On the water','Food','Shops and town'];
+  const c = state.islandTab;
+  return `
+${head('Island guide', 'Getting here, swims timed to the tide, boats, food and shops on Vinalhaven and North Haven.', 'island')}
+<section class="band"><div class="wrap">
+  <div class="tabs wide" role="tablist">${cats.map(k => `<button type="button" role="tab" data-itab="${k}" aria-selected="${k===c}">${k}</button>`).join('')}</div>
+  <div class="grid" style="margin-top:20px">${D.island.filter(x => x.cat === c).map(x => `<div class="card"><h3>${esc(x.name)}</h3>${x.where ? `<p class="note">${esc(x.where)}</p>` : ''}<p>${esc(x.what)}</p>${x.url ? `<p><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.url.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))}</a></p>` : ''}</div>`).join('')}</div>
+  <p class="note">Hours were last confirmed in summer ${Math.max(...D.island.map(x=>x.checked))} and are rechecked every June 15.</p>
+</div></section>
+<section class="band tideband"><div class="wrap">
+  <h2>Tides at Vinalhaven</h2>
+  <p>Basin falls: jump about <b>3.5 hours after dead low</b>. Gooseberry Island: within an hour of low.</p>
+  <div id="tides"><p class="note">Loading NOAA predictions for Vinalhaven (station ${S.tide_station})…</p></div>
+</div></section>
+<section class="band alt"><div class="wrap split">
+  <div>
+    <h2>Ideas, corrections, new places</h2>
+    <p>Found a new swim, a closed shop or a wrong hour? Tell us and we'll update the guide.</p>
+  </div>
+  <div>
+    <form id="fb">
+      <label>Your name<input id="fb-name" required autocomplete="name"></label>
+      <label>What kind<select id="fb-kind"><option>A new place or idea</option><option>A correction</option><option>Feedback on the site</option></select></label>
+      <label>Tell us<textarea id="fb-note" rows="4" required></textarea></label>
+      <div class="row"><button class="btn">Email it</button></div>
+      ${MAILNOTE}
+    </form>
+    <div id="fb-out"></div>
+  </div>
 </div></section>`; },
 
 contacts: () => `
@@ -193,7 +318,7 @@ ${head('Contacts', 'Who to call on the island, and who looks after what.', 'fog'
 <section class="band alt"><div class="wrap">
   <h2>In the family</h2>
   <div class="grid">${D.officers.map(o => `<div class="card"><h3>${esc(o.name)}</h3><p>${esc(o.role)}</p><p class="note">${esc(o.branch)} branch</p></div>`).join('')}</div>
-  <p>Anything else: write to Mitchell at <a href="mailto:${S.contact_email}">${S.contact_email}</a>.</p>
+  <p>Anything else: email <a href="mailto:${S.contact_email}">${S.contact_email}</a>.</p>
 </div></section>`,
 
 about: () => `
@@ -220,71 +345,118 @@ ${head('Family and bylaws', 'Five branches, one place, and the rules we keep it 
     <ol class="steps">
       <li>Five branches own equal shares, one for each of Mitchell and Barbara's children.</li>
       <li>Each branch names a manager; the five managers run the place and meet at least once a year.</li>
-      <li>Most decisions need three managers; selling the land or changing the agreement needs four.</li>
+      <li>Four managers make a quorum. Most decisions need three; selling the land or changing the agreement needs four.</li>
       <li>Owners pay the same rates. Rents come first; any shortfall is shared equally by branch.</li>
       <li>Shares pass within a branch freely; any sale is offered to the family first.</li>
     </ol>
   </div>
 </div></section>
-<section class="band"><div class="wrap"><p class="note">This is a plain-language summary, not a legal document; the signed agreement governs. Owners and family can read the full operating agreement and amendments in the Twicket Dropbox folder. <a href="#access">Request access</a>.</p></div></section>`,
+<section class="band"><div class="wrap"><p class="note">This is a plain-language summary, not a legal document; the signed agreement governs. The operating agreement and amendments are listed on the <a href="#access">Files</a> page.</p></div></section>`,
 
-access: () => `
-${head('Files access', 'Meeting notes, financials and legal documents live in the family Dropbox.', 'skiff')}
+access: () => {
+  const groups = ['Meeting agendas and notes','Financials','Legal documents'];
+  const req = f => mail(S.contact_email, `File request: ${f.name}`, `Please email me this file: ${f.name}\n\nName: \nEmail to send it to: `);
+  return `
+${head('Files', 'Meeting notes, financials and legal documents in the family Dropbox.', 'skiff')}
 <section class="band"><div class="wrap split">
   <div>
-    <h2>Ask for access</h2>
-    <p>Malcolm shares the Twicket folder by email address. Send a request and Mitchell will pass it on and let you know when you're in.</p>
+    <h2>Two ways in</h2>
+    <ol class="steps">
+      <li><b>With Dropbox.</b> Malcolm shares the Twicket folder with your Dropbox email. Once you're in, each "Open" link below works for you.</li>
+      <li><b>Without Dropbox.</b> Press "Request" next to any file. Once Malcolm approves, ${VA} emails you that one file.</li>
+    </ol>
+  </div>
+  <div>
+    <h3>Ask for Dropbox access</h3>
     <form id="acc">
       <label>Your name<input id="ac-name" required autocomplete="name"></label>
-      <label>Email to share with<input id="ac-email" type="email" required autocomplete="email"></label>
+      <label>Your Dropbox email<input id="ac-email" type="email" required autocomplete="email"></label>
       <label>Branch<select id="ac-branch">${['Harry','Katharine','Joel','Geoff','Jane','Other'].map(b => `<option>${b}</option>`).join('')}</select></label>
-      <div class="row"><button class="btn">Prepare request</button></div>
+      <div class="row"><button class="btn">Email my request</button></div>
+      ${MAILNOTE}
     </form>
     <div id="ac-out"></div>
   </div>
-  <div class="card"><h3>What's in the folder</h3><p>Meeting agendas and notes, cash statements, the operating agreement and amendments, tax forms, bills and project files. Cleaned meeting notes and summaries also appear on this site.</p></div>
-</div></section>`
+</div></section>
+${groups.map((g, i) => `<section class="band${i%2===0?' alt':''}"><div class="wrap">
+  <h2>${g}</h2>
+  <ul class="files">${D.files.filter(f => f.group === g).map(f => `<li><span>${esc(f.name.replace(/\.(docx|pdf|xls)$/i,''))}</span><span class="row">${f.link ? `<a class="btn small" href="${esc(f.link)}" target="_blank" rel="noopener">Open</a>` : ''}<a class="btn small ghost" href="${req(f)}">Request</a></span></li>`).join('')}</ul>
+</div></section>`).join('')}
+<section class="band"><div class="wrap"><p class="note">Bills, tax forms, bank papers and other private records stay in Dropbox and are not listed here.</p></div></section>`; }
 };
 
-const draft = (outId, to, subject, body) => {
-  const href = mail(to, subject, body);
-  document.getElementById(outId).innerHTML = `<p>Your email is ready. If the button doesn't open your mail app, copy the text below and send it to <b>${esc(to)}</b>.</p><div class="row"><a class="btn" href="${href}">Open in mail</a><button class="btn ghost" type="button" id="${outId}-copy">Copy text</button></div><div class="out">${esc('Subject: ' + subject + '\n\n' + body)}</div>`;
+const draft = (outId, subject, body) => {
+  const to = S.contact_email, href = mail(to, subject, body);
+  location.href = href;
+  document.getElementById(outId).innerHTML = `<p>Your mail app should open with the email ready to send. If it didn't, <a href="${href}">try again</a> or copy the text below to <b>${esc(to)}</b>.</p><div class="row"><button class="btn ghost" type="button" id="${outId}-copy">Copy text</button></div><div class="out">${esc('Subject: ' + subject + '\n\n' + body)}</div>`;
   document.getElementById(outId + '-copy').onclick = () => navigator.clipboard?.writeText('Subject: ' + subject + '\n\n' + body).catch(() => {});
 };
 
+// ---------- Tides ----------
 async function tides() {
   const box = document.getElementById('tides'); if (!box) return;
   const ymd = d => `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
-  const url = `https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=predictions&application=twicketpoint&begin_date=${ymd(today)}&range=168&datum=MLLW&station=${S.tide_station}&time_zone=lst_ldt&units=english&interval=hilo&format=json`;
+  const base = `https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=predictions&application=twicketpoint&begin_date=${ymd(today)}&datum=MLLW&station=${S.tide_station}&time_zone=lst_ldt&units=english&format=json`;
+  const parse = t => { const [d, h] = t.split(' '); const [y,m,dd] = d.split('-').map(Number); const [H,M] = h.split(':').map(Number); return new Date(y, m-1, dd, H, M); };
+  const tm = d => d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).replace(' AM',' am').replace(' PM',' pm');
   try {
-    const r = await fetch(url); const j = await r.json();
-    const byDay = {};
-    for (const p of j.predictions) { const [d, t] = p.t.split(' '); (byDay[d] ||= []).push({ t, v: +p.v, type: p.type }); }
-    const hm = m => { const h = Math.floor(m/60) % 24, mm = m % 60; return `${(h%12)||12}:${String(mm).padStart(2,'0')} ${h<12?'am':'pm'}`; };
-    const mins = t => { const [h, m] = t.split(':').map(Number); return h*60 + m; };
-    box.innerHTML = Object.entries(byDay).map(([d, list]) => {
-      const lows = list.filter(x => x.type === 'L');
-      return `<div class="tday"><b>${fmt(pd(d),{weekday:'short',month:'short',day:'numeric'})}</b><div>${list.map(x => `${x.type==='H'?'High':'Low'} ${hm(mins(x.t))} (${x.v.toFixed(1)} ft)`).join(' · ')}<br><small class="note">Basin jump: ${lows.map(l => hm(mins(l.t)+210)).join(' and ')}</small></div></div>`;
-    }).join('');
+    const [hl, cv] = await Promise.all([fetch(base + '&range=720&interval=hilo').then(r => r.json()), fetch(base + '&range=168&interval=30').then(r => r.json())]);
+    const ex = hl.predictions.map(p => ({ t: parse(p.t), v: +p.v, type: p.type }));
+    const curve = cv.predictions.map(p => ({ t: parse(p.t), v: +p.v }));
+    const spring = ex.filter(x => x.type === 'H').reduce((a, b) => b.v > a.v ? b : a);
+    const t0 = +today, t1 = t0 + 7*864e5, W = 980, H = 300, P = { l: 34, r: 10, t: 34, b: 40 };
+    const vs = curve.map(p => p.v), vmin = Math.min(...vs, 0) - 1, vmax = Math.max(...vs) + 1.5;
+    const X = t => P.l + (t - t0) / (t1 - t0) * (W - P.l - P.r), Y = v => P.t + (vmax - v) / (vmax - vmin) * (H - P.t - P.b);
+    const week = ex.filter(x => +x.t >= t0 && +x.t < t1), lows = week.filter(x => x.type === 'L');
+    const band = (a, b, cls) => `<rect class="${cls}" x="${X(Math.max(a,t0)).toFixed(1)}" y="${P.t}" width="${Math.max(0, X(Math.min(b,t1)) - X(Math.max(a,t0))).toFixed(1)}" height="${H-P.t-P.b}"/>`;
+    const path = curve.map((p, i) => `${i ? 'L' : 'M'}${X(+p.t).toFixed(1)},${Y(p.v).toFixed(1)}`).join('');
+    const area = `${path}L${X(+curve.at(-1).t).toFixed(1)},${H-P.b}L${X(+curve[0].t).toFixed(1)},${H-P.b}Z`;
+    const days = Array.from({length: 8}, (_, i) => t0 + i*864e5);
+    const ticks = []; for (let v = Math.ceil(vmin); v <= vmax; v += 2) ticks.push(v);
+    const now = Date.now();
+    const svg = `<svg viewBox="0 0 ${W} ${H}" class="tidesvg" role="img" aria-label="Tide curve for the next seven days">
+      ${days.slice(0,7).map((d,i) => i%2 ? `<rect class="dayshade" x="${X(d)}" y="${P.t}" width="${X(d+864e5)-X(d)}" height="${H-P.t-P.b}"/>` : '').join('')}
+      ${lows.map(l => band(+l.t - 36e5, +l.t + 36e5, 'goose')).join('')}
+      ${lows.map(l => band(+l.t + 3.5*36e5 - 18e5, +l.t + 3.5*36e5 + 18e5, 'basin')).join('')}
+      ${ticks.map(v => `<line class="grid" x1="${P.l}" x2="${W-P.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${P.l-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`).join('')}
+      <path class="tarea" d="${area}"/><path class="tline" d="${path}"/>
+      ${now > t0 && now < t1 ? `<line class="nowline" x1="${X(now)}" x2="${X(now)}" y1="${P.t-6}" y2="${H-P.b}"/>` : ''}
+      ${week.map(x => `<circle class="pt ${x.type}" cx="${X(+x.t)}" cy="${Y(x.v)}" r="3.5"/><text class="lbl" x="${X(+x.t)}" y="${x.type==='H' ? Y(x.v)-9 : Y(x.v)+17}" text-anchor="middle">${tm(x.t).replace(':00','')}</text>`).join('')}
+      ${days.slice(0,7).map(d => `<text class="ax day" x="${(X(d)+X(d+864e5))/2}" y="${H-P.b+18}" text-anchor="middle">${fmt(new Date(d),{weekday:'short'})}</text><text class="ax" x="${(X(d)+X(d+864e5))/2}" y="${H-P.b+33}" text-anchor="middle">${fmt(new Date(d),{month:'short',day:'numeric'})}</text>`).join('')}
+      <text class="ax" x="${P.l}" y="16">feet above mean lower low water</text>
+    </svg>`;
+    box.innerHTML = `
+      <div class="spring card"><div><span class="note">Next spring tide (highest high in the coming month)</span>
+        <div class="big">${spring.v.toFixed(1)} ft</div>
+        <p>${fmt(spring.t,{weekday:'long',month:'long',day:'numeric'})} at ${tm(spring.t)}</p></div></div>
+      <p class="note swipe">Swipe the chart to see the whole week.</p><div class="tidewrap">${svg}</div>
+      <div class="legend"><span><i class="sw basin"></i>Basin jump window (3.5 h after low)</span><span><i class="sw goose"></i>Gooseberry (within 1 h of low)</span><span><i class="sw nowk"></i>Now</span></div>
+      <p class="note">Predictions from NOAA station ${S.tide_station} (Vinalhaven), updated each time the page loads.</p>`;
   } catch (e) {
-    box.innerHTML = `<p class="note">Live tides load on TwicketPoint.org from NOAA (station ${S.tide_station}); they can't load in this preview. For the Basin, add 3.5 hours to each low tide.</p>`;
+    box.innerHTML = `<p class="note">Live tides load on the site from NOAA (station ${S.tide_station}); they can't load right now. For the Basin, add 3.5 hours to each low tide.</p>`;
   }
 }
 
 function show() {
   const id = (location.hash.slice(1) || 'home');
   const v = views[id] ? id : 'home';
+  const keep = show.last === v ? scrollY : 0; show.last = v;
   document.getElementById('app').innerHTML = views[v]();
   document.getElementById('nav').innerHTML = pages.map(([k, l]) => `<a href="#${k}"${k===v?' aria-current="page"':''}>${l}</a>`).join('');
   document.title = v === 'home' ? 'Twicket Point' : pages.find(p => p[0]===v)[1] + ' · Twicket Point';
-  window.scrollTo(0, 0);
+  window.scrollTo(0, keep);
   if (v === 'island') tides();
-  const rq = document.getElementById('req');
-  if (rq) rq.onsubmit = e => { e.preventDefault(); const g = id => document.getElementById(id).value.trim();
-    draft('rq-out', S.contact_email, `Week request: ${g('rq-week')}`, `Name: ${g('rq-name')}\nEmail: ${g('rq-email')}\nWeek: ${g('rq-week')}\nPart: ${g('rq-unit')}\n\n${g('rq-note')}`); };
-  const ac = document.getElementById('acc');
-  if (ac) ac.onsubmit = e => { e.preventDefault(); const g = id => document.getElementById(id).value.trim();
-    draft('ac-out', S.contact_email, 'Dropbox access request', `Name: ${g('ac-name')}\nEmail to share with: ${g('ac-email')}\nBranch: ${g('ac-branch')}`); };
+  const on = (sel, fn) => document.querySelectorAll(sel).forEach(b => b.onclick = () => { fn(b); show(); });
+  on('[data-year]', b => state.year = +b.dataset.year);
+  on('[data-sv]', b => state.schedView = b.dataset.sv);
+  on('[data-cv]', b => state.calView = b.dataset.cv);
+  on('[data-itab]', b => state.islandTab = b.dataset.itab);
+  const g = id => document.getElementById(id).value.trim();
+  const form = (id, fn) => { const f = document.getElementById(id); if (f) f.onsubmit = e => { e.preventDefault(); fn(); }; };
+  form('req', () => draft('rq-out', `Week request: ${g('rq-week')}`, `Name: ${g('rq-name')}\nWeek: ${g('rq-week')}\nPart: ${g('rq-unit')}\n\n${g('rq-note')}`));
+  form('ag', () => draft('ag-out', `Agenda item: ${g('ag-item')}`, `Proposed by: ${g('ag-name')}\nItem: ${g('ag-item')}\n\n${g('ag-note')}`));
+  form('fb', () => draft('fb-out', `Island guide: ${g('fb-kind')}`, `From: ${g('fb-name')}\n\n${g('fb-note')}`));
+  form('acc', () => draft('ac-out', 'Dropbox access request', `Name: ${g('ac-name')}\nDropbox email: ${g('ac-email')}\nBranch: ${g('ac-branch')}`));
 }
 addEventListener('hashchange', show);
 show();

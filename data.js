@@ -1,22 +1,8 @@
-// Twicket Point site data. In production each block is read from a tab of the
-// "Twicket Data" Google Sheet (published as CSV); this file is the prototype's sample.
+// Twicket Point site data. Kept in this repository and updated by the
+// TwicketPoint virtual administrator (with the chair's approval) from the
+// "Twicket Data" sheet, meeting notes and email. Nothing private goes here:
+// no codes, Wi-Fi, street address, bills, account numbers or family phone numbers.
 window.TP = {
-  // Photos live in the property Drive folder "Site photos" (link-shared, view only).
-  images: {
-    hero: "https://lh3.googleusercontent.com/d/1Phhhr0umIYpHXmkCIV5FXXJny3lTrhl9",
-    boathouse: "https://lh3.googleusercontent.com/d/1tZfxlNM_rVosK8A31x-lcgyyrp79CAwI",
-    boats: "https://lh3.googleusercontent.com/d/1DGIJvjMHdYWmLkUN8San58omIcIyr8Qy",
-    dock: "https://lh3.googleusercontent.com/d/17Lss2ENIu-pals4CEb4JzhtURB6VEwfK",
-    dories: "https://lh3.googleusercontent.com/d/1pJ3TDnpjv4uNllHiJY-0bD5EsZqP9ROR",
-    fog: "https://lh3.googleusercontent.com/d/1kSkPdeLQGRV1UqYUzGwRcKUaBq7jLcHY",
-    gangway: "https://lh3.googleusercontent.com/d/1WhnFNehishfqxrUbNZk4yQkY-ZNs0kUN",
-    island: "https://lh3.googleusercontent.com/d/1vALpQ2VobfLEq3G6taBwauGZEnC8pSrU",
-    rays: "https://lh3.googleusercontent.com/d/1abFYpNkFO92KLhLjU_g5IrevP-araayx",
-    reflect: "https://lh3.googleusercontent.com/d/1Lpbv4jUX3KC1FOnDY8ODOU7sOz8lXQ5r",
-    skiff: "https://lh3.googleusercontent.com/d/171QF7sDr4rIHbYtDOtXT4yVg98BBTK_q",
-    trail: "https://lh3.googleusercontent.com/d/1uJY5rE5BvKOciggvUrYuN7rOs3VwhEXD"
-  },
-
   settings: {
     season_year: 2027,
     season_first_saturday: "2027-05-29",
@@ -33,23 +19,56 @@ window.TP = {
     departure: "9 am",
     tide_station: "8414776",
     contact_email: "twicketpoint@gmail.com",
-    scheduler_email: "nellbryden@mac.com",
-    rotation_2027: ["Harry", "Katharine", "Joel", "Geoff", "Jane"]
+    chair_email: "malcolm.p.baker@gmail.com",
+    scheduler_email: "nell@nellbryden.com",
+    rotation_2027: ["Harry", "Katharine", "Joel", "Geoff", "Jane"],
+    rotation_status: "proposed"
   },
 
-  // Schedule tab: one row per booked unit-week. Unlisted weeks are open.
-  schedule: [
-    { week: "2027-06-26", unit: "whole", who: "Sample booking" },
-    { week: "2027-07-17", unit: "twicket", who: "Sample booking" },
-    { week: "2027-08-14", unit: "grannys", who: "Sample booking" }
-  ],
+  // Summer schedule by year. s = first day, e = departure day,
+  // t = Twicket half (Twicket, Rockhouse, Brown Wolf), g = Granny's half (Granny's, the Motel).
+  // r = true marks an outside rental. Empty = open.
+  seasons: {
+    2027: [],
+    2026: [
+      { s: "2026-05-30", e: "2026-06-06", t: "", g: "" },
+      { s: "2026-06-06", e: "2026-06-13", t: "", g: "" },
+      { s: "2026-06-13", e: "2026-06-20", t: "", g: "" },
+      { s: "2026-06-20", e: "2026-06-27", t: "Geoff", g: "Geoff" },
+      { s: "2026-06-27", e: "2026-07-04", t: "Jack", g: "Jack" },
+      { s: "2026-07-04", e: "2026-07-11", t: "Katharine", g: "Katharine" },
+      { s: "2026-07-11", e: "2026-07-18", t: "Fred Miller", g: "Fred Miller", r: true },
+      { s: "2026-07-18", e: "2026-07-25", t: "Andrew", g: "Andrew" },
+      { s: "2026-07-25", e: "2026-08-01", t: "Philip and Steve", g: "Philip and Steve" },
+      { s: "2026-08-01", e: "2026-08-08", t: "Philip and Steve", g: "Philip and Steve" },
+      { s: "2026-08-08", e: "2026-08-15", t: "Fred Miller", g: "Fred Miller", r: true },
+      { s: "2026-08-15", e: "2026-08-22", t: "Nell", g: "Nell" },
+      { s: "2026-08-22", e: "2026-08-29", t: "", g: "" },
+      { s: "2026-08-29", e: "2026-09-05", t: "", g: "" }
+    ],
+    2025: [
+      { s: "2025-06-03", e: "2025-06-07", t: "", g: "Malcolm Baker" },
+      { s: "2025-06-07", e: "2025-06-14", t: "Isaac Baker", g: "Isaac Baker" },
+      { s: "2025-06-14", e: "2025-06-21", t: "", g: "" },
+      { s: "2025-06-21", e: "2025-06-28", t: "", g: "" },
+      { s: "2025-06-28", e: "2025-07-05", t: "Nell Bryden", g: "Nell Bryden" },
+      { s: "2025-07-05", e: "2025-07-12", t: "", g: "Liz Loson" },
+      { s: "2025-07-12", e: "2025-07-19", t: "Andrew Baker", g: "Andrew Baker" },
+      { s: "2025-07-19", e: "2025-07-26", t: "Joel Gratwick", g: "Joel Gratwick" },
+      { s: "2025-07-26", e: "2025-08-02", t: "Phil Gratwick", g: "Joel Gratwick" },
+      { s: "2025-08-02", e: "2025-08-09", t: "Phil Gratwick", g: "" },
+      { s: "2025-08-09", e: "2025-08-23", t: "Fred Miller", g: "Fred Miller", r: true },
+      { s: "2025-08-23", e: "2025-08-30", t: "Myles Gratwick", g: "Myles Gratwick" },
+      { s: "2025-08-30", e: "2025-09-06", t: "", g: "" }
+    ]
+  },
 
   // Organization calendar (mirrors the org Google Calendar).
   events: [
-    { date: "2026-12-20", time: "1 pm", title: "Managers meeting (Zoom)", kind: "meeting" },
+    { date: "2026-12-20", time: "1 pm Eastern", title: "Managers meeting (Zoom)", kind: "meeting" },
     { date: "2027-01-01", title: "Summer requests open", kind: "schedule" },
     { date: "2027-01-01", title: "Treasurer sets taxes, insurance and assessments", kind: "money" },
-    { date: "2027-01-05", title: "Insurance renewal", kind: "money" },
+    { date: "2027-01-13", title: "Insurance renewal due", kind: "money" },
     { date: "2027-03-01", title: "Open weeks offered to renters", kind: "schedule" },
     { date: "2027-03-13", title: "Spring meeting (date to confirm)", kind: "meeting" },
     { date: "2027-04-01", title: "Plan float launch", kind: "work" },
@@ -66,23 +85,109 @@ window.TP = {
     { date: "2027-12-05", title: "Fall meeting (date to confirm)", kind: "meeting" }
   ],
 
-  // Projects tab. Rows are never deleted; finished ones move to the archive.
+  // Proposed agenda items, posted after the chair approves them.
+  agenda_items: [],
+
+  // Projects. priority: High (this season), Medium (next year or two),
+  // Low (set aside), Someday. Geoff manages priorities; updated from meeting notes.
   projects: [
-    { year: 2026, name: "Gangway repair", area: "Waterfront", owner: "Geoff, Myles", status: "In progress", notes: "Time-sensitive; needed before the float can come out." },
-    { year: 2026, name: "New trail to the boathouse", area: "Grounds", owner: "Geoff, Myles", status: "In progress", notes: "Wood chips to spread on the middle trail." },
-    { year: 2026, name: "Boathouse and Motel re-shingling", area: "Buildings", owner: "Myles", status: "In progress", notes: "Boathouse done; Motel next." },
-    { year: 2026, name: "Bat, mouse and ant control", area: "Buildings", owner: "Philip", status: "In progress", notes: "Chinking Twicket's logs; looking at sonic deterrents." },
-    { year: 2026, name: "Internet for Granny's", area: "Utilities", owner: "Nell", status: "In progress", notes: "Starlink with routers on the point." },
-    { year: 2026, name: "Bury the Motel power cable", area: "Utilities", owner: "Geoff", status: "Planned", notes: "Run from the Shower Shack instead of Granny's." },
-    { year: 2026, name: "Window rollers at Granny's", area: "Buildings", owner: "Geoff", status: "Planned", notes: "Casement windows." },
-    { year: 2026, name: "Motel and boathouse roofs", area: "Buildings", owner: "Geoff", status: "Planned", notes: "Metal or asphalt; possibly a mainland roofer for several cabins." },
-    { year: 2026, name: "Winch upgrade on the ways", area: "Waterfront", owner: "Malcolm, Geoff", status: "Completed", notes: "Now runs from a battery instead of a plug-in.", done: "2026-08" },
-    { year: 2026, name: "Day sailboat", area: "Waterfront", owner: "Geoff", status: "Completed", notes: "A 14-foot catboat for everyone; check out with Chris or Geoff first.", done: "2026-07" },
-    { year: 2026, name: "New toilet at the wash house", area: "Buildings", owner: "Geoff", status: "Completed", notes: "", done: "2026" },
-    { year: 2026, name: "Smiling pool rebuilt", area: "Grounds", owner: "Maya, Paul", status: "Completed", notes: "", done: "2026-08" }
+    { name: "Bury the electric line", area: "Utilities", owner: "Geoff; Jake Stanley and Will Caulkins", status: "In progress", priority: "High", notes: "Overhead wires are beyond repair. Underground about $20K+; Fox Island Electric pole deposit and wire paid. Funding on the 12/20 agenda." },
+    { name: "Motel power cable and trench", area: "Utilities", owner: "Geoff, Myles", status: "Planned", priority: "High", notes: "Run from the Shower Shack instead of Granny's; replaces the extension cord." },
+    { name: "Wood chips on the path to Granny's, the Motel and the boathouse", area: "Grounds", owner: "Geoff, Malcolm", status: "In progress", priority: "High", notes: "Chips from Carl Gross; many hands started it in 2026. Finish in 2027." },
+    { name: "Gangway repair", area: "Waterfront", owner: "Geoff, Myles", status: "In progress", priority: "High", notes: "New gallows done in 2026; finish before the float goes in." },
+    { name: "Twicket logs: coating and chinking", area: "Buildings", owner: "Peter, Philip", status: "In progress", priority: "Medium", notes: "Interior sealed in 2025; exterior a work in progress. Chimney side and southwest walls need the most; a log cabin repair company is an option." },
+    { name: "Bat, mouse and ant control", area: "Buildings", owner: "Philip", status: "In progress", priority: "Medium", notes: "Andrew Quinlan treats spring and fall; looking at sonic deterrents after a bat in Twicket." },
+    { name: "Window rollers at Granny's", area: "Buildings", owner: "Joel, Geoff", status: "Planned", priority: "Medium", notes: "Casement windows stuck open; coordinate with LB and Katharine." },
+    { name: "Fix the rest of the screen doors", area: "Buildings", owner: "Geoff", status: "In progress", priority: "Medium", notes: "Some fixed in 2026." },
+    { name: "Internet: lower Starlink plan and routers", area: "Utilities", owner: "Nell", status: "In progress", priority: "Medium", notes: "Twicket2 drops often; several routers on the point, one account." },
+    { name: "Annual task list for summer users", area: "Operations", owner: "Geoff", status: "Planned", priority: "Medium", notes: "Pair people with jobs that fit their skills; share it with the May email." },
+    { name: "Clean out the boathouse", area: "Buildings", owner: "All", status: "In progress", priority: "Low", notes: "Started in 2026." },
+    { name: "Moorings: do we need all four?", area: "Waterfront", owner: "Geoff", status: "Planned", priority: "Low", notes: "Raised at the 8/2/2026 meeting." },
+    { name: "Roofs for other cabins", area: "Buildings", owner: "Geoff", status: "Set aside", priority: "Low", notes: "Metal or asphalt; possibly one mainland roofer for several cabins. Back of Granny's may need re-shingling." },
+    { name: "Grubs in the lawn by Granny's", area: "Grounds", owner: "", status: "Set aside", priority: "Low", notes: "Raised in March 2026." },
+    { name: "Easier boathouse access for the older generation", area: "Grounds", owner: "Joel, Geoff", status: "Set aside", priority: "Low", notes: "Partly met by the new boathouse trail." },
+    { name: "Small jobs for small hands", area: "Family", owner: "Elizabeth", status: "Someday", priority: "Someday", notes: "Simple tasks for children who are learning to love Twicket Point." },
+    { name: "Granny's upgrades", area: "Buildings", owner: "Nell", status: "Completed", done: "2026", notes: "Too many to list." },
+    { name: "Boathouse and Motel reroofed", area: "Buildings", owner: "Myles et al", status: "Completed", done: "2026", notes: "" },
+    { name: "Boathouse trail promenade", area: "Grounds", owner: "Andrew, Laura B et al", status: "Completed", done: "2026", notes: "Levels the way from Granny's to the boathouse." },
+    { name: "Smiling pool dam rebuilt", area: "Grounds", owner: "Maya, Paul, Bruce et al", status: "Completed", done: "2026", notes: "" },
+    { name: "Trails cut", area: "Grounds", owner: "Amber, Damien et al", status: "Completed", done: "2026", notes: "" },
+    { name: "New gallows for the dock gangway", area: "Waterfront", owner: "Malcolm, Geoff", status: "Completed", done: "2026", notes: "" },
+    { name: "Rock House beds and furniture", area: "Buildings", owner: "Andrew et al", status: "Completed", done: "2026", notes: "" },
+    { name: "New refrigerator for Brown Wolf", area: "Buildings", owner: "", status: "Completed", done: "2026", notes: "" },
+    { name: "Uncle Bill's chest moved to Twicket", area: "Buildings", owner: "", status: "Completed", done: "2026", notes: "" },
+    { name: "Twicket French doors rehab", area: "Buildings", owner: "Maya", status: "Completed", done: "2026", notes: "" },
+    { name: "Water system", area: "Utilities", owner: "Steve", status: "Completed", done: "2026", notes: "" },
+    { name: "Starlink internet", area: "Utilities", owner: "Nell, Steve, Myles", status: "Completed", done: "2026", notes: "Reaches Granny's without a buried cable." },
+    { name: "Catboat Swallow", area: "Waterfront", owner: "Geoff", status: "Completed", done: "2026", notes: "A 14-foot catboat given to the LLC; open to all after a checkout with Geoff." },
+    { name: "Winch upgrade on the ways", area: "Waterfront", owner: "Malcolm, Geoff", status: "Completed", done: "2026", notes: "Now runs from a battery instead of a plug-in." },
+    { name: "New toilet at the wash house", area: "Buildings", owner: "Geoff", status: "Completed", done: "2026", notes: "" },
+    { name: "Phone line to Brown Wolf repaired", area: "Utilities", owner: "Geoff", status: "Completed", done: "2026", notes: "By Vinalhaven Light & Power." },
+    { name: "Gas left on all summer", area: "Operations", owner: "Dana", status: "Completed", done: "2025", notes: "Dana turns it on at opening and checks the tank; users no longer turn it off." },
+    { name: "Pest treatment program", area: "Buildings", owner: "Philip", status: "Completed", done: "2025", notes: "Andrew Quinlan in spring and fall; ants much improved." }
   ],
 
-  // Contacts tab (show_on_site = Y only). Business numbers only.
+  // Files in the family Dropbox. link = a Dropbox link set to "only people with access".
+  files: [
+    {"group": "Meeting agendas and notes", "name": "Meeting Notes 2026-8-2.docx", "link": ""},
+    {"group": "Meeting agendas and notes", "name": "Agenda 2026-8-2.docx", "link": ""},
+    {"group": "Meeting agendas and notes", "name": "Meeting Notes 2026-3-14.docx", "link": ""},
+    {"group": "Meeting agendas and notes", "name": "Agenda 2026-3-14.docx", "link": ""},
+    {"group": "Meeting agendas and notes", "name": "Meeting Notes 2025-12-14.docx", "link": ""},
+    {"group": "Meeting agendas and notes", "name": "Agenda 2025-12-14.docx", "link": ""},
+    {"group": "Meeting agendas and notes", "name": "Meeting Notes 2025-8-2.docx", "link": ""},
+    {"group": "Meeting agendas and notes", "name": "Agenda 2025-8-2.docx", "link": ""},
+    {"group": "Meeting agendas and notes", "name": "Meeting Notes 2025-5-4.docx", "link": ""},
+    {"group": "Meeting agendas and notes", "name": "Agenda 2025-5-4.docx", "link": ""},
+    {"group": "Meeting agendas and notes", "name": "Meeting Notes 2025-2-1.docx", "link": ""},
+    {"group": "Meeting agendas and notes", "name": "Agenda 2025-2-1.docx", "link": ""},
+    {"group": "Meeting agendas and notes", "name": "Meeting Notes 2024-11-3.docx", "link": ""},
+    {"group": "Meeting agendas and notes", "name": "Agenda 2024-11-3.docx", "link": ""},
+    {"group": "Meeting agendas and notes", "name": "Meeting Notes 2024-8-4 v2.docx", "link": ""},
+    {"group": "Meeting agendas and notes", "name": "Meeting Notes 2024-8-4.docx", "link": ""},
+    {"group": "Meeting agendas and notes", "name": "Agenda 2024-8-4.docx", "link": ""},
+    {"group": "Meeting agendas and notes", "name": "Meeting Notes 2024-5-5 v2.docx", "link": ""},
+    {"group": "Meeting agendas and notes", "name": "Meeting Notes 2024-5-5.docx", "link": ""},
+    {"group": "Meeting agendas and notes", "name": "Agenda 2024-5-5.docx", "link": ""},
+    {"group": "Meeting agendas and notes", "name": "Meeting Notes 2024-2-3.docx", "link": ""},
+    {"group": "Meeting agendas and notes", "name": "Agenda 2024-2-3 - MB Notes.docx", "link": ""},
+    {"group": "Meeting agendas and notes", "name": "Agenda 2024-2-3.docx", "link": ""},
+    {"group": "Meeting agendas and notes", "name": "Meeting Notes 2023-10-28.docx", "link": ""},
+    {"group": "Meeting agendas and notes", "name": "Agenda 2023-10-28.docx", "link": ""},
+    {"group": "Meeting agendas and notes", "name": "Meeting Notes 2023-8-13.docx", "link": ""},
+    {"group": "Meeting agendas and notes", "name": "Meeting Notes 2023-6-5.docx", "link": ""},
+    {"group": "Meeting agendas and notes", "name": "Agenda 2023-6-5.docx", "link": ""},
+    {"group": "Meeting agendas and notes", "name": "Meeting Notes 2022-11-19.docx", "link": ""},
+    {"group": "Meeting agendas and notes", "name": "Agenda 2022-11-19.docx", "link": ""},
+    {"group": "Meeting agendas and notes", "name": "Meeting Notes 2022-9-17.docx", "link": ""},
+    {"group": "Meeting agendas and notes", "name": "Agenda 2022-9-17 v2.docx", "link": ""},
+    {"group": "Meeting agendas and notes", "name": "Agenda 2022-9-17.docx", "link": ""},
+    {"group": "Financials", "name": "Cash Statement YTD 2026-12-06.xls", "link": ""},
+    {"group": "Financials", "name": "Cash Statement YTD 2026-8-2.pdf", "link": ""},
+    {"group": "Financials", "name": "Cash Statement YTD 2026-3-14.pdf", "link": ""},
+    {"group": "Financials", "name": "Cash Statement YTD 2025-10-22.pdf", "link": ""},
+    {"group": "Financials", "name": "Cash Statement YTD 2025-8-2.pdf", "link": ""},
+    {"group": "Financials", "name": "Cash Statement YTD 2025-5-4.pdf", "link": ""},
+    {"group": "Financials", "name": "Cash Statement YTD 2025-2-1.pdf", "link": ""},
+    {"group": "Financials", "name": "Cash Statement YTD 2024-10-13.pdf", "link": ""},
+    {"group": "Financials", "name": "Cash Statement YTD 2024-8-3.pdf", "link": ""},
+    {"group": "Financials", "name": "Cash Statement YTD 2024-5-3.pdf", "link": ""},
+    {"group": "Financials", "name": "Cash Statement YTD 2024-2-3.pdf", "link": ""},
+    {"group": "Financials", "name": "Cash Statement YTD 2023-10-28.pdf", "link": ""},
+    {"group": "Financials", "name": "Cash Statement YTD 2023-6-5.pdf", "link": ""},
+    {"group": "Financials", "name": "Cash Statement YTD 2022-11-16.pdf", "link": ""},
+    {"group": "Financials", "name": "Cash Statement YTD 2022-09-04.xls", "link": ""},
+    {"group": "Financials", "name": "Cash Statement YTD 2022-07-23.xls", "link": ""},
+    {"group": "Financials", "name": "Twickett Point Appraisal 2022-8-31.PDF", "link": ""},
+    {"group": "Legal documents", "name": "Operating Agreement 12-1999.pdf", "link": ""},
+    {"group": "Legal documents", "name": "Articles of Organization 10-1999.pdf", "link": ""},
+    {"group": "Legal documents", "name": "1st Amendment to Operating Agreement 12-2000.pdf", "link": ""},
+    {"group": "Legal documents", "name": "2nd Amendment to Operating Agreement 1-2001.pdf", "link": ""},
+    {"group": "Legal documents", "name": "3rd Amendment to Operating Agreement 12-2015.pdf", "link": ""},
+    {"group": "Legal documents", "name": "4th Amendment to Operating Agreement 1-2023.pdf", "link": ""}
+  ],
+
+  // Business numbers only.
   contacts: [
     { role: "Caretaker", name: "Dana Barton", phone: "207-863-4898", note: "First call if anything goes wrong at the house" },
     { role: "Cleaner", name: "Donna Smith", phone: "207-863-4448", note: "Easiest to reach 7 to 7:45 am" },
@@ -104,29 +209,38 @@ window.TP = {
     { role: "Scheduler and weekly operations", name: "Nell", branch: "Jane" }
   ],
 
-  // Island guide tab. "checked" is the summer the hours were last confirmed.
+  // Island guide. "checked" is the summer the hours were last confirmed.
   island: [
-    { cat: "Swim and walk", name: "Basin falls", where: "Basin Preserve", what: "Jump in the falls about 3.5 hours after dead low. Paddle in or hike the Basin Preserve trails.", checked: 2026 },
+    { cat: "Getting here", name: "Maine State Ferry", where: "Rockland to Vinalhaven, about 1 hour 15 minutes", what: "Several round trips a day. Car reservations open one month ahead and are strongly recommended in summer; foot passengers just buy a ticket. Terminal 207-596-5400.", url: "https://www.maine.gov/mdot/ferry/vinalhaven/", checked: 2026 },
+    { cat: "Getting here", name: "Candi Barton", where: "207-863-2001", what: "Will book your round-trip car reservation for a fee. Call well ahead for July and August.", checked: 2026 },
+    { cat: "Getting here", name: "Parking in Rockland", where: "Next to the ferry terminal", what: "Pay-in-lane, credit card only, first come first served; it can't be reserved. Daily and weekly rates. Overflow at Buoy Park, Harbor Park and the Thorndike lot, plus Oceanside High School in summer.", url: "https://www.maine.gov/mdot/ferry/rockland/parking", checked: 2026 },
+    { cat: "Getting here", name: "Leaving the island", where: "Vinalhaven terminal 207-596-5450", what: "Without a car reservation, call the Vinalhaven terminal 24 hours before you leave for line-up instructions.", url: "https://www.maine.gov/mdot/ferry/vinalhaven/reservations", checked: 2026 },
+    { cat: "Getting here", name: "Directions to the point", where: "", what: "Directions, the padlock code and Wi-Fi come in the welcome email to confirmed guests the Thursday before you arrive.", checked: 2026 },
+    { cat: "Swim and walk", name: "Basin falls", where: "Basin Preserve", what: "Jump in the falls about 3.5 hours after dead low. Paddle in or hike the preserve's trails. See the tide chart below.", url: "https://www.mcht.org/preserve/basin-preserve/", checked: 2026 },
     { cat: "Swim and walk", name: "Gooseberry Island", where: "", what: "Best within an hour of low tide.", checked: 2026 },
     { cat: "Swim and walk", name: "Lawson's and Booth's quarries", where: "1 to 2 miles from the ferry", what: "Clear fresh water and flat granite. Any tide; good for afternoons.", checked: 2026 },
-    { cat: "Swim and walk", name: "Lane's Island Preserve", where: "10-minute walk from town", what: "45 acres of moor and shore, about 1.5 miles of trails and a cobble beach.", checked: 2026 },
-    { cat: "Swim and walk", name: "Land Trust walks", where: "Maps at Skoog Park kiosk", what: "Armbrust Hill, Huber Preserve, Tip Toe Mountain, Perry Creek, Middle Mountain, Geary's Beach. vinalhavenlandtrust.org has a hiking app.", checked: 2026 },
-    { cat: "Out on the water", name: "Tidewater Motel rentals", where: "207-863-4618", what: "Bikes, kayaks and canoes; they will drop boats at the Basin. Reserve ahead. thetidewatervh.com", checked: 2026 },
-    { cat: "Out on the water", name: "Hurricane Island", where: "Day use", what: "Public trails on the north and central island; float on the east side. hurricaneisland.net", checked: 2026 },
-    { cat: "Out on the water", name: "White Islands", where: "West shore", what: "Snug anchorage, small beaches as the tide falls, sunset over the Camden Hills.", checked: 2026 },
-    { cat: "Out on the water", name: "Seals on the ledges", where: "", what: "Best around low tide when the rocks are exposed.", checked: 2026 },
-    { cat: "Food", name: "Carver's Market", where: "Town", what: "Groceries.", checked: 2026 },
+    { cat: "Swim and walk", name: "Lane's Island Preserve", where: "10-minute walk from town", what: "45 acres of moor and shore, about 1.5 miles of trails and a cobble beach.", url: "https://www.mainetrailfinder.com/trails/trail/lane-s-island-preserve", checked: 2026 },
+    { cat: "Swim and walk", name: "Land Trust walks", where: "Maps at the Skoog Park kiosk", what: "Armbrust Hill, Huber Preserve, Tip Toe Mountain, Perry Creek, Middle Mountain, Geary's Beach. The Land Trust has a hiking app.", url: "https://www.vinalhavenlandtrust.org", checked: 2026 },
+    { cat: "On the water", name: "Tidewater rentals", where: "207-863-4618", what: "Bikes, kayaks and canoes; they will drop boats at the Basin. Reserve ahead.", url: "https://www.thetidewatervh.com", checked: 2026 },
+    { cat: "On the water", name: "Catboat Swallow", where: "At the float", what: "Twicket Point's 14-foot catboat, for everyone after a checkout with Geoff.", checked: 2026 },
+    { cat: "On the water", name: "Hurricane Island", where: "Day use by boat", what: "Public trails on the north and central island; float on the east side.", url: "https://www.hurricaneisland.org", checked: 2026 },
+    { cat: "On the water", name: "White Islands", where: "West shore", what: "Snug anchorage, small beaches as the tide falls, sunset over the Camden Hills.", checked: 2026 },
+    { cat: "On the water", name: "Seals on the ledges", where: "", what: "Best around low tide when the rocks are exposed.", checked: 2026 },
+    { cat: "Food", name: "Carver's Harbor Market", where: "36 W Main St", what: "Groceries.", checked: 2026 },
     { cat: "Food", name: "Fisherman's Co-op", where: "11 W Main St, 207-863-2263", what: "Live lobsters; call for hours.", checked: 2026 },
     { cat: "Food", name: "Sherry's Kitchen", where: "30 Main St, 207-475-6812", what: "Espresso, frittatas, baked goods. Summer 2026: Fri 7:30 to 2, Sat 8 to 12, Sun 9 to 1.", checked: 2026 },
-    { cat: "Food", name: "Surfside", where: "35 W Main St, 207-863-2767", what: "Early lobsterman's breakfast on the wharf, about 4:30 to 10:30 am.", checked: 2026 },
-    { cat: "Food", name: "Greet's Eats", where: "Food truck", what: "Lobster rolls and burgers, 11 to 2; get there by 11:30.", checked: 2026 },
+    { cat: "Food", name: "Surfside", where: "35 W Main St, 207-863-2767", what: "Early lobsterman's breakfast on the wharf, about 4:30 to 10:30 am. Known for fish cakes.", checked: 2026 },
+    { cat: "Food", name: "Greet's Eats", where: "Food truck by the ferry lot", what: "Lobster rolls and burgers, 11 to 2; get there by 11:30.", checked: 2026 },
     { cat: "Food", name: "Island Wave and Blue's", where: "Food trucks", what: "Empanadas and arepas by the pond; Blue's for breakfast and lunch, 8 to 2.", checked: 2026 },
     { cat: "Food", name: "Sand Bar", where: "63 Main St, 207-863-4500", what: "Pizza, seafood and drinks, 11 to 8.", checked: 2026 },
     { cat: "Food", name: "Vinalhaven Candy Co.", where: "35 W Main St, 207-863-2041", what: "Evening ice cream on the porch over the harbor, 11:30 to 8.", checked: 2026 },
-    { cat: "Food", name: "North Haven by boat", where: "Nebo Lodge, The Landing, Turner Farm", what: "Nebo for dinner (207-867-2007); The Landing across from the ferry (207-863-5186); Turner Farm stand and Sunday brunch (207-867-4962).", checked: 2026 },
+    { cat: "Food", name: "Nebo Lodge", where: "North Haven, 207-867-2007", what: "Dinner across the Thoroughfare by boat.", url: "https://www.nebolodge.com", checked: 2026 },
+    { cat: "Food", name: "Turner Farm", where: "North Haven, 207-867-4962", what: "Farm stand and Sunday brunch. The Landing, across from the North Haven ferry, is another stop (207-863-5186).", url: "https://www.turnerfarm.com", checked: 2026 },
     { cat: "Shops and town", name: "Go Fish", where: "56 Main St, 207-863-4193", what: "Penny candy, toys, crafts. Mon to Sat 10 to 5, Sun 10 to 2.", checked: 2026 },
     { cat: "Shops and town", name: "Second Hand Prose", where: "Main St", what: "Used books for the library, Mon to Sat 10 to 2.", checked: 2026 },
     { cat: "Shops and town", name: "Saturday market", where: "Field by Union Church", what: "Baked goods, chowder, pies and crafts on Saturday mornings.", checked: 2026 },
-    { cat: "Shops and town", name: "The Wind", where: "Ferry terminal and post office", what: "The island weekly: walks, talks, suppers and music.", checked: 2026 }
+    { cat: "Shops and town", name: "Grimes and Skoog parks", where: "By the ferry landing", what: "Short paths and picnic spots on Sand Cove; the Land Trust office is at Skoog Park.", checked: 2026 },
+    { cat: "Shops and town", name: "The Wind", where: "Ferry terminal and post office", what: "The island weekly: walks, talks, suppers and music.", checked: 2026 },
+    { cat: "Shops and town", name: "Town of Vinalhaven", where: "207-863-4471", what: "Town office, dump hours and notices.", url: "https://www.townofvinalhaven.org", checked: 2026 }
   ]
 };
