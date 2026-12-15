@@ -392,6 +392,31 @@ const draft = (outId, subject, body) => {
   document.getElementById(outId + '-copy').onclick = () => navigator.clipboard?.writeText('Subject: ' + subject + '\n\n' + body).catch(() => {});
 };
 
+
+// ---------- Sun and moon (computed on the page) ----------
+const LAT = 44.05, LON = -68.83, RAD = Math.PI/180;
+function sunTimes(day) {
+  const jd = (+new Date(day.getFullYear(), day.getMonth(), day.getDate(), 12) / 864e5) + 2440587.5;
+  const n = Math.round(jd - 2451545 + 0.0008), Js = n - LON/360;
+  const M = (357.5291 + 0.98560028*Js) % 360, Mr = M*RAD;
+  const C = 1.9148*Math.sin(Mr) + 0.02*Math.sin(2*Mr) + 0.0003*Math.sin(3*Mr);
+  const L = ((M + C + 282.9372) % 360) * RAD;
+  const Jt = 2451545 + Js + 0.0053*Math.sin(Mr) - 0.0069*Math.sin(2*L);
+  const d = Math.asin(Math.sin(L)*Math.sin(23.4397*RAD));
+  const w = Math.acos((Math.sin(-0.833*RAD) - Math.sin(LAT*RAD)*Math.sin(d)) / (Math.cos(LAT*RAD)*Math.cos(d))) / RAD;
+  const toDate = j => new Date((j - 2440587.5) * 864e5);
+  return { rise: toDate(Jt - w/360), set: toDate(Jt + w/360) };
+}
+function moon(t) {
+  const P = 29.530588853, age = ((((+t - Date.UTC(2000,0,6,18,14)) / 864e5) % P) + P) % P;
+  const illum = (1 - Math.cos(2*Math.PI*age/P)) / 2;
+  const names = ['New moon','Waxing crescent','First quarter','Waxing gibbous','Full moon','Waning gibbous','Last quarter','Waning crescent'];
+  return { age, illum, name: names[Math.floor((age/P)*8 + 0.5) % 8] };
+}
+const moonIcon = (m, r = 11) => { const k = Math.cos(2*Math.PI*m.age/29.530588853), waxing = m.age < 14.765;
+  const rx = Math.abs(k)*r, sweepOuter = waxing ? 1 : 0, sweepInner = (k > 0) === waxing ? 0 : 1;
+  return `<svg viewBox="-12 -12 24 24" width="${2*r+2}" height="${2*r+2}" class="moon" aria-hidden="true"><circle r="${r}" class="mdark"/><path class="mlit" d="M0,${-r} A${r},${r} 0 0 ${sweepOuter} 0,${r} A${rx},${r} 0 0 ${sweepInner} 0,${-r}Z"/></svg>`; };
+
 // ---------- Tides ----------
 async function tides() {
   const box = document.getElementById('tides'); if (!box) return;
@@ -415,7 +440,7 @@ async function tides() {
     const ticks = []; for (let v = Math.ceil(vmin); v <= vmax; v += 2) ticks.push(v);
     const now = Date.now();
     const svg = `<svg viewBox="0 0 ${W} ${H}" class="tidesvg" role="img" aria-label="Tide curve for the next seven days">
-      ${days.slice(0,7).map((d,i) => i%2 ? `<rect class="dayshade" x="${X(d)}" y="${P.t}" width="${X(d+864e5)-X(d)}" height="${H-P.t-P.b}"/>` : '').join('')}
+      ${days.slice(0,7).map(d => { const s = sunTimes(new Date(d)); return band(d, +s.rise, 'night') + band(+s.set, d + 864e5, 'night'); }).join('')}
       ${lows.map(l => band(+l.t - 36e5, +l.t + 36e5, 'goose')).join('')}
       ${lows.map(l => band(+l.t + 3.5*36e5 - 18e5, +l.t + 3.5*36e5 + 18e5, 'basin')).join('')}
       ${ticks.map(v => `<line class="grid" x1="${P.l}" x2="${W-P.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${P.l-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`).join('')}
@@ -425,13 +450,26 @@ async function tides() {
       ${days.slice(0,7).map(d => `<text class="ax day" x="${(X(d)+X(d+864e5))/2}" y="${H-P.b+18}" text-anchor="middle">${fmt(new Date(d),{weekday:'short'})}</text><text class="ax" x="${(X(d)+X(d+864e5))/2}" y="${H-P.b+33}" text-anchor="middle">${fmt(new Date(d),{month:'short',day:'numeric'})}</text>`).join('')}
       <text class="ax" x="${P.l}" y="16">feet above mean lower low water</text>
     </svg>`;
+    const nx = ex.find(x => +x.t > now), sm = moon(spring.t);
+    const strip = days.slice(0,7).map(d => { const dd = new Date(d), s = sunTimes(dd), m = moon(new Date(d + 432e5));
+      const ext = ex.filter(x => +x.t >= d && +x.t < d + 864e5);
+      return `<div class="tdcard"><b>${fmt(dd,{weekday:'short'})} <small>${fmt(dd,{month:'short',day:'numeric'})}</small></b>
+        <div class="row" style="gap:6px">${moonIcon(m)}<small>${Math.round(m.illum*100)}%</small></div>
+        <small>Sun ${tm(s.rise)} to ${tm(s.set)}</small>
+        <small>${ext.map(x => `${x.type==='H'?'High':'Low'} ${tm(x.t)}`).join('<br>')}</small>
+        ${(bj => `<small class="bj">${bj.length ? 'Basin jump ' + bj.map(tm).join(', ') : 'No daylight Basin jump'}</small>`)(ext.filter(x => x.type==='L').map(l => new Date(+l.t + 3.5*36e5)).filter(t => t > s.rise && t < s.set))}</div>`; }).join('');
     box.innerHTML = `
-      <div class="spring card"><div><span class="note">Next spring tide (highest high in the coming month)</span>
-        <div class="big">${spring.v.toFixed(1)} ft</div>
-        <p>${fmt(spring.t,{weekday:'long',month:'long',day:'numeric'})} at ${tm(spring.t)}</p></div></div>
+      <div class="tidetop">
+        <div class="spring card"><div><span class="note">Next spring tide (highest high in the coming month)</span>
+          <div class="big">${spring.v.toFixed(1)} ft</div>
+          <p>${fmt(spring.t,{weekday:'long',month:'long',day:'numeric'})} at ${tm(spring.t)}</p>
+          <p class="note row" style="gap:6px">${moonIcon(sm, 9)} ${sm.name}, ${Math.round(sm.illum*100)}% lit</p></div></div>
+        ${nx ? `<div class="card nowcard"><span class="note">Right now</span><div class="big">${nx.type==='H' ? 'Rising' : 'Falling'}</div><p>${nx.type==='H'?'High':'Low'} of ${nx.v.toFixed(1)} ft at ${tm(nx.t)}${+nx.t - now > 864e5 ? ' ' + fmt(nx.t,{weekday:'short'}) : ''}</p></div>` : ''}
+      </div>
       <p class="note swipe">Swipe the chart to see the whole week.</p><div class="tidewrap">${svg}</div>
-      <div class="legend"><span><i class="sw basin"></i>Basin jump window (3.5 h after low)</span><span><i class="sw goose"></i>Gooseberry (within 1 h of low)</span><span><i class="sw nowk"></i>Now</span></div>
-      <p class="note">Predictions from NOAA station ${S.tide_station} (Vinalhaven), updated each time the page loads.</p>`;
+      <div class="tdays">${strip}</div>
+      <div class="legend"><span><i class="sw basin"></i>Basin jump window (3.5 h after low)</span><span><i class="sw goose"></i>Gooseberry (within 1 h of low)</span><span><i class="sw nowk"></i>Now</span><span><i class="sw night"></i>Night</span></div>
+      <p class="note">Tide predictions come live from NOAA station ${S.tide_station} (Vinalhaven) each time the page loads. Sunrise, sunset and moon phase are calculated on this page.</p>`;
   } catch (e) {
     box.innerHTML = `<p class="note">Live tides load on the site from NOAA (station ${S.tide_station}); they can't load right now. For the Basin, add 3.5 hours to each low tide.</p>`;
   }
