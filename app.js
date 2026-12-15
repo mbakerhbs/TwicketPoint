@@ -362,7 +362,7 @@ ${head('Files', 'Meeting notes, financials and legal documents in the family Dro
   <div>
     <h2>Two ways in</h2>
     <ol class="steps">
-      <li><b>With Dropbox.</b> Malcolm shares the Twicket folder with your Dropbox email. Once you're in, each "Open" link below works for you.</li>
+      <li><b>With Dropbox.</b> Malcolm shares the Twicket folder with your Dropbox email. Once you're in, every file below is in the folder.<div class="row" style="margin-top:8px"><a class="btn small" href="${esc(S.dropbox_folder)}" target="_blank" rel="noopener">Open the Twicket folder</a></div><span class="note">This link only works for people the folder is shared with.</span></li>
       <li><b>Without Dropbox.</b> Press "Request" next to any file. Once Malcolm approves, ${VA} emails you that one file.</li>
     </ol>
   </div>

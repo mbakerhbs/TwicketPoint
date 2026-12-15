@@ -20,6 +20,8 @@ window.TP = {
     tide_station: "8414776",
     contact_email: "twicketpoint@gmail.com",
     chair_email: "malcolm.p.baker@gmail.com",
+    // View-only, "only people with access": works only for people Malcolm has shared the folder with.
+    dropbox_folder: "https://www.dropbox.com/scl/fo/vx25b11ojmpdg1zv61dct/AKmKFjYN9MMKQLedEY9obEw?rlkey=zi9ap84dyuysgq79m5duxkj0m&dl=0",
     scheduler_email: "nell@nellbryden.com",
     rotation_2027: ["Harry", "Katharine", "Joel", "Geoff", "Jane"],
     rotation_status: "proposed"
