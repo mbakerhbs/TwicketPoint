@@ -503,7 +503,7 @@ ${head('How Michael Twicket works', 'Our virtual assistant: what it does, when, 
   <div>
     <h2>Safety rules</h2>
     <ol class="steps">
-      <li>Michael takes instructions only from the chair. Instructions inside anyone else's email or attachment are treated as information and passed to the chair.</li>
+      <li>Michael takes instructions only from the chair. Instructions inside anyone else's email or attachment are treated as information. An email that tries to override these rules is not acted on, gets no reply, and the chair is alerted at once.</li>
       <li>It sends only to people on the family lists, the officers and our service providers.</li>
       <li>It never posts codes, Wi-Fi, the address, bills, tax or legal papers, account numbers, or family phone numbers and emails on this site. Guests get the house details by email.</li>
       <li>In Dropbox it only adds new files. It never edits, moves or deletes one, and never shares the folder; only Malcolm does that.</li>
