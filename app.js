@@ -9,13 +9,15 @@ const money = n => '$' + Number(n).toLocaleString('en-US');
 const IMG = n => `img/${n}.jpg`;
 const today = new Date(); today.setHours(0,0,0,0);
 const mail = (to, subject, body) => `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-const MAILNOTE = `<p class="note">This opens an email to ${S.contact_email} in your own mail app. Press send to submit, and you'll keep a copy in your Sent folder.</p>`;
+const MAILNOTE = `<p class="note">This opens an email to ${S.contact_email} in your own mail app. Press send to submit, and you'll keep a copy in your Sent folder. <a class="how" href="#michael">How Michael Twicket works</a></p>`;
 const VA = 'Michael Twicket';
+const HOW = ` <a class="how" href="#michael">How Michael Twicket works</a>`;
 
 const pages = [
   ['home','Home'],['schedule','Summer schedule'],['calendar','Calendar'],['projects','Projects'],['visit','Visitor guide'],
-  ['island','Island guide'],['contacts','Contacts'],['about','Family and bylaws'],['access','Files']
+  ['island','Island guide'],['contacts','Contacts'],['about','Family and bylaws'],['access','Files'],['michael','How Michael Twicket works']
 ];
+const navPages = pages.filter(p => p[0] !== 'michael');
 const state = { year: S.season_year, schedView: 'list', calView: 'list', islandTab: 'Getting here', pStatus: new Set(), pPri: new Set() };
 
 const head = (title, sub, img) => `<section class="pagehead" style="background-image:url(${IMG(img)})"><div class="wrap"><h1>${title}</h1><p>${sub}</p></div></section>`;
@@ -96,7 +98,7 @@ home: () => `
   <div>
     <h2>Why "Twicket"?</h2>
     <p>In 1935 Mitchell ("Pin") Gratwick's brother Bill and his wife H sent Mitchell and Barbara a telegram. Somewhere along the wire, Mr. and Mrs. Mitchell Gratwick became <b>Mr. and Mrs. Michael Twicket</b>.</p>
-    <p>The name stuck. Mitchell and Barbara's place on Barton's Island became Twicket, and the point became Twicket Point. Today Michael Twicket is also the name of our virtual assistant, who answers <a href="mailto:${S.contact_email}">${S.contact_email}</a>.</p>
+    <p>The name stuck. Mitchell and Barbara's place on Barton's Island became Twicket, and the point became Twicket Point. Today Michael Twicket is also the name of our virtual assistant, who answers <a href="mailto:${S.contact_email}">${S.contact_email}</a>.${HOW}</p>
     <p><a href="#about">Where the family comes from</a></p>
   </div>
 </div></section>
@@ -115,9 +117,25 @@ home: () => `
   <img class="photo" src="${IMG('boathouse')}" alt="Sunset reflected in the boathouse windows">
   <div>
     <h2>Run by the family, for the family</h2>
-    <p>Five branch managers look after Twicket Point. Requests, bills, reminders and meeting notes go through Michael Twicket, our virtual assistant. Email <a href="mailto:${S.contact_email}">${S.contact_email}</a>.</p>
+    <p>Five branch managers look after Twicket Point. Requests, bills, reminders and meeting notes go through Michael Twicket, our virtual assistant. Email <a href="mailto:${S.contact_email}">${S.contact_email}</a>.${HOW}</p>
     <div class="chips">${D.officers.map(o => `<span class="tag">${esc(o.name)}: ${esc(o.role)}</span>`).join('')}</div>
     <p><a href="#about">Family tree and bylaws</a> · <a href="#projects">Projects</a></p>
+  </div>
+</div></section>
+<section class="band"><div class="wrap split">
+  <div>
+    <h2>Make this site better</h2>
+    <p>Something missing, wrong or hard to find? Suggest a change. Ideas go to the chair, and approved changes usually appear within a few days.</p>
+  </div>
+  <div>
+    <form id="web">
+      <label>Your name<input id="wb-name" required autocomplete="name"></label>
+      <label>Which page<select id="wb-page">${navPages.map(p => `<option>${p[1]}</option>`).join('')}<option>Something new</option></select></label>
+      <label>Your idea<textarea id="wb-note" rows="4" required></textarea></label>
+      <div class="row"><button class="btn">Email my idea</button></div>
+      ${MAILNOTE}
+    </form>
+    <div id="wb-out"></div>
   </div>
 </div></section>`,
 
@@ -151,7 +169,7 @@ ${head(`Summer schedule`, 'Saturday to Saturday. Book the whole point or one hal
   <div>
     <h2>How weeks are assigned</h2>
     <ol class="steps">
-      <li>Requests open ${fmt(pd(S.requests_open),{month:'long',day:'numeric'})}: write to Nell, email ${S.contact_email}, or use the form below.</li>
+      <li>Requests open ${fmt(pd(S.requests_open),{month:'long',day:'numeric'})}: write to Nell, email ${S.contact_email}, or use the form below.${HOW}</li>
       <li>If two branches want the same week, we first suggest sharing it.</li>
       <li>If sharing doesn't work, a branch order breaks the tie: ${S.rotation_2027.join(', ')}, shifting by one each year. <span class="tag">Proposed, not yet approved</span></li>
       <li>From ${fmt(pd(S.renters_from),{month:'long',day:'numeric'})}, open weeks go first come, first served, to family and friends alike.</li>
@@ -200,15 +218,7 @@ ${head('Calendar', 'Meetings, bills, deadlines and the season.', 'rays')}
   </div>
 </div></section>
 <section class="band"><div class="wrap">
-  <h2>How Michael Twicket works</h2>
-  <p>Michael Twicket is our virtual assistant: an AI that reads and sends the property's email, with the chair approving what goes out.</p>
-  <div class="grid">
-    <div class="card"><h3>Reading mail</h3><p>It checks ${S.contact_email} about 8 am and 5 pm Eastern: week requests, agenda items, project updates and file requests.</p></div>
-    <div class="card"><h3>Sending</h3><p>For now, the chair approves every email and every change before it goes out, so replies usually follow within a day.</p></div>
-    <div class="card"><h3>Reminders</h3><p>No reply in 72 hours brings a reminder; after another 72 hours, a second one with the chair copied. Then it stops and tells the chair.</p></div>
-    <div class="card"><h3>Meetings</h3><p>It collects items, drafts the agenda a week ahead in the usual format, sends it with the financials once approved, and files agendas and notes in Dropbox.</p></div>
-    <div class="card"><h3>Privacy</h3><p>It never posts codes, Wi-Fi, the address, bills, account numbers or family phone numbers here. Guests get those by email.</p></div>
-  </div>
+  <div class="card howcard"><h3>How meetings are run</h3><p>Michael Twicket collects agenda items, drafts the agenda a week ahead, sends it with the financials once the chair approves, and files agendas and notes in Dropbox. The full timeline, reminders and response times are on one page.</p><a class="btn ghost" href="#michael">How Michael Twicket works</a></div>
 </div></section>`,
 
 projects: () => {
@@ -228,7 +238,7 @@ ${head('Projects', 'What we are working on, what can wait, and what is done.', '
     <div><span class="flabel">Priority</span><div class="chips">${PRI.map(([k]) => chip('pp', k, D.projects.filter(p => p.priority === k).length)).join('')}</div></div>
     ${fs.size || fp.size ? `<button type="button" class="linkbtn" data-pclear="1">Show all</button>` : ''}
   </div>
-  <p class="note">Showing ${list.length} of ${D.projects.length}. Tap any filters to combine them. Priority: High is this season; Medium is the next year or two; Low is set aside; Someday is an idea worth keeping. Geoff manages priorities, and the list is updated from meeting notes. Send updates to Geoff or ${S.contact_email}.</p>
+  <p class="note">Showing ${list.length} of ${D.projects.length}. Tap any filters to combine them. Priority: High is this season; Medium is the next year or two; Low is set aside; Someday is an idea worth keeping. Geoff manages priorities, and the list is updated from meeting notes. Send updates to Geoff or ${S.contact_email}.${HOW}</p>
   <div class="scroll"><table class="stack projects"><thead><tr><th>Project</th><th>Status</th><th>Priority</th><th>Who</th><th>Area</th><th>Details</th></tr></thead><tbody>
     ${list.map(p => `<tr><td><b>${esc(p.name)}</b></td><td>${stag(p.status)}${p.done ? ` <small class="note">${esc(p.done)}</small>` : ''}</td><td>${p.priority ? `<span class="tag pri-${p.priority.toLowerCase()}">${esc(p.priority)}</span>` : ''}</td><td>${esc(p.owner)}</td><td>${esc(p.area)}</td><td>${esc(p.notes)}</td></tr>`).join('') || `<tr><td colspan="6" class="note">No projects match these filters.</td></tr>`}
   </tbody></table></div>
@@ -250,7 +260,7 @@ ${head('Visitor guide', `Arrive after ${S.arrival}, leave by ${S.departure}. Lea
     <h2>Before you go</h2>
     <ol class="steps">
       <li>Book the ferry from Rockland; car reservations open a month ahead. Candi Barton can book for you for a fee. See <a href="#island">Getting here</a>.</li>
-      <li>Look for the welcome email from ${VA} on the Thursday before you arrive: directions, the padlock code, Wi-Fi and who is before and after you.</li>
+      <li>Look for the welcome email from ${VA} on the Thursday before you arrive: directions, the padlock code, Wi-Fi and who is before and after you.${HOW}</li>
       <li>Coordinate early arrival with the people leaving that morning, so Donna has time to clean.</li>
       <li>Bring food for the week; Carver's Harbor Market in town has the basics.</li>
     </ol>
@@ -286,7 +296,7 @@ ${head('Visitor guide', `Arrive after ${S.arrival}, leave by ${S.departure}. Lea
   <div class="grid">
     <div class="card"><h3>What you can use</h3><p>The float, the moorings, the Boathouse and the catboat Swallow (after a checkout with Geoff).</p></div>
     <div class="card"><h3>Good manners</h3><p>Check in with whoever has the point that week, leave the Boathouse as you found it, and don't leave boats on the ocean-facing side of the float.</p></div>
-    <div class="card"><h3>Questions</h3><p>Waterfront and boats: Geoff. Bills: Joel. Anything else: <a href="mailto:${S.contact_email}">${S.contact_email}</a>.</p></div>
+    <div class="card"><h3>Questions</h3><p>Waterfront and boats: Geoff. Bills: Joel. Anything else: <a href="mailto:${S.contact_email}">${S.contact_email}</a>.${HOW}</p></div>
   </div>
 </div></section>`,
 
@@ -333,7 +343,7 @@ ${head('Contacts', 'Who to call on the island, and who looks after what.', 'fog'
 <section class="band alt"><div class="wrap">
   <h2>In the family</h2>
   <div class="grid">${D.officers.map(o => `<div class="card"><h3>${esc(o.name)}</h3><p>${esc(o.role)}</p><p class="note">${esc(o.branch)} branch</p></div>`).join('')}</div>
-  <p>Anything else: email <a href="mailto:${S.contact_email}">${S.contact_email}</a>.</p>
+  <p>Anything else: email <a href="mailto:${S.contact_email}">${S.contact_email}</a>.${HOW}</p>
 </div></section>`,
 
 about: () => `
@@ -373,7 +383,7 @@ ${head('Family and bylaws', 'Five branches, one place, and the rules we keep it 
       </ol>
     </div>
   </div>
-  <p class="note">Compiled from family accounts, Buffalo Architecture and History (Gratwicks in Buffalo), the Southborough Historical Society, and published biographies of Edward Burnett and Henry J. Raymond. Corrections welcome at ${S.contact_email}.</p>
+  <p class="note">Compiled from family accounts, Buffalo Architecture and History (Gratwicks in Buffalo), the Southborough Historical Society, and published biographies of Edward Burnett and Henry J. Raymond. Corrections welcome at ${S.contact_email}.${HOW}</p>
 </div></section>
 <section class="band alt"><div class="wrap split">
   <div>
@@ -394,6 +404,109 @@ ${head('Family and bylaws', 'Five branches, one place, and the rules we keep it 
 </div></section>
 <section class="band"><div class="wrap"><p class="note">This is a plain-language summary, not a legal document; the signed agreement governs. The operating agreement and amendments are listed on the <a href="#access">Files</a> page.</p></div></section>`,
 
+michael: () => {
+  const duty = [
+    ['January 1','Announces that summer requests are open; asks Joel for the year\'s taxes, insurance, assessments and billing dates','Everyone; Joel'],
+    ['January 15, then every two weeks to Labor Day','Sends Nell the current schedule to confirm or correct, and asks for any missing point person','Nell'],
+    ['March 1','Open weeks offered to outside renters, through Nell','Nell'],
+    ['April 1 and September 1','Reminders to plan the float launch and haul-out with Pete Gasperini','Geoff, Malcolm'],
+    ['April 15','Usage and waterfront bills, due May 1, Joel copied','Each household; satellite households'],
+    ['Joel\'s date','Branch assessment bills, Joel copied','Branch payers'],
+    ['May 1 and September 1','Draft opening and closing emails to the caretaker and plumber for Philip to edit and approve','Philip'],
+    ['From May 1, every two weeks','Asks Joel which payments have arrived; reminds anyone unpaid on May 1 and May 15','Joel; payers'],
+    ['June 15','Checks every Island guide listing and proposes changes','Malcolm'],
+    ['Monday before each arrival','Asks Nell again if a point person or email is missing','Nell'],
+    ['Thursday before each arrival','Welcome email: arrival and departure times, ferry, directions, padlock code, Wi-Fi, house rules, services','Point person, Nell copied'],
+    ['Friday of each stay','Departure reminder with the cleaning checklist','Point person, Nell copied'],
+    ['Two weeks before each meeting, and monthly in summer','Sends Geoff the project list to update','Geoff']
+  ];
+  const countdown = [
+    ['When a meeting is set','Calendar invitation to the meeting invitees.'],
+    ['3 weeks before','Asks all five managers for agenda items. Anyone else can send items too.'],
+    ['2 weeks before','Asks Joel for the financials.'],
+    ['1 week before','Drafts the agenda in the usual format, carrying over anything not clearly settled at the last meeting, with who proposed each new item. Once the chair approves, sends it with the financials and saves it to Dropbox as "Agenda YYYY-M-D".'],
+    ['Day before','Reminder with the Zoom link.'],
+    ['Day after','Asks Philip for the notes, files them in Dropbox as "Meeting Notes YYYY-M-D", and updates projects and the calendar from them, with approval.']
+  ];
+  return `
+${head('How Michael Twicket works', 'Our virtual assistant: what it does, when, and how fast.', 'fog')}
+<section class="band"><div class="wrap split">
+  <div>
+    <h2>Who Michael Twicket is</h2>
+    <p>Michael Twicket is an AI assistant (Claude, made by Anthropic) set up by Malcolm to handle Twicket Point's paperwork: email, the calendar, reminders, bills, meeting agendas, filing and this website. It works only through <a href="mailto:${S.contact_email}">${S.contact_email}</a> and the family's shared files. The name comes from a <a href="#home">1935 telegram</a>.</p>
+    <p>It's not a person and it doesn't watch the inbox all day. For anything urgent at the house, call Dana Barton, the caretaker, at 207-863-4898. Emergencies: 911.</p>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="big">8 am · 5 pm</div><p>Inbox checked twice a day, Eastern time.</p></div>
+    <div class="card"><div class="big">About a day</div><p>Typical reply time, while the chair approves everything that goes out.</p></div>
+    <div class="card"><div class="big">72 hours</div><p>Before a friendly reminder, if Michael asked you for something.</p></div>
+  </div>
+</div></section>
+<section class="band alt"><div class="wrap">
+  <h2>What you can send</h2>
+  <div class="grid">
+    <div class="card"><h3>Week requests</h3><p>From January 1. Michael passes them to Nell, who confirms every booking. <a href="#schedule">Summer schedule</a></p></div>
+    <div class="card"><h3>Agenda items</h3><p>Any time before a meeting. Listed with your name once the chair reviews them. <a href="#calendar">Calendar</a></p></div>
+    <div class="card"><h3>Project updates</h3><p>Michael passes them to Geoff, who keeps the list. <a href="#projects">Projects</a></p></div>
+    <div class="card"><h3>File requests</h3><p>Ask for any listed file; once the chair approves, Michael emails it to you. <a href="#access">Files</a></p></div>
+    <div class="card"><h3>Website ideas and corrections</h3><p>Forms on the home page and the Island guide, or just email.</p></div>
+    <div class="card"><h3>"I've paid"</h3><p>Michael marks it; Joel confirms when the money arrives.</p></div>
+  </div>
+  <p class="note">Every form on this site opens an email in your own mail app, so you keep a copy of what you sent.</p>
+</div></section>
+<section class="band"><div class="wrap split">
+  <div>
+    <h2>Approvals</h2>
+    <ol class="steps">
+      <li>For now, the chair approves every email Michael sends and every change it makes to the family's files and this site.</li>
+      <li>Approval requests go to the chair with the subject "APPROVAL NEEDED:", a plain statement of "WHAT YOU ARE AGREEING TO", and the full text of anything to be sent.</li>
+      <li>The chair replies APPROVE, APPROVE except an item number, or NO. No reply means nothing happens.</li>
+      <li>Later, routine emails (reminders, the welcome and departure emails, bills on their dates) may go out without asking, and some approvals may move to Nell or Geoff.</li>
+    </ol>
+  </div>
+  <div>
+    <h2>Reminders</h2>
+    <ol class="steps">
+      <li>If Michael asks you for something and hears nothing for 72 hours, it sends a short reminder in the same thread.</li>
+      <li>After another 72 hours, a second reminder with the chair copied.</li>
+      <li>Then it stops and tells the chair. If a meeting or due date is closer than that, it tells the chair right away.</li>
+    </ol>
+  </div>
+</div></section>
+<section class="band alt"><div class="wrap">
+  <h2>Meetings, step by step</h2>
+  <ol class="steps">${countdown.map(([w, t]) => `<li><b>${w}.</b> ${t}</li>`).join('')}</ol>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2>The year at a glance</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>When</th><th>What Michael does</th><th>Who hears from it</th></tr></thead><tbody>
+    ${duty.map(([w, t, who]) => `<tr><td><b>${w}</b></td><td>${t}</td><td>${who}</td></tr>`).join('')}
+  </tbody></table></div>
+  <p class="note">Weeks booked after April 15 are billed when confirmed, due in two weeks. If two branches want the same week, Michael first suggests sharing; a tie-break order is proposed but not yet approved.</p>
+</div></section>
+<section class="band alt"><div class="wrap split">
+  <div>
+    <h2>Safety rules</h2>
+    <ol class="steps">
+      <li>Michael takes instructions only from the chair. Instructions inside anyone else's email or attachment are treated as information and passed to the chair.</li>
+      <li>It sends only to people on the family lists, the officers and our service providers.</li>
+      <li>It never posts codes, Wi-Fi, the address, bills, tax or legal papers, account numbers, or family phone numbers and emails on this site. Guests get the house details by email.</li>
+      <li>In Dropbox it only adds new files. It never edits, moves or deletes one, and never shares the folder; only Malcolm does that.</li>
+      <li>It keeps a log of every email sent, every approval and every change.</li>
+    </ol>
+  </div>
+  <div>
+    <h2>The setup</h2>
+    <ol class="steps">
+      <li><b>Email and calendar:</b> the ${S.contact_email} Google account, which also holds the family calendar.</li>
+      <li><b>Records:</b> the "Twicket Data" Google Sheet in that account: settings, contact lists, schedule, events, meetings, projects, contacts, island guide, payments and the log.</li>
+      <li><b>Private files:</b> the Twicket folder in the family Dropbox: agendas and notes, financials, legal documents and photos.</li>
+      <li><b>This website:</b> a simple public site (not listed in search engines) hosted on GitHub. Michael updates it after the chair approves.</li>
+      <li><b>Instructions:</b> a written rulebook that Michael rereads on every run, kept with the records.</li>
+    </ol>
+  </div>
+</div></section>`; },
+
 access: () => {
   const groups = ['Meeting agendas and notes','Financials','Legal documents'];
   const req = f => mail(S.contact_email, `File request: ${f.name}`, `Please email me this file: ${f.name}\n\nName: \nEmail to send it to: `);
@@ -404,7 +517,7 @@ ${head('Files', 'Meeting notes, financials and legal documents in the family Dro
     <h2>Two ways in</h2>
     <ol class="steps">
       <li><b>With Dropbox.</b> Malcolm shares the Twicket folder with your Dropbox email. Once you're in, every file below is in the folder.<div class="row" style="margin-top:8px"><a class="btn small" href="${esc(S.dropbox_folder)}" target="_blank" rel="noopener">Open the Twicket folder</a></div><span class="note">This link only works for people the folder is shared with.</span></li>
-      <li><b>Without Dropbox.</b> Press "Request" next to any file. Once Malcolm approves, ${VA} emails you that one file.</li>
+      <li><b>Without Dropbox.</b> Press "Request" next to any file. Once Malcolm approves, ${VA} emails you that one file.${HOW}</li>
     </ol>
   </div>
   <div>
@@ -530,7 +643,7 @@ function show() {
   const v = views[id] ? id : 'home';
   const keep = show.last === v ? scrollY : 0; show.last = v;
   document.getElementById('app').innerHTML = views[v]();
-  document.getElementById('nav').innerHTML = pages.map(([k, l]) => `<a href="#${k}"${k===v?' aria-current="page"':''}>${l}</a>`).join('');
+  document.getElementById('nav').innerHTML = navPages.map(([k, l]) => `<a href="#${k}"${k===v?' aria-current="page"':''}>${l}</a>`).join('');
   document.title = v === 'home' ? 'Twicket Point' : pages.find(p => p[0]===v)[1] + ' · Twicket Point';
   window.scrollTo(0, keep);
   if (v === 'island') tides();
@@ -547,6 +660,7 @@ function show() {
   const form = (id, fn) => { const f = document.getElementById(id); if (f) f.onsubmit = e => { e.preventDefault(); fn(); }; };
   form('req', () => draft('rq-out', `Week request: ${g('rq-week')}`, `Name: ${g('rq-name')}\nWeek: ${g('rq-week')}\nPart: ${g('rq-unit')}\n\n${g('rq-note')}`));
   form('ag', () => draft('ag-out', `Agenda item: ${g('ag-item')}`, `Proposed by: ${g('ag-name')}\nItem: ${g('ag-item')}\n\n${g('ag-note')}`));
+  form('web', () => draft('wb-out', `Website idea: ${g('wb-page')}`, `From: ${g('wb-name')}\nPage: ${g('wb-page')}\n\n${g('wb-note')}`));
   form('fb', () => draft('fb-out', `Island guide: ${g('fb-kind')}`, `From: ${g('fb-name')}\n\n${g('fb-note')}`));
   form('acc', () => draft('ac-out', 'Dropbox access request', `Name: ${g('ac-name')}\nDropbox email: ${g('ac-email')}\nBranch: ${g('ac-branch')}`));
 }
