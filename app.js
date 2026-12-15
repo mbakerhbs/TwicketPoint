@@ -469,9 +469,9 @@ async function tides() {
       <p class="note swipe">Swipe the chart to see the whole week.</p><div class="tidewrap">${svg}</div>
       <div class="tdays">${strip}</div>
       <div class="legend"><span><i class="sw basin"></i>Basin jump window (3.5 h after low)</span><span><i class="sw goose"></i>Gooseberry (within 1 h of low)</span><span><i class="sw nowk"></i>Now</span><span><i class="sw night"></i>Night</span></div>
-      <p class="note">Tide predictions come live from NOAA station ${S.tide_station} (Vinalhaven) each time the page loads. Sunrise, sunset and moon phase are calculated on this page.</p>`;
+      <p class="note">Tide predictions come from NOAA station ${S.tide_station} (Vinalhaven) when the page loads; sunrise, sunset and moon phase are calculated on this page. These may not be live or exact, so check <a href="https://www.usharbors.com/harbor/maine/rockland-harbor-me/tides/" target="_blank" rel="noopener">US Harbors (Rockland)</a> before timing a jump. Rockland runs a few minutes off Vinalhaven.</p>`;
   } catch (e) {
-    box.innerHTML = `<p class="note">Live tides load on the site from NOAA (station ${S.tide_station}); they can't load right now. For the Basin, add 3.5 hours to each low tide.</p>`;
+    box.innerHTML = `<p class="note">Live tides load on the site from NOAA (station ${S.tide_station}); they can't load right now. See <a href="https://www.usharbors.com/harbor/maine/rockland-harbor-me/tides/" target="_blank" rel="noopener">US Harbors (Rockland)</a> for today's tides; for the Basin, add 3.5 hours to each low.</p>`;
   }
 }
 
