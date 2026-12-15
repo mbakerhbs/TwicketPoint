@@ -350,13 +350,24 @@ about: () => `
 ${head('Family and bylaws', 'Five branches, one place, and the rules we keep it by.', 'reflect')}
 <section class="band"><div class="wrap">
   <h2>The family</h2>
-  <div class="tree">
-    <div class="row" style="justify-content:center;gap:28px">
-      <div class="person"><div class="face">MG</div><b>Mitchell Gratwick</b></div>
-      <div class="person"><div class="face">BG</div><b>Barbara Burnett Gratwick</b></div>
+  <p>Five branches, one for each of Mitchell and Barbara's children. Each branch names a manager; managers are shaded.</p>
+  <div class="scroll"><table class="famtable"><thead><tr><th></th>${D.family.branches.map(b => `<th>${b} branch</th>`).join('')}</tr></thead><tbody>
+    <tr><th>G1</th><td colspan="5" class="g1">${esc(D.family.G1)}</td></tr>
+    ${['G2','G3','G4'].map(g => `<tr><th>${g}</th>${D.family.branches.map(b => `<td>${(D.family[g][b] || []).map(([n, m]) => `<span class="fam${m ? ' mgr' : ''}">${esc(n)}${m ? ' <small>manager</small>' : ''}</span>`).join('') || '<span class="note">To come</span>'}</td>`).join('')}</tr>`).join('')}
+  </tbody></table></div>
+  <p class="note">The table lists family members we have an email address for. Emails stay private, on the family list only.</p>
+  <div class="grid" style="margin-top:18px">
+    <div class="card"><h3>Send a portrait</h3><p>A simple photo of yourself for the family tree, ideally taken at Twicket. Old photos of Mitchell and Barbara are very welcome too. Email it to Michael Twicket.</p><a class="btn" href="${mail(S.contact_email, 'Portrait for the family tree', 'Name:\nBranch:\n\n(Attach the photo to this email.)')}">Email a portrait</a></div>
+    <div class="card"><h3>Help fill in the family list</h3><p>Missing someone? Send names and email addresses: spouses, children, grandchildren. Michael adds them to the private family list after the branch manager or chair confirms, and only people with an email address appear here.</p>
+      <form id="fam">
+        <label>Your name<input id="fm-name" required autocomplete="name"></label>
+        <label>Branch<select id="fm-branch">${D.family.branches.map(b => `<option>${b}</option>`).join('')}</select></label>
+        <label>Names and emails to add or correct<textarea id="fm-note" rows="4" required placeholder="For example: Jane Doe, jane@example.com, Philip's daughter"></textarea></label>
+        <div class="row"><button class="btn ghost">Email the list</button></div>
+        ${MAILNOTE}
+      </form>
+      <div id="fm-out"></div>
     </div>
-    <div class="kids">${[['Harry','Philip'],['Katharine','Malcolm'],['Joel','Joel'],['Geoff','Geoff'],['Jane','Nell']].map(([n,m]) => `<div class="person"><div class="face">${n[0]}</div><b>${n}</b><span class="note">Branch manager: ${m}</span></div>`).join('')}</div>
-    <p class="note">Portraits to come.</p>
   </div>
 </div></section>
 <section class="band"><div class="wrap">
@@ -661,6 +672,7 @@ function show() {
   form('req', () => draft('rq-out', `Week request: ${g('rq-week')}`, `Name: ${g('rq-name')}\nWeek: ${g('rq-week')}\nPart: ${g('rq-unit')}\n\n${g('rq-note')}`));
   form('ag', () => draft('ag-out', `Agenda item: ${g('ag-item')}`, `Proposed by: ${g('ag-name')}\nItem: ${g('ag-item')}\n\n${g('ag-note')}`));
   form('web', () => draft('wb-out', `Website idea: ${g('wb-page')}`, `From: ${g('wb-name')}\nPage: ${g('wb-page')}\n\n${g('wb-note')}`));
+  form('fam', () => draft('fm-out', `Family list: ${g('fm-branch')} branch`, `From: ${g('fm-name')}\nBranch: ${g('fm-branch')}\n\n${g('fm-note')}`));
   form('fb', () => draft('fb-out', `Island guide: ${g('fb-kind')}`, `From: ${g('fb-name')}\n\n${g('fb-note')}`));
   form('acc', () => draft('ac-out', 'Dropbox access request', `Name: ${g('ac-name')}\nDropbox email: ${g('ac-email')}\nBranch: ${g('ac-branch')}`));
 }

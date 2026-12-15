@@ -136,6 +136,10 @@ footer a{color:#fff}
 .gen span{display:block;color:var(--soft);font-size:14px;margin-top:2px}
 .how{white-space:nowrap;font-weight:500}
 .howcard{display:grid;gap:8px;justify-items:start;max-width:760px}
+.famtable{min-width:760px}.famtable th:first-child{width:48px}
+.famtable td{vertical-align:top}.famtable td.g1{text-align:center;font-family:Newsreader,Georgia,serif;font-size:20px}
+.fam{display:block;padding:3px 8px;margin:2px 0;border-radius:6px}
+.fam.mgr{background:#f9dca4;color:#2a2418;font-weight:600}.fam.mgr small{font-weight:500;color:#6b5a2a;margin-left:4px}
 .btn.small{min-height:34px;padding:0 12px;font-size:14px;border-radius:8px}
 h2.pri{margin-top:28px;font-size:24px;display:flex;align-items:center;gap:10px}
 .tag.pri-high{background:var(--sun);color:#fff;border-color:var(--sun)}.tag.pri-medium{background:#2f6d94;color:#fff;border-color:#2f6d94}
@@ -165,7 +169,7 @@ h2.pri{margin-top:28px;font-size:24px;display:flex;align-items:center;gap:10px}
 </div></footer>
 
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<script src="data.js?v=6"></script>
-<script src="app.js?v=6"></script>
+<script src="data.js?v=7"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

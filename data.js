@@ -88,7 +88,15 @@ window.TP = {
   ],
 
   // Proposed agenda items, posted after the chair approves them.
-  agenda_items: [],
+  agenda_items: [
+    { meeting: "Dec 20, 2026", item: "Website for the family: TwicketPoint.org, features, who maintains it", by: "Steve" },
+    { meeting: "Dec 20, 2026", item: "Holding meeting dates; members who can't attend email updates", by: "Steve" },
+    { meeting: "Dec 20, 2026", item: "Insurance renewal due 1/13: liability-only vs. the Hanover package, and a rainy-day fund", by: "Joel; Malcolm" },
+    { meeting: "Dec 20, 2026", item: "Burying the electric line: cost, timing, funding, reimbursing Geoff", by: "Geoff; Steve" },
+    { meeting: "Dec 20, 2026", item: "New board: Laura B and Myles", by: "Joel" },
+    { meeting: "Dec 20, 2026", item: "Buildings and Grounds report for 2026, and the catboat Swallow", by: "Geoff" },
+    { meeting: "Dec 20, 2026", item: "Carried over from 8/2: wood chips, motel cable and trench, gangway, Twicket logs and pests, Granny's window rollers, moorings, internet", by: "Various" }
+  ],
 
   // Projects. priority: High (this season), Medium (next year or two),
   // Low (set aside), Someday. Geoff manages priorities; updated from meeting notes.
@@ -188,6 +196,15 @@ window.TP = {
     {"group": "Legal documents", "name": "3rd Amendment to Operating Agreement 12-2015.pdf", "link": ""},
     {"group": "Legal documents", "name": "4th Amendment to Operating Agreement 1-2023.pdf", "link": ""}
   ],
+
+  // Family by generation and branch. Names only. m = branch manager.
+  family: {
+    branches: ["Harry", "Katharine", "Joel", "Geoff", "Jane"],
+    G1: "Mitchell and Barbara Gratwick",
+    G2: { Harry: [["Harry"]], Katharine: [["Katharine"]], Joel: [["Joel", "m"]], Geoff: [["Geoff", "m"]], Jane: [["Jane"]] },
+    G3: { Harry: [["Philip", "m"], ["Steve"]], Katharine: [["Malcolm", "m"], ["Andrew"], ["Jack"], ["Kendall"]], Joel: [["Laura"], ["Sarah"], ["Katharine"]], Geoff: [["Liz"], ["Myles"]], Jane: [["Nell", "m"]] },
+    G4: { Harry: [["Oleg"], ["Peter"]], Katharine: [["Maya Winfrey"], ["Marjorie Winfrey"], ["Isaac Baker"], ["Ellie Baker"], ["Colin Baker"], ["Jasmine Baker"], ["Mari Atari"], ["Christoph Baker"], ["Zoe Roman Baker"]], Joel: [], Geoff: [], Jane: [] }
+  },
 
   // Business numbers only.
   contacts: [
