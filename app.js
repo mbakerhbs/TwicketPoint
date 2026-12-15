@@ -16,7 +16,7 @@ const pages = [
   ['home','Home'],['schedule','Summer schedule'],['calendar','Calendar'],['projects','Projects'],['visit','Visitor guide'],
   ['island','Island guide'],['contacts','Contacts'],['about','Family and bylaws'],['access','Files']
 ];
-const state = { year: S.season_year, schedView: 'list', calView: 'list', islandTab: 'Getting here' };
+const state = { year: S.season_year, schedView: 'list', calView: 'list', islandTab: 'Getting here', pStatus: new Set(), pPri: new Set() };
 
 const head = (title, sub, img) => `<section class="pagehead" style="background-image:url(${IMG(img)})"><div class="wrap"><h1>${title}</h1><p>${sub}</p></div></section>`;
 const toggle = (key, cur) => `<div class="seg" role="group" aria-label="View">${[['list','List'],['cal','Calendar']].map(([v,l]) => `<button type="button" data-${key}="${v}" aria-pressed="${cur===v}">${l}</button>`).join('')}</div>`;
@@ -81,10 +81,6 @@ function eventsCalendar() {
 
 // ---------- Projects ----------
 const PRI = [['High','This season'],['Medium','Next year or two'],['Low','Set aside for now'],['Someday','Someday']];
-const projTable = list => `<div class="scroll"><table class="stack"><thead><tr><th>Project</th><th>Who</th><th>Status</th><th>Area</th><th>Notes</th></tr></thead><tbody>
-  ${list.map(p => `<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.owner)}</td><td><span class="tag${p.status==='In progress'?' sun':''}">${esc(p.status)}</span></td><td>${esc(p.area)}</td><td>${esc(p.notes)}</td></tr>`).join('')}
-</tbody></table></div>`;
-
 const views = {
 home: () => `
 <section class="hero" style="background-image:url(${IMG('hero')})"><div class="wrap">
@@ -202,23 +198,27 @@ ${head('Calendar', 'Meetings, bills, deadlines and the season.', 'rays')}
 </div></section>`,
 
 projects: () => {
-  const open = D.projects.filter(p => p.status !== 'Completed');
-  const done = D.projects.filter(p => p.status === 'Completed');
-  const yrs = [...new Set(done.map(p => p.done.slice(0,4)))].sort().reverse();
+  const STATUS = ['In progress','Planned','Set aside','Idea','Completed'];
+  const sOrder = s => STATUS.indexOf(s), pOrder = p => PRI.findIndex(x => x[0] === p);
+  const fs = state.pStatus, fp = state.pPri;
+  const list = D.projects
+    .filter(p => (!fs.size || fs.has(p.status)) && (!fp.size || fp.has(p.priority)))
+    .sort((a, b) => sOrder(a.status) - sOrder(b.status) || (b.done || '').localeCompare(a.done || '') || pOrder(a.priority) - pOrder(b.priority));
+  const chip = (kind, v, n) => `<button type="button" class="chip" data-${kind}="${esc(v)}" aria-pressed="${(kind==='ps'?fs:fp).has(v)}">${esc(v)} <small>${n}</small></button>`;
+  const stag = s => `<span class="tag${s==='In progress'?' sun':s==='Completed'?' ok':''}">${esc(s)}</span>`;
   return `
 ${head('Projects', 'What we are working on, what can wait, and what is done.', 'dories')}
 <section class="band"><div class="wrap">
-  <div class="row" style="gap:28px;margin-bottom:12px">
-    ${PRI.map(([k]) => `<div><div class="big">${open.filter(p=>p.priority===k).length}</div><p>${k}</p></div>`).join('')}
-    <div><div class="big">${done.length}</div><p>Completed</p></div>
+  <div class="filters">
+    <div><span class="flabel">Status</span><div class="chips">${STATUS.map(s => chip('ps', s, D.projects.filter(p => p.status === s).length)).join('')}</div></div>
+    <div><span class="flabel">Priority</span><div class="chips">${PRI.map(([k]) => chip('pp', k, D.projects.filter(p => p.priority === k).length)).join('')}</div></div>
+    ${fs.size || fp.size ? `<button type="button" class="linkbtn" data-pclear="1">Show all</button>` : ''}
   </div>
-  <p class="note">Priority: High is this season; Medium is the next year or two; Low is set aside; Someday is an idea worth keeping. Geoff manages priorities, and the list is updated from meeting notes. Send updates to Geoff or ${S.contact_email}.</p>
-  ${PRI.map(([k, l]) => { const list = open.filter(p => p.priority === k); return list.length ? `<h2 class="pri"><span class="tag pri-${k.toLowerCase()}">${k}</span> ${l}</h2>${projTable(list)}` : ''; }).join('')}
-</div></section>
-<section class="band alt"><div class="wrap">
-  <h2>Completed</h2>
+  <p class="note">Showing ${list.length} of ${D.projects.length}. Tap any filters to combine them. Priority: High is this season; Medium is the next year or two; Low is set aside; Someday is an idea worth keeping. Geoff manages priorities, and the list is updated from meeting notes. Send updates to Geoff or ${S.contact_email}.</p>
+  <div class="scroll"><table class="stack projects"><thead><tr><th>Project</th><th>Status</th><th>Priority</th><th>Who</th><th>Area</th><th>Details</th></tr></thead><tbody>
+    ${list.map(p => `<tr><td><b>${esc(p.name)}</b></td><td>${stag(p.status)}${p.done ? ` <small class="note">${esc(p.done)}</small>` : ''}</td><td>${p.priority ? `<span class="tag pri-${p.priority.toLowerCase()}">${esc(p.priority)}</span>` : ''}</td><td>${esc(p.owner)}</td><td>${esc(p.area)}</td><td>${esc(p.notes)}</td></tr>`).join('') || `<tr><td colspan="6" class="note">No projects match these filters.</td></tr>`}
+  </tbody></table></div>
   <p class="note">Everyone who spent time at Twicket Point contributed labor. Thank you.</p>
-  ${yrs.map(y => `<h3 style="margin-top:20px">${y}</h3><div class="grid">${done.filter(p => p.done.startsWith(y)).map(p => `<div class="card"><h3>${esc(p.name)}</h3>${p.notes ? `<p>${esc(p.notes)}</p>` : ''}${p.owner ? `<p class="note">${esc(p.owner)}</p>` : ''}</div>`).join('')}</div>`).join('')}
 </div></section>`; },
 
 visit: () => `
@@ -249,6 +249,7 @@ ${head('Visitor guide', `Arrive after ${S.arrival}, leave by ${S.departure}. Lea
       <li>Report anything broken or missing to Nell, who runs weekly operations.</li>
       <li>Problems with the house: call Dana Barton, the caretaker, at 207-863-4898. Emergencies: 911.</li>
       <li>The catboat Swallow is for everyone once you've been checked out by Geoff.</li>
+      <li>Don't leave boats on the ocean-facing side of the float.</li>
     </ol>
   </div>
 </div></section>
@@ -270,7 +271,7 @@ ${head('Visitor guide', `Arrive after ${S.arrival}, leave by ${S.departure}. Lea
   <p>Family houses nearby that pay the waterfront fee (${money(S.waterfront_fee)} a year, billed ${fmt(pd(S.bills_sent),{month:'long',day:'numeric'})} and due ${fmt(pd(S.fees_due),{month:'long',day:'numeric'})}) share the waterfront with whoever is staying on the point.</p>
   <div class="grid">
     <div class="card"><h3>What you can use</h3><p>The float, the moorings, the Boathouse and the catboat Swallow (after a checkout with Geoff).</p></div>
-    <div class="card"><h3>Good manners</h3><p>Check in with whoever has the point that week, leave the Boathouse as you found it, and don't leave boats on the float.</p></div>
+    <div class="card"><h3>Good manners</h3><p>Check in with whoever has the point that week, leave the Boathouse as you found it, and don't leave boats on the ocean-facing side of the float.</p></div>
     <div class="card"><h3>Questions</h3><p>Waterfront and boats: Geoff. Bills: Joel. Anything else: <a href="mailto:${S.contact_email}">${S.contact_email}</a>.</p></div>
   </div>
 </div></section>`,
@@ -425,10 +426,19 @@ async function tides() {
   const parse = t => { const [d, h] = t.split(' '); const [y,m,dd] = d.split('-').map(Number); const [H,M] = h.split(':').map(Number); return new Date(y, m-1, dd, H, M); };
   const tm = d => d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).replace(' AM',' am').replace(' PM',' pm');
   try {
-    const [hl, cv] = await Promise.all([fetch(base + '&range=720&interval=hilo').then(r => r.json()), fetch(base + '&range=168&interval=30').then(r => r.json())]);
-    const ex = hl.predictions.map(p => ({ t: parse(p.t), v: +p.v, type: p.type }));
-    const curve = cv.predictions.map(p => ({ t: parse(p.t), v: +p.v }));
-    const spring = ex.filter(x => x.type === 'H').reduce((a, b) => b.v > a.v ? b : a);
+    const begin = ymd(addDays(today, -1));
+    const hl = await fetch(base.replace(`begin_date=${ymd(today)}`, `begin_date=${begin}`) + '&range=768&interval=hilo').then(r => r.json());
+    if (!hl.predictions) throw new Error('no predictions');
+    const all = hl.predictions.map(p => ({ t: parse(p.t), v: +p.v, type: p.type }));
+    const ex = all.filter(x => +x.t >= +today);
+    // NOAA gives only highs and lows for Vinalhaven; draw the curve between them with a cosine.
+    const curve = [];
+    for (let t = +today; t <= +today + 7*864e5; t += 15*6e4) {
+      const i = all.findIndex(x => +x.t > t); if (i < 1) continue;
+      const a0 = all[i-1], a1 = all[i], f = (t - a0.t) / (a1.t - a0.t);
+      curve.push({ t: new Date(t), v: (a0.v + a1.v)/2 + (a0.v - a1.v)/2 * Math.cos(Math.PI * f) });
+    }
+    const spring = ex.filter(x => x.type === 'H' && +x.t < +today + 31*864e5).reduce((a, b) => b.v > a.v ? b : a);
     const t0 = +today, t1 = t0 + 7*864e5, W = 980, H = 300, P = { l: 34, r: 10, t: 34, b: 40 };
     const vs = curve.map(p => p.v), vmin = Math.min(...vs, 0) - 1, vmax = Math.max(...vs) + 1.5;
     const X = t => P.l + (t - t0) / (t1 - t0) * (W - P.l - P.r), Y = v => P.t + (vmax - v) / (vmax - vmin) * (H - P.t - P.b);
@@ -469,7 +479,7 @@ async function tides() {
       <p class="note swipe">Swipe the chart to see the whole week.</p><div class="tidewrap">${svg}</div>
       <div class="tdays">${strip}</div>
       <div class="legend"><span><i class="sw basin"></i>Basin jump window (3.5 h after low)</span><span><i class="sw goose"></i>Gooseberry (within 1 h of low)</span><span><i class="sw nowk"></i>Now</span><span><i class="sw night"></i>Night</span></div>
-      <p class="note">Tide predictions come from NOAA station ${S.tide_station} (Vinalhaven) when the page loads; sunrise, sunset and moon phase are calculated on this page. These may not be live or exact, so check <a href="https://www.usharbors.com/harbor/maine/rockland-harbor-me/tides/" target="_blank" rel="noopener">US Harbors (Rockland)</a> before timing a jump. Their times are for Rockland, which is close to Vinalhaven but not identical.</p>`;
+      <p class="note">High and low tides come from NOAA station ${S.tide_station} (Vinalhaven) when the page loads, and the curve between them is drawn here; sunrise, sunset and moon phase are calculated on this page. These may not be live or exact, so check <a href="https://www.usharbors.com/harbor/maine/rockland-harbor-me/tides/" target="_blank" rel="noopener">US Harbors (Rockland)</a> before timing a jump. Their times are for Rockland, which is close to Vinalhaven but not identical.</p>`;
   } catch (e) {
     box.innerHTML = `<p class="note">Live tides load on the site from NOAA (station ${S.tide_station}); they can't load right now. See <a href="https://www.usharbors.com/harbor/maine/rockland-harbor-me/tides/" target="_blank" rel="noopener">US Harbors (Rockland)</a> for today's tides; for the Basin, add 3.5 hours to each low.</p>`;
   }
@@ -489,6 +499,10 @@ function show() {
   on('[data-sv]', b => state.schedView = b.dataset.sv);
   on('[data-cv]', b => state.calView = b.dataset.cv);
   on('[data-itab]', b => state.islandTab = b.dataset.itab);
+  const tog = (set, v) => set.has(v) ? set.delete(v) : set.add(v);
+  on('[data-ps]', b => tog(state.pStatus, b.dataset.ps));
+  on('[data-pp]', b => tog(state.pPri, b.dataset.pp));
+  on('[data-pclear]', () => { state.pStatus.clear(); state.pPri.clear(); });
   const g = id => document.getElementById(id).value.trim();
   const form = (id, fn) => { const f = document.getElementById(id); if (f) f.onsubmit = e => { e.preventDefault(); fn(); }; };
   form('req', () => draft('rq-out', `Week request: ${g('rq-week')}`, `Name: ${g('rq-name')}\nWeek: ${g('rq-week')}\nPart: ${g('rq-unit')}\n\n${g('rq-note')}`));
