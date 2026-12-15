@@ -96,9 +96,16 @@ footer{background:var(--sea);color:#cfe0ea;padding:28px 0;font-size:14px}
 footer a{color:#fff}
 .weeks td.renter{color:var(--soft)}
 .weeks td small{font-weight:400;color:var(--soft)}
-.seg,.tabs{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--foam);flex-wrap:wrap}
-.seg button,.tabs button{min-height:38px;padding:0 14px;border:0;border-radius:9px;background:transparent;color:var(--ink);cursor:pointer;font-weight:500}
-.seg button[aria-pressed=true],.tabs button[aria-selected=true]{background:var(--sea);color:#fff}
+.seg,.tabs,.chips{display:inline-flex;gap:6px;flex-wrap:wrap}
+.seg button,.tabs button,.chip{min-height:38px;padding:0 16px;border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink);cursor:pointer;font:inherit;font-size:15px;font-weight:500}
+.seg button[aria-pressed=true],.tabs button[aria-selected=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+.jump{display:block;margin:0!important;padding:0!important;width:auto!important;overflow:visible;background:var(--foam);border-bottom:1px solid var(--line)}
+.jump .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;padding-top:10px;padding-bottom:10px}
+.jump span{flex:none;font-size:13px;color:var(--soft);font-weight:600;white-space:nowrap;margin-right:4px}
+.jump button{flex:none;min-height:34px;padding:0 14px;border:1px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink);cursor:pointer;font:inherit;font-size:14px;white-space:nowrap}
+.jump button:hover{border-color:var(--sea)}
+#app h2[id]{scroll-margin-top:140px}
+a.how{text-decoration:underline}
 .tabs.wide{display:flex;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.tabs.wide button{flex:none}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--soft);margin:10px 0}
 .legend span{display:inline-flex;align-items:center;gap:6px}
@@ -120,7 +127,6 @@ footer a{color:#fff}
 .files li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
 .filters{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-end;margin-bottom:10px}
 .flabel{display:block;font-size:13px;color:var(--soft);font-weight:600;margin-bottom:6px}
-.chip{min-height:38px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:500}
 .chip small{color:var(--soft);margin-left:2px}
 .chip[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}.chip[aria-pressed=true] small{color:#cfe0ea}
 .linkbtn{background:none;border:0;color:var(--sunInk);text-decoration:underline;cursor:pointer;min-height:38px;padding:0}
@@ -169,7 +175,7 @@ h2.pri{margin-top:28px;font-size:24px;display:flex;align-items:center;gap:10px}
 </div></footer>
 
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<script src="data.js?v=7"></script>
-<script src="app.js?v=7"></script>
+<script src="data.js?v=8"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

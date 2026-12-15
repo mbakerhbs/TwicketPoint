@@ -148,7 +148,7 @@ ${head(`Summer schedule`, 'Saturday to Saturday. Book the whole point or one hal
     <div class="tabs" role="tablist">${years.map(v => `<button type="button" role="tab" data-year="${v}" aria-selected="${v===y}">${v}</button>`).join('')}</div>
     ${toggle('sv', state.schedView)}
   </div>
-  <h2 style="margin-top:20px">Summer ${y}${y < S.season_year ? ' <small class="note">(past season)</small>' : ''}</h2>
+  <h2 style="margin-top:20px" data-jl="Weeks">Summer ${y}${y < S.season_year ? ' <small class="note">(past season)</small>' : ''}</h2>
   ${y === S.season_year && !weeks.some(w => w.t || w.g) ? `<p class="note">All weeks are open. Requests open ${fmt(pd(S.requests_open),{month:'long',day:'numeric'})}; confirmed bookings appear here.</p>` : ''}
   ${state.schedView === 'list'
     ? `<div class="scroll"><table class="weeks"><thead><tr><th>Week</th><th>${units.t}</th><th>${units.g}</th></tr></thead><tbody>
@@ -201,8 +201,8 @@ ${head('Calendar', 'Meetings, bills, deadlines and the season.', 'rays')}
   <div>
     <h2>Agenda items</h2>
     <p>Anyone in the family can propose an item for the next meeting${nextMeeting ? `, ${fmt(pd(nextMeeting.date),{weekday:'long',month:'long',day:'numeric'})}` : ''}. Email Malcolm, email <a href="mailto:${S.contact_email}">${S.contact_email}</a>, or use the form.</p>
-    <h3>Proposed so far</h3>
-    ${D.agenda_items.length ? `<div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Proposed by</th><th>Meeting</th></tr></thead><tbody>${D.agenda_items.map(a => `<tr><td>${esc(a.item)}</td><td>${esc(a.by)}</td><td>${esc(a.meeting)}</td></tr>`).join('')}</tbody></table></div>`
+    <h3>Proposed so far${D.agenda_items[0] ? ` for ${esc(D.agenda_items[0].meeting)}` : ''}</h3>
+    ${D.agenda_items.length ? `<div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Proposed by</th></tr></thead><tbody>${D.agenda_items.map(a => `<tr><td>${esc(a.item)}</td><td>${esc(a.by)}</td></tr>`).join('')}</tbody></table></div>`
       : `<p class="note">Nothing posted yet. Items appear here, with who proposed them, after the chair reviews them.</p>`}
   </div>
   <div>
@@ -218,7 +218,7 @@ ${head('Calendar', 'Meetings, bills, deadlines and the season.', 'rays')}
   </div>
 </div></section>
 <section class="band"><div class="wrap">
-  <div class="card howcard"><h3>How meetings are run</h3><p>Michael Twicket collects agenda items, drafts the agenda a week ahead, sends it with the financials once the chair approves, and files agendas and notes in Dropbox. The full timeline, reminders and response times are on one page.</p><a class="btn ghost" href="#michael">How Michael Twicket works</a></div>
+  <h2>How meetings are run</h2><div class="card howcard"><p>Michael Twicket collects agenda items, drafts the agenda a week ahead, sends it with the financials once the chair approves, and files agendas and notes in Dropbox. The full timeline, reminders and response times are on one page.</p><a class="how" href="#michael">How Michael Twicket works</a></div>
 </div></section>`,
 
 projects: () => {
@@ -306,6 +306,7 @@ island: () => {
   return `
 ${head('Island guide', 'Getting here, swims timed to the tide, boats, food and shops on Vinalhaven and North Haven.', 'island')}
 <section class="band"><div class="wrap">
+  <h2 data-jl="Guide">Around the island</h2>
   <div class="tabs wide" role="tablist">${cats.map(k => `<button type="button" role="tab" data-itab="${k}" aria-selected="${k===c}">${k}</button>`).join('')}</div>
   <div class="grid" style="margin-top:20px">${D.island.filter(x => x.cat === c).map(x => `<div class="card"><h3>${esc(x.name)}</h3>${x.where ? `<p class="note">${esc(x.where)}</p>` : ''}<p>${esc(x.what)}</p>${x.url ? `<p><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.url.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))}</a></p>` : ''}</div>`).join('')}</div>
   <p class="note">Hours were last confirmed in summer ${Math.max(...D.island.map(x=>x.checked))} and are rechecked every June 15.</p>
@@ -356,7 +357,10 @@ ${head('Family and bylaws', 'Five branches, one place, and the rules we keep it 
     ${['G2','G3','G4'].map(g => `<tr><th>${g}</th>${D.family.branches.map(b => `<td>${(D.family[g][b] || []).map(([n, m]) => `<span class="fam${m ? ' mgr' : ''}">${esc(n)}${m ? ' <small>manager</small>' : ''}</span>`).join('') || '<span class="note">To come</span>'}</td>`).join('')}</tr>`).join('')}
   </tbody></table></div>
   <p class="note">The table lists family members we have an email address for. Emails stay private, on the family list only.</p>
-  <div class="grid" style="margin-top:18px">
+</div></section>
+<section class="band alt"><div class="wrap">
+  <h2>Help with the family tree</h2>
+  <div class="grid">
     <div class="card"><h3>Send a portrait</h3><p>A simple photo of yourself for the family tree, ideally taken at Twicket. Old photos of Mitchell and Barbara are very welcome too. Email it to Michael Twicket.</p><a class="btn" href="${mail(S.contact_email, 'Portrait for the family tree', 'Name:\nBranch:\n\n(Attach the photo to this email.)')}">Email a portrait</a></div>
     <div class="card"><h3>Help fill in the family list</h3><p>Missing someone? Send names and email addresses: spouses, children, grandchildren. Michael adds them to the private family list after the branch manager or chair confirms, and only people with an email address appear here.</p>
       <form id="fam">
@@ -657,6 +661,17 @@ function show() {
   document.getElementById('nav').innerHTML = navPages.map(([k, l]) => `<a href="#${k}"${k===v?' aria-current="page"':''}>${l}</a>`).join('');
   document.title = v === 'home' ? 'Twicket Point' : pages.find(p => p[0]===v)[1] + ' · Twicket Point';
   window.scrollTo(0, keep);
+  if (v !== 'home') {
+    const hs = [...document.querySelectorAll('#app section.band h2')];
+    if (hs.length >= 2) {
+      hs.forEach((h, i) => h.id = 'j' + i);
+      const nav = document.createElement('nav');
+      nav.className = 'jump'; nav.setAttribute('aria-label', 'On this page');
+      nav.innerHTML = '<div class="wrap"><span>On this page</span>' + hs.map((h, i) => `<button type="button" data-jump="j${i}">${esc(h.dataset.jl || h.childNodes[0].textContent.trim())}</button>`).join('') + '</div>';
+      document.querySelector('#app .pagehead').after(nav);
+      nav.querySelectorAll('[data-jump]').forEach(b => b.onclick = () => document.getElementById(b.dataset.jump).scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    }
+  }
   if (v === 'island') tides();
   const on = (sel, fn) => document.querySelectorAll(sel).forEach(b => b.onclick = () => { fn(b); show(); });
   on('[data-year]', b => state.year = +b.dataset.year);
