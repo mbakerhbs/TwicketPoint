@@ -95,6 +95,7 @@ window.TP = {
     { meeting: "Dec 20, 2026", item: "Burying the electric line: cost, timing, funding, reimbursing Geoff", by: "Geoff; Steve" },
     { meeting: "Dec 20, 2026", item: "New board: Laura B and Myles", by: "Joel" },
     { meeting: "Dec 20, 2026", item: "Buildings and Grounds report for 2026, and the catboat Swallow", by: "Geoff" },
+    { meeting: "Dec 20, 2026", item: "Waterfront and fire safety rules: what they should say, and where to post them", by: "Katharine" },
     { meeting: "Dec 20, 2026", item: "Carried over from 8/2: wood chips, motel cable and trench, gangway, Twicket logs and pests, Granny's window rollers, moorings, internet", by: "Various" }
   ],
 
@@ -204,8 +205,44 @@ window.TP = {
     G1: "Mitchell and Barbara Gratwick",
     G2: { Harry: [["Harry"]], Katharine: [["Katharine"]], Joel: [["Joel", "m"]], Geoff: [["Geoff", "m"]], Jane: [["Jane"]] },
     G3: { Harry: [["Philip", "m"], ["Steve"]], Katharine: [["Malcolm", "m"], ["Andrew"], ["Jack"], ["Kendall"]], Joel: [["Laura"], ["Sarah"], ["Katharine"]], Geoff: [["Liz"], ["Myles"]], Jane: [["Nell", "m"]] },
-    G4: { Harry: [["Oleg"], ["Peter"]], Katharine: [["Maya Winfrey"], ["Marjorie Winfrey"], ["Isaac Baker"], ["Ellie Baker"], ["Colin Baker"], ["Jasmine Baker"], ["Mari Atari"], ["Christoph Baker"], ["Zoe Roman Baker"]], Joel: [], Geoff: [], Jane: [] }
+    G4: { Harry: [["Oleg"], ["Peter"]], Katharine: [["Maya Winfrey"], ["Marjorie Winfrey"], ["Isaac Baker"], ["Ellie Baker"], ["Colin Baker"], ["Jasmine Baker"], ["Mari Atari"], ["Christoph Baker"], ["Oz Roman Baker"]], Joel: [], Geoff: [], Jane: [] }
   },
+
+  // Photo gallery (img/gallery; thumbnails in img/gallery/t). No people.
+  gallery: [
+    { f: "g1414", alt: "Sunset over the water from the point", w: 1600, h: 1200 },
+    { f: "g0944", alt: "Evening clouds reflected in the bay", w: 1600, h: 1200 },
+    { f: "g8015", alt: "Sunset in the boathouse windows", w: 1600, h: 1200 },
+    { f: "g1436", alt: "Dories and canoes at the float", w: 1200, h: 1600 },
+    { f: "g0899", alt: "The gangway down to the float", w: 1200, h: 1600 },
+    { f: "g1806", alt: "The dock on a clear summer day", w: 1600, h: 1200 },
+    { f: "g0901", alt: "A lobster boat at the float", w: 1600, h: 1200 },
+    { f: "g0904", alt: "Low sun over the float", w: 1200, h: 1600 },
+    { f: "g0912", alt: "Morning light on the cabins", w: 1200, h: 1600 },
+    { f: "g1352", alt: "Dawn with boats on their moorings", w: 1600, h: 1200 },
+    { f: "g1360", alt: "A small island in the morning haze", w: 1600, h: 1200 },
+    { f: "g1405", alt: "Pink clouds at sunset", w: 1600, h: 1200 },
+    { f: "g1415", alt: "Spruce silhouettes at dusk", w: 1600, h: 1200 },
+    { f: "g1504", alt: "Clouds over the islands", w: 1600, h: 1200 },
+    { f: "g1531", alt: "Fog in the harbor", w: 1600, h: 1200 },
+    { f: "g1532", alt: "The float in the fog", w: 1600, h: 1200 },
+    { f: "g1545", alt: "The boardwalk trail through the woods", w: 1200, h: 1600 },
+    { f: "g1616", alt: "Sun rays behind an island", w: 1600, h: 1200 },
+    { f: "g1638", alt: "A red sky over the water", w: 1600, h: 1200 },
+    { f: "g1641", alt: "Sunset in the boathouse windows", w: 1600, h: 1200 },
+    { f: "g1700", alt: "Spruce and fog", w: 960, h: 1280 },
+    { f: "g1744", alt: "A still evening", w: 1600, h: 1200 },
+    { f: "g1805", alt: "The cove at low tide", w: 1600, h: 1200 },
+    { f: "g0797", alt: "A calm blue morning", w: 1600, h: 1200 },
+    { f: "g0420", alt: "The gangway from above", w: 1200, h: 1600 },
+    { f: "g0699", alt: "The boathouse at sunset", w: 1600, h: 1200 },
+    { f: "g0962", alt: "The bench at sunset", w: 1600, h: 1200 },
+    { f: "g1131", alt: "A boat at sunset", w: 1600, h: 1200 },
+    { f: "g5882", alt: "Sunset over the islands", w: 1600, h: 1200 },
+    { f: "g6055", alt: "Morning fog", w: 1600, h: 1200 },
+    { f: "g8010", alt: "Sunset through the trees", w: 1200, h: 1600 },
+    { f: "g0274", alt: "Looking across the harbor", w: 1600, h: 1200 }
+  ],
 
   // Business numbers only.
   contacts: [
@@ -219,7 +256,7 @@ window.TP = {
     { role: "Medical", name: "Island medical center", phone: "207-863-4341", note: "Emergencies: 911" },
     { role: "Bank", name: "Camden National Bank", phone: "207-863-4877", note: "" },
     { role: "Town office", name: "Town of Vinalhaven", phone: "207-863-4471", note: "townofvinalhaven.org" },
-    { role: "Ferry bookings", name: "Candi Barton", phone: "207-863-2001", note: "Books round-trip ferry reservations for a fee" }
+    { role: "Ferry bookings", name: "Candi Barton", phone: "207-863-2001", note: "Has booked round-trip ferry reservations for a fee; she may no longer be up for it, so ask first" }
   ],
   officers: [
     { role: "Chair", name: "Malcolm", branch: "Katharine" },
@@ -232,7 +269,7 @@ window.TP = {
   // Island guide. "checked" is the summer the hours were last confirmed.
   island: [
     { cat: "Getting here", name: "Maine State Ferry", where: "Rockland to Vinalhaven, about 1 hour 15 minutes", what: "Several round trips a day. Car reservations open one month ahead and are strongly recommended in summer; foot passengers just buy a ticket. Terminal 207-596-5400.", url: "https://www.maine.gov/mdot/ferry/vinalhaven/", checked: 2026 },
-    { cat: "Getting here", name: "Candi Barton", where: "207-863-2001", what: "Will book your round-trip car reservation for a fee. Call well ahead for July and August.", checked: 2026 },
+    { cat: "Getting here", name: "Candi Barton", where: "207-863-2001", what: "Has booked round-trip car reservations for family for a fee. She may no longer be up for it, so check with her first, and call well ahead for July and August.", checked: 2026 },
     { cat: "Getting here", name: "Parking in Rockland", where: "Next to the ferry terminal", what: "Pay-in-lane, credit card only, first come first served; it can't be reserved. Daily and weekly rates. Overflow at Buoy Park, Harbor Park and the Thorndike lot, plus Oceanside High School in summer.", url: "https://www.maine.gov/mdot/ferry/rockland/parking", checked: 2026 },
     { cat: "Getting here", name: "Leaving the island", where: "Vinalhaven terminal 207-596-5450", what: "Without a car reservation, call the Vinalhaven terminal 24 hours before you leave for line-up instructions.", url: "https://www.maine.gov/mdot/ferry/vinalhaven/reservations", checked: 2026 },
     { cat: "Getting here", name: "Directions to the point", where: "", what: "Directions, the padlock code and Wi-Fi come in the welcome email to confirmed guests the Thursday before you arrive.", checked: 2026 },

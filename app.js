@@ -15,12 +15,12 @@ const HOW = ` <a class="how" href="#michael">How Michael Twicket works</a>`;
 
 const pages = [
   ['home','Home'],['schedule','Summer schedule'],['calendar','Calendar'],['projects','Projects'],['visit','Visitor guide'],
-  ['island','Island guide'],['contacts','Contacts'],['about','Family and bylaws'],['access','Files'],['michael','How Michael Twicket works']
+  ['island','Island guide'],['contacts','Contacts'],['about','Family and bylaws'],['access','Files'],['gallery','Gallery'],['michael','How Michael Twicket works']
 ];
 const navPages = pages.filter(p => p[0] !== 'michael');
 const state = { year: S.season_year, schedView: 'list', calView: 'list', islandTab: 'Getting here', pStatus: new Set(), pPri: new Set() };
 
-const head = (title, sub, img) => `<section class="pagehead" style="background-image:url(${IMG(img)})"><div class="wrap"><h1>${title}</h1><p>${sub}</p></div></section>`;
+const head = (title, sub, img, credit) => `<section class="pagehead ph-${img}" style="background-image:url(${IMG(img)})"><div class="wrap"><h1>${title}</h1><p>${sub}</p>${credit ? `<p class="credit">${credit}</p>` : ''}</div></section>`;
 const toggle = (key, cur) => `<div class="seg" role="group" aria-label="View">${[['list','List'],['cal','Calendar']].map(([v,l]) => `<button type="button" data-${key}="${v}" aria-pressed="${cur===v}">${l}</button>`).join('')}</div>`;
 
 // ---------- Summer schedule ----------
@@ -87,7 +87,7 @@ const views = {
 home: () => `
 <section class="hero" style="background-image:url(${IMG('hero')})"><div class="wrap">
   <h1>Twicket Point</h1>
-  <p>Our family's place on Barton's Island, Vinalhaven, since Mitchell and Barbara Gratwick. Five branches, one point, every summer.</p>
+  <p>This family summer place is on Barton Island, Vinalhaven, ME. Mitchell and Barbara Gratwick started it in 1934. They had five children whose families now constitute the five ownership branches of the place. One point, every summer.</p>
 </div></section>
 <section class="band story"><div class="wrap split">
   <div class="telegram" aria-label="The 1935 telegram">
@@ -97,8 +97,8 @@ home: () => `
   </div>
   <div>
     <h2>Why "Twicket"?</h2>
-    <p>In 1935 Mitchell ("Pin") Gratwick's brother Bill and his wife H sent Mitchell and Barbara a telegram. Somewhere along the wire, Mr. and Mrs. Mitchell Gratwick became <b>Mr. and Mrs. Michael Twicket</b>.</p>
-    <p>The name stuck. Mitchell and Barbara's place on Barton's Island became Twicket, and the point became Twicket Point. Today Michael Twicket is also the name of our virtual assistant, who answers <a href="mailto:${S.contact_email}">${S.contact_email}</a>.${HOW}</p>
+    <p>The Perkins family gave the land to Mit and Barbara after their wedding in 1933. Mit and Barbara asked Roy Combs, a local boat builder, to build them a log cabin, and over the winter of 1934, Roy floated 100 logs across to the island from the mainland, and made the cabin. In the summer of 1935, Mit and Barbara invited Mit's younger brother Bill Gratwick and his wife H to visit the new cabin. Bill and H sent a telegram to Dr. and Mrs. Mitchell Gratwick giving them their arrival time, and the telegram arrived several days later addressed to <b>Mr. and Mrs. Michael Twicket</b>.</p>
+    <p>The name stuck. Mit and Barbara's place on Barton Island became Twicket, and the point became Twicket Point. Today Michael Twicket is also the name of our virtual assistant, who answers <a href="mailto:${S.contact_email}">${S.contact_email}</a>.${HOW}</p>
     <p><a href="#about">Where the family comes from</a></p>
   </div>
 </div></section>
@@ -165,11 +165,12 @@ ${head(`Summer schedule`, 'Saturday to Saturday. Book the whole point or one hal
       <div class="card"><div class="big">${money(S.rate_half)}</div><p>Half: ${units.t}, or ${units.g}</p></div>
     </div>
     <p class="note">Rates include cleaning. Bills go out ${fmt(pd(S.bills_sent),{month:'long',day:'numeric'})}; payment is due ${fmt(pd(S.fees_due),{month:'long',day:'numeric'})}, to Joel. Arrive after ${S.arrival}, leave by ${S.departure}.</p>
+    <p class="note">Need Joel's mailing address and Venmo for payments? Email <a href="mailto:${S.contact_email}">${S.contact_email}</a> from an address on the family list, and Michael Twicket will send them to you.${HOW}</p>
   </div>
   <div>
     <h2>How weeks are assigned</h2>
     <ol class="steps">
-      <li>Requests open ${fmt(pd(S.requests_open),{month:'long',day:'numeric'})}: write to Nell, email ${S.contact_email}, or use the form below.${HOW}</li>
+      <li>Requests open ${fmt(pd(S.requests_open),{month:'long',day:'numeric'})}: write to Nell, email ${S.contact_email}, or use the form below. Need Nell's email? Ask Michael Twicket from an address on the family list and it will send it to you.${HOW}</li>
       <li>If two branches want the same week, we first suggest sharing it.</li>
       <li>If sharing doesn't work, a branch order breaks the tie: ${S.rotation_2027.join(', ')}, shifting by one each year. <span class="tag">Proposed, not yet approved</span></li>
       <li>From ${fmt(pd(S.renters_from),{month:'long',day:'numeric'})}, open weeks go first come, first served, to family and friends alike.</li>
@@ -257,9 +258,9 @@ ${head('Visitor guide', `Arrive after ${S.arrival}, leave by ${S.departure}. Lea
 </div></section>
 <section class="band alt"><div class="wrap split">
   <div>
-    <h2>Before you go</h2>
+    <h2>Before you arrive</h2>
     <ol class="steps">
-      <li>Book the ferry from Rockland; car reservations open a month ahead. Candi Barton can book for you for a fee. See <a href="#island">Getting here</a>.</li>
+      <li>Book the ferry from Rockland; car reservations open a month ahead. Candi Barton has booked for family for a fee, but she may no longer be up for it, so check with her first. See <a href="#island">Getting here</a>.</li>
       <li>Look for the welcome email from ${VA} on the Thursday before you arrive: directions, the padlock code, Wi-Fi and who is before and after you.${HOW}</li>
       <li>Coordinate early arrival with the people leaving that morning, so Donna has time to clean.</li>
       <li>Bring food for the week; Carver's Harbor Market in town has the basics.</li>
@@ -269,7 +270,7 @@ ${head('Visitor guide', `Arrive after ${S.arrival}, leave by ${S.departure}. Lea
     <h2>While you're here</h2>
     <ol class="steps">
       <li>Go easy on water. The island has no aquifer; the wells refill only with rain.</li>
-      <li>Be very careful with fire. No smoking on the point; if you must, go below the tide line.</li>
+      <li>Be very careful with fire. No smoking in cabins or woodland. If you must, go below the tide line.</li>
       <li>Report anything broken or missing to Nell, who runs weekly operations.</li>
       <li>Problems with the house: call Dana Barton, the caretaker, at 207-863-4898. Emergencies: 911.</li>
       <li>The catboat Swallow is for everyone once you've been checked out by Geoff.</li>
@@ -283,9 +284,9 @@ ${head('Visitor guide', `Arrive after ${S.arrival}, leave by ${S.departure}. Lea
     <ol class="steps">
       <li>Take all your food, and leave the fridge clean.</li>
       <li>Replace basics you used up: toilet paper, soap, paper towels.</li>
-      <li>Take trash and recycling to the dump.</li>
+      <li>Take trash and recycling to the dump (stickers are available at the Town Hall).</li>
       <li>Work through the cleaning checklist. <span class="note">A full checklist from Nell and Geoff is on its way.</span></li>
-      <li>Out by ${S.departure} on Saturday.</li>
+      <li>Leave by ${S.departure} on Saturday.</li>
     </ol>
   </div>
   <img class="photo" src="${IMG('dock')}" alt="The dock and float on a clear morning">
@@ -344,7 +345,7 @@ ${head('Contacts', 'Who to call on the island, and who looks after what.', 'fog'
 <section class="band alt"><div class="wrap">
   <h2>In the family</h2>
   <div class="grid">${D.officers.map(o => `<div class="card"><h3>${esc(o.name)}</h3><p>${esc(o.role)}</p><p class="note">${esc(o.branch)} branch</p></div>`).join('')}</div>
-  <p>Anything else: email <a href="mailto:${S.contact_email}">${S.contact_email}</a>.${HOW}</p>
+  <p>Need Nell's email for scheduling, or Joel's mailing address and Venmo for payments? Email <a href="mailto:${S.contact_email}">${S.contact_email}</a> from an address on the family list, and Michael Twicket will send them to you. Anything else: the same address.${HOW}</p>
 </div></section>`,
 
 about: () => `
@@ -522,12 +523,35 @@ ${head('How Michael Twicket works', 'Our virtual assistant: what it does, when, 
   </div>
 </div></section>`; },
 
+gallery: () => `
+${head('Gallery', 'Twicket Point through the seasons, from the float, the boathouse and the trails.', 'reflect')}
+<section class="band"><div class="wrap">
+  <h2 data-jl="Photos">Photos</h2>
+  <div class="gal">${D.gallery.map((p, i) => `<button type="button" class="gi" data-gi="${i}" aria-label="${esc(p.alt)}"><img src="img/gallery/t/${p.f}.jpg" width="${p.w}" height="${p.h}" loading="lazy" alt="${esc(p.alt)}"></button>`).join('')}</div>
+</div></section>
+<section class="band alt"><div class="wrap split">
+  <div>
+    <h2>Share your photos</h2>
+    <p>Have a favorite picture of Twicket Point? Send it to Michael Twicket to feature here. Landscapes, buildings, boats and wildlife are best; photos of people go up only with their permission.</p>
+  </div>
+  <div>
+    <form id="gph">
+      <label>Your name<input id="gp-name" required autocomplete="name"></label>
+      <label>A line about the photos (optional)<textarea id="gp-note" rows="3" placeholder="Where and when they were taken"></textarea></label>
+      <div class="row"><button class="btn">Email my photos</button></div>
+      <p class="note">This opens an email to ${S.contact_email} in your own mail app. Attach your photos to it, then press send. ${HOW}</p>
+    </form>
+    <div id="gp-out"></div>
+  </div>
+</div></section>
+<dialog id="lb" class="lb"><button type="button" class="lbx" aria-label="Close">&times;</button><button type="button" class="lbp" aria-label="Previous">&#8249;</button><img alt=""><button type="button" class="lbn" aria-label="Next">&#8250;</button><p class="lbc"></p></dialog>`,
+
 access: () => {
   const groups = ['Agendas','Meeting notes','Financials','Appraisal','Legal documents'];
   const req = f => mail(S.contact_email, `File request: ${f.name}`, `Please email me this file: ${f.name}\n\nName: \nEmail to send it to: `);
   return `
-${head('Files', 'Meeting notes, financials and legal documents in the family Dropbox.', 'skiff')}
-<section class="band"><div class="wrap"><figure class="receipt"><img src="${IMG('receipt-1876')}" width="1400" height="1063" loading="lazy" alt="Handwritten lumber bill on William H. Gratwick & Co. letterhead, marked paid October 14, 1876"><figcaption class="note">Receipt from William H. Gratwick &amp; Co., wholesale lumber merchants, Albany, N.Y., paid October 14, 1876.</figcaption></figure></div></section>
+${head('Files', 'Meeting notes, financials and legal documents in the family Dropbox.', 'receipt-1876', 'Behind this heading: a receipt from William H. Gratwick &amp; Co., wholesale lumber merchants, Albany, N.Y., paid October 14, 1876.')}
+
 <section class="band"><div class="wrap split">
   <div>
     <h2>Two ways in</h2>
@@ -689,6 +713,18 @@ function show() {
   form('ag', () => draft('ag-out', `Agenda item: ${g('ag-item')}`, `Proposed by: ${g('ag-name')}\nItem: ${g('ag-item')}\n\n${g('ag-note')}`));
   form('web', () => draft('wb-out', `Website idea: ${g('wb-page')}`, `From: ${g('wb-name')}\nPage: ${g('wb-page')}\n\n${g('wb-note')}`));
   form('fam', () => draft('fm-out', `Family list: ${g('fm-branch')} branch`, `From: ${g('fm-name')}\nBranch: ${g('fm-branch')}\n\n${g('fm-note')}`));
+  form('gph', () => draft('gp-out', 'Photos for the Twicket Point gallery', `From: ${g('gp-name')}\n\n${g('gp-note')}\n\n(Photos attached.)`));
+  const lb = document.getElementById('lb');
+  if (lb) {
+    let cur = 0; const img = lb.querySelector('img'), cap = lb.querySelector('.lbc');
+    const open = i => { cur = (i + D.gallery.length) % D.gallery.length; const p = D.gallery[cur]; img.src = `img/gallery/${p.f}.jpg`; img.alt = p.alt; cap.textContent = p.alt; if (!lb.open) lb.showModal(); };
+    document.querySelectorAll('[data-gi]').forEach(b => b.onclick = () => open(+b.dataset.gi));
+    lb.querySelector('.lbx').onclick = () => lb.close();
+    lb.querySelector('.lbp').onclick = () => open(cur - 1);
+    lb.querySelector('.lbn').onclick = () => open(cur + 1);
+    lb.onclick = e => { if (e.target === lb) lb.close(); };
+    lb.onkeydown = e => { if (e.key === 'ArrowLeft') open(cur - 1); if (e.key === 'ArrowRight') open(cur + 1); };
+  }
   form('fb', () => draft('fb-out', `Island guide: ${g('fb-kind')}`, `From: ${g('fb-name')}\n\n${g('fb-note')}`));
   form('acc', () => draft('ac-out', 'Dropbox access request', `Name: ${g('ac-name')}\nDropbox email: ${g('ac-email')}\nBranch: ${g('ac-branch')}`));
 }
