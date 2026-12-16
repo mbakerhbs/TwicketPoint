@@ -210,6 +210,8 @@ window.TP = {
 
   // Photo gallery (img/gallery; thumbnails in img/gallery/t). No people.
   gallery: [
+    { f: "g2005a", alt: "Granite ledge in the fog, 2005 (photo: Katharine)", w: 1280, h: 960 },
+    { f: "g2005b", alt: "Basin picnic, 2005 (photo: Katharine)", w: 1280, h: 960 },
     { f: "g1414", alt: "Sunset over the water from the point", w: 1600, h: 1200 },
     { f: "g0944", alt: "Evening clouds reflected in the bay", w: 1600, h: 1200 },
     { f: "g8015", alt: "Sunset in the boathouse windows", w: 1600, h: 1200 },
