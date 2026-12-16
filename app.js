@@ -717,13 +717,15 @@ async function tides() {
 }
 
 function show() {
-  const id = (location.hash.slice(1) || 'home');
+  let id = (location.hash.slice(1) || 'home');
+  if (id === 'tree' || id === 'family-tree') { state.famView = 'tree'; history.replaceState(null, '', '#about'); id = 'about'; show.scrollTree = true; }
   const v = views[id] ? id : 'home';
   const keep = show.last === v ? scrollY : 0; show.last = v;
   document.getElementById('app').innerHTML = views[v]();
   document.getElementById('nav').innerHTML = navPages.map(([k, l]) => `<a href="#${k}"${k===v?' aria-current="page"':''}>${l}</a>`).join('');
   document.title = v === 'home' ? 'Twicket Point' : pages.find(p => p[0]===v)[1] + ' · Twicket Point';
   window.scrollTo(0, keep);
+  if (show.scrollTree) { show.scrollTree = false; const ft = document.querySelector('.seg'); if (ft) ft.scrollIntoView({ block: 'start' }); }
   if (v !== 'home') {
     const hs = [...document.querySelectorAll('#app section.band h2')];
     if (hs.length >= 2) {
