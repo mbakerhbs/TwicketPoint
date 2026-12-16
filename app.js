@@ -393,7 +393,7 @@ ${head('Family and bylaws', 'Five branches, one place, and the rules we keep it 
   <div class="row" style="justify-content:space-between;align-items:center"><p style="margin:0">Five branches, one for each of Mitchell and Barbara's children. ${state.famView === 'list' ? 'Each branch names a manager; managers are shaded.' : 'The whole family, back to the famous ancestors.'}</p>${toggle('fv', state.famView, [['list','List'],['tree','Family tree']])}</div>
   ${state.famView === 'tree' ? familyTree() : `<div class="scroll"><table class="famtable"><thead><tr><th></th>${D.family.branches.map(b => `<th>${b} branch</th>`).join('')}</tr></thead><tbody>
     <tr><th>G1</th><td colspan="5" class="g1">${esc(D.family.G1)}</td></tr>
-    ${(rows => ['G2','G3','G4','G5'].map(g => `<tr><th>${g}</th>${D.family.branches.map(b => `<td>${(rows[g][b] || []).map(p => `<span class="fam${p.m ? ' mgr' : ''}${p.e ? '' : ' noe'}">${esc(p.n.replace(/ \(.*\)/, ''))}${p.d ? ' †' : ''}${p.m ? ' <small>manager</small>' : ''}</span>`).join('')}</td>`).join('')}</tr>`).join(''))(familyRows())}
+    ${(rows => ['G2','G3','G4','G5'].map(g => `<tr><th>${g}</th>${D.family.branches.map(b => `<td>${(rows[g][b] || []).map(p => `<span class="fam${p.m ? ' mgr' : ''}${p.e ? '' : ' noe'}">${esc(p.n.replace(/ \("(.*)"\)/, ' ($1)'))}${p.d ? ' †' : ''}${p.m ? ' <small>manager</small>' : ''}</span>`).join('')}</td>`).join('')}</tr>`).join(''))(familyRows())}
   </tbody></table></div>
   <p class="note">Mitchell and Barbara's descendants, by branch. Gray names aren't on the family email list yet; send their addresses to Michael Twicket below. Emails stay private, on the family list only.</p>`}
 </div></section>
@@ -422,18 +422,18 @@ ${head('Family and bylaws', 'Five branches, one place, and the rules we keep it 
       <ol class="gen">
         <li><b>Edward H. Gratwick</b> and <b>Ann Goffe</b><span>Came from England in 1830; Edward was a merchant in Albany.</span></li>
         <li><b>William Henry Gratwick</b> (1839–1899) and <b>Martha Weare</b> (1839–1916)<span>Albany lumber merchant who moved to Buffalo in 1877 and built Gratwick, Smith &amp; Fryer into one of the country's largest lumber firms, with lake ships of its own. Their house at 776 Delaware Avenue was H. H. Richardson's last commission. After he died of cancer, Martha funded the Gratwick Research Laboratory, a beginning of Roswell Park.</span></li>
-        <li><b>William H. "Harry" Gratwick Jr.</b> (1870–1934) and <b>Emilie Mitchell</b><span>Ran the family lumber business and built Linwood, the summer place in Pavilion, N.Y. Emilie's father, the Rev. Dr. S. S. Mitchell, was pastor of Buffalo's First Presbyterian Church; Mitchell carried the family name.</span></li>
-        <li><b>Mitchell "Pin" Gratwick</b> (1900–1982)<span>Brother of Roger, Theresa and Bill (W. H. Gratwick III), who grew tree peonies at Linwood with his wife Harriet, the "H" of the telegram.</span></li>
+        <li><b>William H. "Harry" Gratwick Jr.</b> (1870–1934) and <b>Emilie Victorine Piolet Mitchell</b>, "Mima" to her grandchildren<span>Harvard BA 1892, ABD in sociology. Ran the family lumber business and built Linwood Gardens, their summer place in Pavilion, N.Y. Emilie's father, the Rev. Samuel S. Mitchell, was pastor of Buffalo's First Presbyterian Church.</span></li>
+        <li><b>Mitchell "Mit" Gratwick</b> (1900–1982), "Pinpa" to his grandchildren<span>Harvard BA 1922; MD, Johns Hopkins. A psychiatrist, and headmaster of Hackley School and of Horace Mann School in Riverdale, N.Y. His first marriage was to Katharine Perkins, his second to Barbara Burnett. His siblings were Roger, Theresa and Bill (W. H. Gratwick III), who first grafted tree peonies at Linwood Gardens; Bill's wife, Harriet Saltonstall, was the "H" of the first Twicket telegram. Mit carried his mother's maiden name into the next generation.</span></li>
       </ol>
     </div>
     <div class="line">
       <h3>Barbara's side: the Burnetts, Masons and Raymonds</h3>
       <ol class="gen">
-        <li><b>Joseph Burnett</b> (1820–1894) and <b>Josephine Cutter</b><span>Boston pharmacist who mixed the ether for the first public surgery under anesthesia in 1846, then made the first vanilla extract sold commercially in America. Founded St. Mark's School and Deerfoot Farm in Southborough. Twelve children.</span></li>
-        <li><b>Edward Burnett</b> (1849–1925), Joseph's eldest<span>Harvard 1871; congressman from Massachusetts, 1887–89; farm manager and farm architect for great estates; one of the originators of the Boston terrier. His first wife was Mabel Lowell, daughter of the poet James Russell Lowell.</span></li>
         <li><b>Henry Jarvis Raymond</b> (1820–1869)<span>Founded the New York Times on September 18, 1851, edited it until he died, and helped found the Republican Party. The Times marked its 175th anniversary in 2026.</span></li>
-        <li><b>Ethel Mason Burnett</b> (born 1874), Edward's second wife<span>Daughter of Earl Philip Mason and Mary Elizabeth Raymond (1849–1897), and so Henry Raymond's granddaughter.</span></li>
-        <li><b>Barbara Burnett Gratwick</b>, "Granny"<span>Daughter of Edward and Ethel. Married Mitchell Gratwick; Granny's cabin is named for her.</span></li>
+        <li><b>Joseph Burnett</b> (1820–1894) and <b>Josephine Cutter</b><span>Boston pharmacist who mixed the ether for the first public surgery under anesthesia in 1846, then made the first vanilla extract sold commercially in America. Founded St. Mark's School, the Fay School and Deerfoot Farm in Southborough. Twelve children.</span></li>
+        <li><b>Edward Burnett</b> (1849–1925), Joseph's eldest<span>Harvard 1871; congressman from Massachusetts, 1887–89; farm manager and barn architect for great estates, including the Vanderbilt estate, Biltmore, in North Carolina, where he worked with Frederick Law Olmsted; one of the originators of the Boston terrier. His first wife was Mabel Lowell, daughter of the poet James Russell Lowell.</span></li>
+        <li><b>Ethel Mason Burnett</b> (1874–1926), Edward's second wife<span>Daughter of Earl Philip Mason, a violinist, and Mary Elizabeth Raymond (1849–1897), and so Henry Raymond's granddaughter.</span></li>
+        <li><b>Barbara Burnett Gratwick</b> (1906–1990), "Granny"<span>Vassar College BA; the oldest daughter of Edward and Ethel Burnett; violinist, teacher and actress. She married Mit Gratwick in 1933, and Granny's cabin is named for her.</span></li>
       </ol>
     </div>
   </div>
@@ -443,7 +443,7 @@ ${head('Family and bylaws', 'Five branches, one place, and the rules we keep it 
   <div>
     <h2>Why Twicket Point exists</h2>
     <blockquote>Mitchell and Barbara Gratwick created Twicket Point as a place for family vacations in beautiful and simple surroundings. It is dedicated to meeting the needs of both solitude and family gatherings.</blockquote>
-    <p>Twicket Point, LLC, formed in Maine in 1999, owns the land on Barton's Island to keep it in the family, share a common vision for its use, and let ownership pass among family members.</p>
+    <p>Twicket Point, LLC, formed in Maine in 1999, owns the land on Barton Island to keep it in the family, share a common vision for its use, and let ownership pass among family members.</p>
   </div>
   <div>
     <h2>The rules, briefly</h2>
