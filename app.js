@@ -523,10 +523,11 @@ ${head('How Michael Twicket works', 'Our virtual assistant: what it does, when, 
 </div></section>`; },
 
 access: () => {
-  const groups = ['Meeting agendas and notes','Financials','Legal documents'];
+  const groups = ['Agendas','Meeting notes','Financials','Appraisal','Legal documents'];
   const req = f => mail(S.contact_email, `File request: ${f.name}`, `Please email me this file: ${f.name}\n\nName: \nEmail to send it to: `);
   return `
 ${head('Files', 'Meeting notes, financials and legal documents in the family Dropbox.', 'skiff')}
+<section class="band"><div class="wrap"><figure class="receipt"><img src="${IMG('receipt-1876')}" width="1400" height="1063" loading="lazy" alt="Handwritten lumber bill on William H. Gratwick & Co. letterhead, marked paid October 14, 1876"><figcaption class="note">Receipt from William H. Gratwick &amp; Co., wholesale lumber merchants, Albany, N.Y., paid October 14, 1876.</figcaption></figure></div></section>
 <section class="band"><div class="wrap split">
   <div>
     <h2>Two ways in</h2>
