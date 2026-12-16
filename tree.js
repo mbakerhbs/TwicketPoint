@@ -1,5 +1,5 @@
 // Twicket Point family tree, from "Baker-FamilyTree v2.pdf" (2024) plus updates from Malcolm (Dec 2026).
-// P(name, years, opts, ...unions). opts: e = on the email list (shown dark), d = died (years show span), note = short note.
+// P(name, years, opts, ...unions). opts: e = on the email list (shown dark), m = branch manager, x = not a lineal descendant (a spouse's child), d = died (years show span), note = short note.
 // U(spouse, label, opts, ...children). opts: end = 'div' (divorced/separated) or 'd' (ended by death); st = children are the spouse's, from another marriage.
 (function () {
   const P = (n, y, o, ...u) => ({ n, y: y || '', ...(o || {}), u });
@@ -36,7 +36,7 @@
       // Harry branch
       P('Harry', '1936', { e: 1 },
         U(P('Tita Hayes', '1940'), 'm. 1960', {},
-          P('Philip', '1965', { e: 1 },
+          P('Philip', '1965', { e: 1, m: 1 },
             U(P('Marina', '1973'), 'm. 2001', {},
               P('Oleg', '1992', { e: 1, note: "Marina's son" }, U(P('Serafina', '1993'), '', {})),
               P('Peter', '2006', { e: 1 }))),
@@ -48,7 +48,7 @@
             P('Jack', '1957', { e: 1 },
               U(P('Melpo', '1955'), '', { end: 'div' },
                 P('Mari', '1989', { e: 1 }),
-                P('Christoph', '1991', { e: 1 }, U(P('Porscha', '1990'), 'm. 2023', {}, P('Baby', '2025', { note: 'born 2025' })))),
+                P('Christoph', '1991', { e: 1 }, U(P('Porscha', '1990'), 'm. 2023', {}, P('Gaia', '2025')))),
               U(P('Arlene', '1959'), '', { end: 'div' },
                 P('Oz', '2003', { e: 1 }))),
             P('Kendall', '1958', { e: 1 },
@@ -56,7 +56,7 @@
             P('Andrew', '1959', { e: 1 },
               U(P('Lynn', '1957'), '', { end: 'div' },
                 P('Maya', '1978', { e: 1 },
-                  U(P('Paul', '1974'), '', {}, P('Dorothy', '2007', { note: "Paul's daughter" }), P('Diana', '2017'), P('Bruce', '2021'))),
+                  U(P('Paul', '1974'), '', {}, P('Dorothy', '2007', { x: 1, note: "Paul's daughter" }), P('Diana', '2017'), P('Bruce', '2021'))),
                 P('Margie', '1980', { e: 1 },
                   U(P('Sebastian', '1976'), '', {}, P('Louis', '2014'), P('Miles', '2017'), P('Jojo', '2022'))),
                 P('Isaac', '1992', { e: 1 },
@@ -65,15 +65,15 @@
                 P('Isaac', '1990', { note: "Andrea's son, with Henry" }), P('Alec', '1992', { note: "Andrea's son, with Henry" }))))),
           'm. 1965', { end: 'd' },
           P('Mitchell', '1967–1993', { d: 1 }),
-          P('Malcolm', '1968', { e: 1 },
+          P('Malcolm', '1968', { e: 1, m: 1 },
             U(P('Christina', '1969'), 'm. 1995', {}, P('Ellie', '2000', { e: 1 }), P('Colin', '2003', { e: 1 })))),
         U(P('Pete Titelman', '1944'), 'm. 1998', { st: 1 },
           P('Sam', '1978', { note: "Pete's son" }),
           P('Claire', '1980', { note: "Pete's daughter" }, U(P('Amir Kenan', '1980'), 'm. 2024', {})))),
 
       // Joel branch
-      P('Joel', '1941', { e: 1 },
-        U(P('First wife', ''), '', { end: 'div' },
+      P('Joel', '1941', { e: 1, m: 1 },
+        U(P('Laura', ''), '', { end: 'div' },
           P('Laura', '1973', { e: 1 }),
           P('Katharine', '1975', { e: 1 },
             U(P('Niaz Faruqui', '1969'), '', {}, P('Ali', '2005'), P('Hasbi', '2008')))),
@@ -82,17 +82,17 @@
             U(P('Rich Moran', '1986'), '', {}, P('Jack', '2021'), P('Anna', '2023'), P('Luke', '2025'))))),
 
       // Geoff branch
-      P('Geoff', '1943', { e: 1 },
+      P('Geoff', '1943', { e: 1, m: 1 },
         U(P('Lucy', '1944'), 'm. 1977', {},
           P('Myles', '1981', { e: 1 },
             U(P('Amanda Snow', '1982'), '', {}, P('Seara', '2001'), P('Jason', '2005'), P('Damian', '2006'), P('Mark', '2008'), P('Brielle', '2012'))),
-          P('Liz', '1995', { e: 1 },
+          P('Liz', '', { e: 1 },
             U(P('Justin Loson', '1984'), '', {}, P('Jade', '2014'), P('Jordyn', '2016'), P('Jeanna', '2021'))))),
 
       // Jane branch
       P('Jane', '1945', { e: 1 },
         U(P('Lewis Bryden', '1944'), '', { end: 'div' },
-          P('Nell', '1977', { e: 1 },
+          P('Nell', '1977', { e: 1, m: 1 },
             U(P('', ''), '', { end: 'div' }, P('Tala', '2014'), P('Darcy', '2025')))),
         U(P('Chris Krueger', '1950'), 'm. 1988', {}))
     ));

@@ -97,6 +97,18 @@ function ftPerson(p) {
   const groups = u.flatMap(x => [...(x.s.u || []).map(y => ftUnion(y, x.s.n)), ftUnion(x)]);
   return `<li><div class="cp">${ftName(p)}</div><ul class="uns">${groups.join('')}</ul></li>`;
 }
+// List view: lineal descendants only (no spouses, no spouse's children), by branch and generation.
+function familyRows() {
+  const T = window.TPTREE, rows = { G2: {}, G3: {}, G4: {}, G5: {} }, gens = ['G2', 'G3', 'G4', 'G5'];
+  const walk = (p, gi, b) => {
+    if (gi >= gens.length) return;
+    (rows[gens[gi]][b] = rows[gens[gi]][b] || []).push(p);
+    const kids = (p.u || []).flatMap(u => [...((u.s.u || []).flatMap(v => v.c)), ...(u.st ? [] : u.c)]);
+    kids.filter(k => !k.x).forEach(k => walk(k, gi + 1, b));
+  };
+  T.root.u[1].c.forEach((p, i) => walk(p, 0, D.family.branches[i]));
+  return rows;
+}
 function familyTree() {
   const T = window.TPTREE, r = T.root, br = state.treeBranch;
   const anc = `<div class="anc">${T.ancestors.map(l => `<div class="ancl"><h4>${esc(l.title)}</h4><p class="note">${esc(l.place)}</p><ol>${l.chain.map(([n, y, w]) => `<li><b>${esc(n)}</b><small>${esc(y)}</small>${w ? `<i>${esc(w)}</i>` : ''}</li>`).join('')}</ol>${l.note ? `<p class="note">${esc(l.note)}</p>` : ''}</div>`).join('')}</div>
@@ -381,9 +393,9 @@ ${head('Family and bylaws', 'Five branches, one place, and the rules we keep it 
   <div class="row" style="justify-content:space-between;align-items:center"><p style="margin:0">Five branches, one for each of Mitchell and Barbara's children. ${state.famView === 'list' ? 'Each branch names a manager; managers are shaded.' : 'The whole family, back to the famous ancestors.'}</p>${toggle('fv', state.famView, [['list','List'],['tree','Family tree']])}</div>
   ${state.famView === 'tree' ? familyTree() : `<div class="scroll"><table class="famtable"><thead><tr><th></th>${D.family.branches.map(b => `<th>${b} branch</th>`).join('')}</tr></thead><tbody>
     <tr><th>G1</th><td colspan="5" class="g1">${esc(D.family.G1)}</td></tr>
-    ${['G2','G3','G4'].map(g => `<tr><th>${g}</th>${D.family.branches.map(b => `<td>${(D.family[g][b] || []).map(([n, m]) => `<span class="fam${m ? ' mgr' : ''}">${esc(n)}${m ? ' <small>manager</small>' : ''}</span>`).join('') || '<span class="note">To come</span>'}</td>`).join('')}</tr>`).join('')}
+    ${(rows => ['G2','G3','G4','G5'].map(g => `<tr><th>${g}</th>${D.family.branches.map(b => `<td>${(rows[g][b] || []).map(p => `<span class="fam${p.m ? ' mgr' : ''}${p.e ? '' : ' noe'}">${esc(p.n.replace(/ \(.*\)/, ''))}${p.d ? ' †' : ''}${p.m ? ' <small>manager</small>' : ''}</span>`).join('')}</td>`).join('')}</tr>`).join(''))(familyRows())}
   </tbody></table></div>
-  <p class="note">The table lists family members we have an email address for. Emails stay private, on the family list only.</p>`}
+  <p class="note">Mitchell and Barbara's descendants, by branch. Gray names aren't on the family email list yet; send their addresses to Michael Twicket below. Emails stay private, on the family list only.</p>`}
 </div></section>
 <section class="band alt"><div class="wrap">
   <h2>Help with the family tree</h2>
