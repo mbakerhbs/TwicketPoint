@@ -15,7 +15,7 @@
     ] },
     { title: 'Perkins', place: 'Mitchell\'s first marriage', chain: [
       ['John Forbes Perkins ("Pop")', '1878–1964, and Molly ("Mompy")', '1881–1962'],
-      ['Katharine ("K") Perkins', 'born 1907', 'married Mitchell in 1926; died young']
+      ['Katharine ("K") Perkins', '1907–1928 or 1929', 'married Mitchell in 1926; died young']
     ], note: 'K\'s brothers: Johnny (1909–1966) and Fran, parents of Molly, Kathy and Kip; Mac (1913–1995) and Sheila, parents of Rap, Sara, Sam and William.' },
     { title: 'Raymond and Mason', place: 'New York', chain: [
       ['Henry Jarvis Raymond', '1820–1869', 'founded the New York Times, 1851'],
@@ -30,7 +30,7 @@
   ];
 
   const root = P('Mitchell Gratwick', '1900–1982', { d: 1 },
-    U(P('Katharine ("K")', '1907–', { d: 1 }), 'm. 1926', { end: 'd' }),
+    U(P('Katharine ("K")', '1907–1928/29', { d: 1 }), 'm. 1926', { end: 'd' }),
     U(P('Barbara', '1906–1990', { d: 1 }), 'm. 1933', {},
 
       // Harry branch
@@ -49,9 +49,9 @@
               U(P('Melpo', '1955'), '', { end: 'div' },
                 P('Mari', '1989', { e: 1 }),
                 P('Christoph', '1991', { e: 1 }, U(P('Porscha', '1990'), 'm. 2023', {}, P('Gaia', '2025')))),
-              U(P('Arlene', '1959–', { d: 1 }), '', { end: 'div' },
+              U(P('Arlene', '1959–2025', { d: 1 }), '', { end: 'div' },
                 P('Oz', '2003', { e: 1 })),
-              U(P('Shuchi', ''), 'm. 2026', {})),
+              U(P('Shuchi', '1986'), 'm. 2026', {})),
             P('Kendall', '1958', { e: 1 },
               U(P('Sonia', '1958'), 'm. 1998', {}, P('Jasmine', '2000', { e: 1 }))),
             P('Andrew', '1959', { e: 1 },
@@ -74,7 +74,7 @@
 
       // Joel branch
       P('Joel', '1941', { e: 1, m: 1 },
-        U(P('Laura', ''), '', { end: 'div' },
+        U(P('Laura', 'c. 1941'), '', { end: 'div' },
           P('Laura', '1973', { e: 1 }),
           P('Katharine', '1975', { e: 1 },
             U(P('Niaz Farooqi', '1969'), '', {}, P('Ali', '2005'), P('Hasbi', '2008')))),

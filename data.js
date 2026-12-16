@@ -212,6 +212,9 @@ window.TP = {
   gallery: [
     { f: "g2005a", alt: "Granite ledge in the fog, 2005 (photo: Katharine)", w: 1280, h: 960 },
     { f: "g2005b", alt: "Basin picnic, 2005 (photo: Katharine)", w: 1280, h: 960 },
+    { f: "g2005c", alt: "Sunset through the spruce, 2005 (photo: Katharine)", w: 1280, h: 960 },
+    { f: "g2006a", alt: "The driftwood table, 2006 (photo: Katharine)", w: 1280, h: 960 },
+    { f: "g2007a", alt: "Nakha on Gull Bar, 2007 (photo: Katharine)", w: 1280, h: 850 },
     { f: "g1414", alt: "Sunset over the water from the point", w: 1600, h: 1200 },
     { f: "g0944", alt: "Evening clouds reflected in the bay", w: 1600, h: 1200 },
     { f: "g8015", alt: "Sunset in the boathouse windows", w: 1600, h: 1200 },
