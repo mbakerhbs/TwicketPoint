@@ -309,7 +309,7 @@ ${head('Island guide', 'Getting here, swims timed to the tide, boats, food and s
 <section class="band"><div class="wrap">
   <h2 data-jl="Guide">Around the island</h2>
   <div class="tabs wide" role="tablist">${cats.map(k => `<button type="button" role="tab" data-itab="${k}" aria-selected="${k===c}">${k}</button>`).join('')}</div>
-  <div class="grid" style="margin-top:20px">${D.island.filter(x => x.cat === c).map(x => `<div class="card"><h3>${esc(x.name)}</h3>${x.where ? `<p class="note">${esc(x.where)}</p>` : ''}<p>${esc(x.what)}</p>${x.url ? `<p><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.url.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))}</a></p>` : ''}</div>`).join('')}</div>
+  <div class="grid" style="margin-top:20px">${D.island.filter(x => x.cat === c).map(x => `<div class="card"><h3>${esc(x.name)}</h3>${x.where ? `<p class="note">${esc(x.where)}</p>` : ''}<p>${esc(x.what)}</p>${x.url ? `<p><a href="${esc(x.url)}" target="_blank" class="extlink" rel="noopener">${esc(x.link || 'Website')} &#8599;</a></p>` : ''}</div>`).join('')}</div>
   <p class="note">Hours were last confirmed in summer ${Math.max(...D.island.map(x=>x.checked))} and are rechecked every June 15.</p>
 </div></section>
 <section class="band tideband"><div class="wrap">
