@@ -382,7 +382,7 @@ ${head('Contacts', 'Who to call on the island, and who looks after what.', 'fog'
 </div></section>
 <section class="band alt"><div class="wrap">
   <h2>In the family</h2>
-  <div class="grid">${D.officers.map(o => `<div class="card"><h3>${esc(o.name)}</h3><p>${esc(o.role)}</p><p class="note">${esc(o.branch)} branch</p></div>`).join('')}</div>
+  <div class="grid">${D.officers.map(o => `<div class="card"><h3>${esc(o.name)}</h3><p>${esc(o.role)}</p><p class="note">${esc(o.branch === 'Katharine' ? 'Katharine (Tinka)' : o.branch)} branch</p></div>`).join('')}</div>
   <p>Need Nell's email for scheduling, or Joel's mailing address and Venmo for payments? Email <a href="mailto:${S.contact_email}">${S.contact_email}</a> from an address on the family list, and Michael Twicket will send them to you. Anything else: the same address.${HOW}</p>
 </div></section>`,
 
@@ -391,7 +391,7 @@ ${head('Family and bylaws', 'Five branches, one place, and the rules we keep it 
 <section class="band"><div class="wrap">
   <h2>The family</h2>
   <div class="row" style="justify-content:space-between;align-items:center"><p style="margin:0">Five branches, one for each of Mitchell and Barbara's children. ${state.famView === 'list' ? 'Each branch names a manager; managers are shaded.' : 'The whole family, back to the famous ancestors.'}</p>${toggle('fv', state.famView, [['list','List'],['tree','Family tree']])}</div>
-  ${state.famView === 'tree' ? familyTree() : `<div class="scroll"><table class="famtable"><thead><tr><th></th>${D.family.branches.map(b => `<th>${b} branch</th>`).join('')}</tr></thead><tbody>
+  ${state.famView === 'tree' ? familyTree() : `<div class="scroll"><table class="famtable"><thead><tr><th></th>${D.family.branches.map(b => `<th>${b === 'Katharine' ? 'Katharine (Tinka)' : b} branch</th>`).join('')}</tr></thead><tbody>
     <tr><th>G1</th><td colspan="5" class="g1">${esc(D.family.G1)}</td></tr>
     ${(rows => ['G2','G3','G4','G5'].map(g => `<tr><th>${g}</th>${D.family.branches.map(b => `<td>${(rows[g][b] || []).map(p => `<span class="fam${p.m ? ' mgr' : ''}${p.e ? '' : ' noe'}">${esc(p.n.replace(/ \("(.*)"\)/, ' ($1)'))}${p.d ? ' †' : ''}${p.m ? ' <small>manager</small>' : ''}</span>`).join('')}</td>`).join('')}</tr>`).join(''))(familyRows())}
   </tbody></table></div>
