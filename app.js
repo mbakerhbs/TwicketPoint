@@ -18,10 +18,10 @@ const pages = [
   ['island','Island guide'],['contacts','Contacts'],['about','Family and bylaws'],['access','Files'],['gallery','Gallery'],['michael','How Michael Twicket works']
 ];
 const navPages = pages.filter(p => p[0] !== 'michael');
-const state = { year: S.season_year, schedView: 'list', calView: 'list', islandTab: 'Getting here', pStatus: new Set(), pPri: new Set() };
+const state = { year: S.season_year, schedView: 'list', calView: 'list', famView: 'list', treeBranch: 'All', islandTab: 'Getting here', pStatus: new Set(), pPri: new Set() };
 
 const head = (title, sub, img, credit) => `<section class="pagehead ph-${img}" style="background-image:url(${IMG(img)})"><div class="wrap"><h1>${title}</h1><p>${sub}</p>${credit ? `<p class="credit">${credit}</p>` : ''}</div></section>`;
-const toggle = (key, cur) => `<div class="seg" role="group" aria-label="View">${[['list','List'],['cal','Calendar']].map(([v,l]) => `<button type="button" data-${key}="${v}" aria-pressed="${cur===v}">${l}</button>`).join('')}</div>`;
+const toggle = (key, cur, opts = [['list','List'],['cal','Calendar']]) => `<div class="seg" role="group" aria-label="View">${opts.map(([v,l]) => `<button type="button" data-${key}="${v}" aria-pressed="${cur===v}">${l}</button>`).join('')}</div>`;
 
 // ---------- Summer schedule ----------
 const units = { t: 'Twicket, Rockhouse and Brown Wolf', g: "Granny's and the Motel" };
@@ -83,6 +83,32 @@ function eventsCalendar() {
 
 // ---------- Projects ----------
 const PRI = [['High','This season'],['Medium','Next year or two'],['Low','Set aside for now'],['Someday','Someday']];
+// Family tree (data in tree.js).
+const ftName = p => `<span class="pn${p.e ? ' e' : ''}"><b>${esc(p.n || 'Partner')}</b>${p.y ? `<small>${p.d ? '† ' : ''}${esc(p.y)}</small>` : ''}${p.note ? `<i>${esc(p.note)}</i>` : ''}</span>`;
+const ftLabel = u => [u.m, u.end === 'div' ? 'divorced' : u.end === 'd' ? 'widowed' : ''].filter(Boolean).join(' · ');
+const ftKids = (u) => u.c.length ? `<ul class="ftk${u.st ? ' step' : ''}">${u.c.map(ftPerson).join('')}</ul>` : '';
+const ftUnion = (u, who) => `<li class="u"><div class="uh">${who ? `<span class="uw">${esc(who)}'s earlier marriage</span>` : ''}<span class="ring">&#9901;</span> ${ftName(u.s)}${ftLabel(u) ? `<em>${esc(ftLabel(u))}</em>` : ''}</div>${ftKids(u)}</li>`;
+function ftPerson(p) {
+  const u = p.u || [];
+  if (u.length === 1 && !(u[0].s.u || []).length) {
+    return `<li><div class="cp">${ftName(p)}<span class="ring">&#9901;</span>${ftName(u[0].s)}${ftLabel(u[0]) ? `<em>${esc(ftLabel(u[0]))}</em>` : ''}</div>${ftKids(u[0])}</li>`;
+  }
+  if (!u.length) return `<li><div class="cp">${ftName(p)}</div></li>`;
+  const groups = u.flatMap(x => [...(x.s.u || []).map(y => ftUnion(y, x.s.n)), ftUnion(x)]);
+  return `<li><div class="cp">${ftName(p)}</div><ul class="uns">${groups.join('')}</ul></li>`;
+}
+function familyTree() {
+  const T = window.TPTREE, r = T.root, br = state.treeBranch;
+  const anc = `<div class="anc">${T.ancestors.map(l => `<div class="ancl"><h4>${esc(l.title)}</h4><p class="note">${esc(l.place)}</p><ol>${l.chain.map(([n, y, w]) => `<li><b>${esc(n)}</b><small>${esc(y)}</small>${w ? `<i>${esc(w)}</i>` : ''}</li>`).join('')}</ol>${l.note ? `<p class="note">${esc(l.note)}</p>` : ''}</div>`).join('')}</div>
+    <div class="ancjoin">The Gratwick and Perkins lines meet at Mitchell; the Raymond line joins the Burnetts through Ethel Mason; Mitchell and Barbara marry in 1933.</div>`;
+  const barbara = r.u[1], kids = br === 'All' ? barbara.c : barbara.c.filter(k => k.n === br);
+  const top = `<li><div class="cp gen1">${ftName(r)}</div><ul class="uns">${br === 'All' ? ftUnion(r.u[0]) : ''}<li class="u"><div class="uh"><span class="ring">&#9901;</span> ${ftName(barbara.s)}<em>m. 1933</em></div><ul class="ftk">${kids.map(ftPerson).join('')}</ul></li></ul></li>`;
+  return `${anc}
+  <div class="row ftbar"><div class="chips">${['All', ...T.branches].map(b => `<button type="button" class="chip" data-tb="${esc(b)}" aria-pressed="${br === b}">${esc(b === 'All' ? 'Everyone' : b.replace(/ \(.*/, ''))}</button>`).join('')}</div></div>
+  <p class="note ftkey"><span class="pn e"><b>Dark</b></span> names are on the family email list; <span class="pn"><b>gray</b></span> names aren't yet. &#9901; marriage or partner. † died. Dashed lines lead to stepchildren. <span class="ftwide">Scroll sideways to see the whole tree, or pick a branch.</span></p>
+  <div class="ft"><ul>${top}</ul></div>`;
+}
+
 const views = {
 home: () => `
 <section class="hero" style="background-image:url(${IMG('hero')})"><div class="wrap">
@@ -352,12 +378,12 @@ about: () => `
 ${head('Family and bylaws', 'Five branches, one place, and the rules we keep it by.', 'reflect')}
 <section class="band"><div class="wrap">
   <h2>The family</h2>
-  <p>Five branches, one for each of Mitchell and Barbara's children. Each branch names a manager; managers are shaded.</p>
-  <div class="scroll"><table class="famtable"><thead><tr><th></th>${D.family.branches.map(b => `<th>${b} branch</th>`).join('')}</tr></thead><tbody>
+  <div class="row" style="justify-content:space-between;align-items:center"><p style="margin:0">Five branches, one for each of Mitchell and Barbara's children. ${state.famView === 'list' ? 'Each branch names a manager; managers are shaded.' : 'The whole family, back to the famous ancestors.'}</p>${toggle('fv', state.famView, [['list','List'],['tree','Family tree']])}</div>
+  ${state.famView === 'tree' ? familyTree() : `<div class="scroll"><table class="famtable"><thead><tr><th></th>${D.family.branches.map(b => `<th>${b} branch</th>`).join('')}</tr></thead><tbody>
     <tr><th>G1</th><td colspan="5" class="g1">${esc(D.family.G1)}</td></tr>
     ${['G2','G3','G4'].map(g => `<tr><th>${g}</th>${D.family.branches.map(b => `<td>${(D.family[g][b] || []).map(([n, m]) => `<span class="fam${m ? ' mgr' : ''}">${esc(n)}${m ? ' <small>manager</small>' : ''}</span>`).join('') || '<span class="note">To come</span>'}</td>`).join('')}</tr>`).join('')}
   </tbody></table></div>
-  <p class="note">The table lists family members we have an email address for. Emails stay private, on the family list only.</p>
+  <p class="note">The table lists family members we have an email address for. Emails stay private, on the family list only.</p>`}
 </div></section>
 <section class="band alt"><div class="wrap">
   <h2>Help with the family tree</h2>
@@ -702,6 +728,10 @@ function show() {
   on('[data-year]', b => state.year = +b.dataset.year);
   on('[data-sv]', b => state.schedView = b.dataset.sv);
   on('[data-cv]', b => state.calView = b.dataset.cv);
+  on('[data-fv]', b => state.famView = b.dataset.fv);
+  on('[data-tb]', b => state.treeBranch = b.dataset.tb);
+  const ftb = document.querySelector('.ft'), g1 = ftb && ftb.querySelector('.gen1');
+  if (ftb && g1 && ftb.scrollWidth > ftb.clientWidth) { const r = g1.getBoundingClientRect(), f = ftb.getBoundingClientRect(); ftb.scrollLeft += (r.left + r.width / 2) - (f.left + f.width / 2); }
   on('[data-itab]', b => state.islandTab = b.dataset.itab);
   const tog = (set, v) => set.has(v) ? set.delete(v) : set.add(v);
   on('[data-ps]', b => tog(state.pStatus, b.dataset.ps));
