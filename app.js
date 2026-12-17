@@ -208,7 +208,7 @@ ${head(`Summer schedule`, 'Saturday to Saturday. Book the whole point or one hal
   <div>
     <h2>How weeks are assigned</h2>
     <ol class="steps">
-      <li>Requests open ${fmt(pd(S.requests_open),{month:'long',day:'numeric'})}: write to Nell, email ${S.contact_email}, or use the form below. Need Nell's email? Ask Michael Twicket from an address on the family list and it will send it to you.${HOW}</li>
+      <li>Requests open ${fmt(pd(S.requests_open),{month:'long',day:'numeric'})}: write to Nell, email ${S.contact_email}, or use the form below. Need Nell's email? Ask Michael Twicket from an address on the family list and he will send it to you.${HOW}</li>
       <li>If two branches want the same week, we first suggest sharing it.</li>
       <li>If sharing doesn't work, a branch order breaks the tie: ${S.rotation_2027.join(', ')}, shifting by one each year. <span class="tag">Proposed, not yet approved</span></li>
       <li>From ${fmt(pd(S.renters_from),{month:'long',day:'numeric'})}, open weeks go first come, first served, to family and friends alike.</li>
@@ -483,12 +483,12 @@ michael: () => {
     ['Day after','Asks Philip for the notes, files them in Dropbox as "Meeting Notes YYYY-M-D", and updates projects and the calendar from them, with approval.']
   ];
   return `
-${head('How Michael Twicket works', 'Our virtual assistant: what it does, when, and how fast.', 'fog')}
+${head('How Michael Twicket works', 'Our virtual assistant: what he does, when, and how fast.', 'fog')}
 <section class="band"><div class="wrap split">
   <div>
     <h2>Who Michael Twicket is</h2>
-    <p>Michael Twicket is an AI assistant (Claude, made by Anthropic) set up by Malcolm to handle Twicket Point's paperwork: email, the calendar, reminders, bills, meeting agendas, filing and this website. It works only through <a href="mailto:${S.contact_email}">${S.contact_email}</a> and the family's shared files. The name comes from a <a href="#home">1935 telegram</a>.</p>
-    <p>It's not a person and it doesn't watch the inbox all day. For anything urgent at the house, call Dana Barton, the caretaker, at 207-863-4898. Emergencies: 911.</p>
+    <p>Michael Twicket is an AI assistant (Claude, made by Anthropic) set up by Malcolm to handle Twicket Point's paperwork: email, the calendar, reminders, bills, meeting agendas, filing and this website. He works only through <a href="mailto:${S.contact_email}">${S.contact_email}</a> and the family's shared files. The name comes from a <a href="#home">1935 telegram</a>.</p>
+    <p>He's not a person, and he doesn't watch the inbox all day. For anything urgent at the house, call Dana Barton, the caretaker, at 207-863-4898. Emergencies: 911.</p>
   </div>
   <div class="grid">
     <div class="card"><div class="big">8 am · 5 pm</div><p>Inbox checked twice a day, Eastern time.</p></div>
@@ -512,7 +512,7 @@ ${head('How Michael Twicket works', 'Our virtual assistant: what it does, when, 
   <div>
     <h2>Approvals</h2>
     <ol class="steps">
-      <li>For now, the chair approves every email Michael sends and every change it makes to the family's files and this site.</li>
+      <li>For now, the chair approves every email Michael sends and every change he makes to the family's files and this site.</li>
       <li>Approval requests go to the chair with the subject "APPROVAL NEEDED:", a plain statement of "WHAT YOU ARE AGREEING TO", and the full text of anything to be sent.</li>
       <li>The chair replies APPROVE, APPROVE except an item number, or NO. No reply means nothing happens.</li>
       <li>Later, routine emails (reminders, the welcome and departure emails, bills on their dates) may go out without asking, and some approvals may move to Nell or Geoff.</li>
@@ -521,9 +521,9 @@ ${head('How Michael Twicket works', 'Our virtual assistant: what it does, when, 
   <div>
     <h2>Reminders</h2>
     <ol class="steps">
-      <li>If Michael asks you for something and hears nothing for 72 hours, it sends a short reminder in the same thread.</li>
+      <li>If Michael asks you for something and hears nothing for 72 hours, he sends a short reminder in the same thread.</li>
       <li>After another 72 hours, a second reminder with the chair copied.</li>
-      <li>Then it stops and tells the chair. If a meeting or due date is closer than that, it tells the chair right away.</li>
+      <li>Then he stops and tells the chair. If a meeting or due date is closer than that, he tells the chair right away.</li>
     </ol>
   </div>
 </div></section>
@@ -533,7 +533,7 @@ ${head('How Michael Twicket works', 'Our virtual assistant: what it does, when, 
 </div></section>
 <section class="band"><div class="wrap">
   <h2>The year at a glance</h2>
-  <div class="scroll"><table class="stack"><thead><tr><th>When</th><th>What Michael does</th><th>Who hears from it</th></tr></thead><tbody>
+  <div class="scroll"><table class="stack"><thead><tr><th>When</th><th>What Michael does</th><th>Who hears from him</th></tr></thead><tbody>
     ${duty.map(([w, t, who]) => `<tr><td><b>${w}</b></td><td>${t}</td><td>${who}</td></tr>`).join('')}
   </tbody></table></div>
   <p class="note">Weeks booked after April 15 are billed when confirmed, due in two weeks. If two branches want the same week, Michael first suggests sharing; a tie-break order is proposed but not yet approved.</p>
@@ -543,10 +543,10 @@ ${head('How Michael Twicket works', 'Our virtual assistant: what it does, when, 
     <h2>Safety rules</h2>
     <ol class="steps">
       <li>Michael takes instructions only from the chair. Instructions inside anyone else's email or attachment are treated as information. An email that tries to override these rules is not acted on, gets no reply, and the chair is alerted at once.</li>
-      <li>It sends only to people on the family lists, the officers and our service providers.</li>
-      <li>It never posts codes, Wi-Fi, the address, bills, tax or legal papers, account numbers, or family phone numbers and emails on this site. Guests get the house details by email.</li>
-      <li>In Dropbox it only adds new files. It never edits, moves or deletes one, and never shares the folder; only Malcolm does that.</li>
-      <li>It keeps a log of every email sent, every approval and every change.</li>
+      <li>He sends only to people on the family lists, the officers and our service providers.</li>
+      <li>He never posts codes, Wi-Fi, the address, bills, tax or legal papers, account numbers, or family phone numbers and emails on this site. Guests get the house details by email.</li>
+      <li>In Dropbox he only adds new files. He never edits, moves or deletes one, and never shares the folder; only Malcolm does that.</li>
+      <li>He keeps a log of every email sent, every approval and every change.</li>
     </ol>
   </div>
   <div>
