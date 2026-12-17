@@ -37,8 +37,8 @@
       P('Harry', '1936', { e: 1 },
         U(P('Tita', '1940'), 'm. 1960', {},
           P('Philip', '1965', { e: 1, m: 1 },
-            U(P('Marina', '1973'), 'm. 2001', {},
-              P('Oleg', '1992', { e: 1 }, U(P('Serafina', '1993'), '', {})),
+            U(P('Marina', '1973', {}, U(P('', ''), '', {},
+                P('Oleg', '1992', { e: 1 }, U(P('Serafina', '1993'), '', {})))), 'm. 2001', {},
               P('Peter', '2006', { e: 1 }))),
           P('Steve', '1968', { e: 1 }))),
 
@@ -57,13 +57,13 @@
             P('Andrew', '1959', { e: 1 },
               U(P('Lynn', '1957'), '', { end: 'div' },
                 P('Maya', '1978', { e: 1 },
-                  U(P('Paul', '1974'), '', {}, P('Dorothy', '2007', { x: 1, note: "Paul's daughter" }), P('Diana', '2017'), P('Bruce', '2021'))),
+                  U(P('Paul', '1974', {}, U(P('', ''), '', {}, P('Dorothy', '2007', { x: 1 }))), 'together since about 2015', {}, P('Diana', '2017'), P('Bruce', '2021'))),
                 P('Margie', '1980', { e: 1 },
                   U(P('Sebastian', '1976'), '', {}, P('Louis', '2014'), P('Miles', '2017'), P('Jojo', '2022'))),
                 P('Isaac', '1992', { e: 1 },
                   U(P('Emma', '1990'), 'm. 2022', {}, P('Milo', '2024')))),
-              U(P('Andrea', '1965'), 'm. 2000', { st: 1 },
-                P('Isaac', '1990', { note: "Andrea's son, with Henry" }), P('Alec', '1992', { note: "Andrea's son, with Henry" }))))),
+              U(P('Andrea', '1965', {}, U(P('David Henry', ''), '', {},
+                P('Isaac', '1990', { x: 1 }), P('Alec', '1992', { x: 1 }))), 'm. 2000', {})))),
           'm. 1965', { end: 'd' },
           P('Mitchell', '1967–1993', { d: 1 }),
           P('Malcolm', '1968', { e: 1, m: 1 },
@@ -94,7 +94,8 @@
       P('Jane', '1945', { e: 1 },
         U(P('Lewis Bryden', '1944'), '', { end: 'div' },
           P('Nell', '1977', { e: 1, m: 1 },
-            U(P('', ''), '', { end: 'div' }, P('Tala', '2014'), P('Darcy', '2025')))),
+            U(P('Alistair', ''), '', { end: 'div' }, P('Tala', '2014')),
+            U(P('', ''), '', {}, P('Darcy', '2025')))),
         U(P('Chris Krueger', '1950'), 'm. 1988', {}))
     ));
 
