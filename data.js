@@ -174,6 +174,7 @@ window.TP = {
     {"group": "Meeting notes", "name": "Meeting Notes 2023-6-5.docx", "link": ""},
     {"group": "Meeting notes", "name": "Meeting Notes 2022-11-19.docx", "link": ""},
     {"group": "Meeting notes", "name": "Meeting Notes 2022-9-17.docx", "link": ""},
+    {"group": "Financials", "name": "Cash Statement YTD 2026-12-16.pdf", "link": ""},
     {"group": "Financials", "name": "Cash Statement YTD 2026-12-06.xls", "link": ""},
     {"group": "Financials", "name": "Cash Statement YTD 2026-8-2.pdf", "link": ""},
     {"group": "Financials", "name": "Cash Statement YTD 2026-3-14.pdf", "link": ""},
