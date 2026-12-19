@@ -142,6 +142,7 @@ window.TP = {
 
   // Files in the family Dropbox. link = a Dropbox link set to "only people with access".
   files: [
+    {"group": "Agendas", "name": "Agenda 2026-12-20 final rev2.docx", "link": ""},
     {"group": "Agendas", "name": "Agenda 2026-12-20 final rev.docx", "link": ""},
     {"group": "Agendas", "name": "Agenda 2026-12-20 final.docx", "link": ""},
     {"group": "Agendas", "name": "Agenda 2026-12-20.docx", "link": ""},
