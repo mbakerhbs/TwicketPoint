@@ -154,7 +154,7 @@ const views = {
 home: () => `
 <section class="hero" style="background-image:url(${IMG("hero")}?v=2)"><div class="wrap">
   <h1>Twicket Point</h1>
-  <p>This family summer place is on Barton Island, Vinalhaven, ME. Mitchell and Barbara Gratwick started it in 1934. They had five children whose families now constitute the five ownership branches of the place. Five branches, one point, every summer.</p>
+  <p>Twicket Point is a family summer place on Barton Island, Vinalhaven, Maine. Mitchell and Barbara Gratwick built the first cabin in 1934. They had five children. Their family branches jointly own the property. Five branches, one point, every summer.</p>
 </div></section>
 <section class="band"><div class="wrap homegrid">
   <div class="homemain">
