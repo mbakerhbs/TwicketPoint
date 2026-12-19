@@ -9,7 +9,36 @@ const money = n => '$' + Number(n).toLocaleString('en-US');
 const IMG = n => `img/${n}.jpg`;
 const today = new Date(); today.setHours(0,0,0,0);
 const mail = (to, subject, body) => `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-const MAILNOTE = `<p class="note">This opens an email to ${S.contact_email} in your own mail app. Press send to submit, and you'll keep a copy in your Sent folder. <a class="how" href="#michael">How Michael Twicket works</a></p>`;
+const E = encodeURIComponent;
+const webmail = (to, s, b) => [
+  ['Open in Gmail', `https://mail.google.com/mail/?view=cm&fs=1&to=${E(to)}&su=${E(s)}&body=${E(b)}`],
+  ['Open in Yahoo Mail', `https://compose.mail.yahoo.com/?to=${E(to)}&subject=${E(s)}&body=${E(b)}`],
+  ['Open in Outlook.com', `https://outlook.live.com/mail/0/deeplink/compose?to=${E(to)}&subject=${E(s)}&body=${E(b)}`]];
+// The panel shown after any form or Request button: webmail buttons, plus the text to copy.
+const sendPanel = (subject, body) => {
+  const to = S.contact_email, txt = 'To: ' + to + '\nSubject: ' + subject + '\n\n' + body;
+  return `<div class="sendpanel"><p><b>Did your email app open?</b> If so, just press send. If nothing opened, or you use email in a web browser, pick one:</p>
+  <div class="row">${webmail(to, subject, body).map(([l, u]) => `<a class="btn small" href="${u}" target="_blank" rel="noopener">${l}</a>`).join('')}<a class="btn small ghost" href="${mail(to, subject, body)}">Your email app</a></div>
+  <p class="note">Or copy the text below and email it to <b>${esc(to)}</b> from any account. <button type="button" class="btn small ghost" data-copy>Copy text</button></p>
+  <div class="out">${esc(txt)}</div></div>`;
+};
+const wirePanel = (el, subject, body) => {
+  const b = el.querySelector('[data-copy]'); if (!b) return;
+  b.onclick = () => { const t = 'To: ' + S.contact_email + '\nSubject: ' + subject + '\n\n' + body;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { b.textContent = 'Copied'; }).catch(() => { b.textContent = 'Select the text below to copy'; }); };
+};
+const requestFile = (name) => {
+  const s = `File request: ${name}`, body = `Please email me this file: ${name}\n\nName: \nEmail to send it to: `;
+  location.href = mail(S.contact_email, s, body);
+  let d = document.getElementById('reqdlg');
+  if (!d) { d = document.createElement('dialog'); d.id = 'reqdlg'; d.className = 'reqdlg'; document.body.appendChild(d); }
+  d.innerHTML = `<button type="button" class="lbx" aria-label="Close">&times;</button><h3>Request: ${esc(name)}</h3>${sendPanel(s, body)}`;
+  d.querySelector('.lbx').onclick = () => d.close();
+  d.onclick = e => { if (e.target === d) d.close(); };
+  wirePanel(d, s, body);
+  if (!d.open) d.showModal();
+};
+const MAILNOTE = `<p class="note">This opens an email to ${S.contact_email} in your own mail app. Press send to submit, and you'll keep a copy in your Sent folder. If you use Gmail, Yahoo or Outlook in a web browser, buttons for those appear too. <a class="how" href="#michael">How Michael Twicket works</a></p>`;
 const VA = 'Michael Twicket';
 const HOW = ` <a class="how" href="#michael">How Michael Twicket works</a>`;
 
@@ -612,16 +641,17 @@ ${head('Files', 'Meeting notes, financials and legal documents in the family Dro
 </div></section>
 ${groups.map((g, i) => `<section class="band${i%2===0?' alt':''}"><div class="wrap">
   <h2>${g}</h2>
-  <ul class="files">${D.files.filter(f => f.group === g).map(f => `<li><span>${esc(f.name.replace(/\.(docx|pdf|xls)$/i,''))}</span><span class="row">${f.link ? `<a class="btn small" href="${esc(f.link)}" target="_blank" rel="noopener">Open</a>` : ''}<a class="btn small ghost" href="${req(f)}">Request</a></span></li>`).join('')}</ul>
+  <ul class="files">${D.files.filter(f => f.group === g).map(f => `<li><span>${esc(f.name.replace(/\.(docx|pdf|xls)$/i,''))}</span><span class="row">${f.link ? `<a class="btn small" href="${esc(f.link)}" target="_blank" rel="noopener">Open</a>` : ''}<button type="button" class="btn small ghost" data-reqfile="${esc(f.name)}">Request</button></span></li>`).join('')}</ul>
 </div></section>`).join('')}
 <section class="band"><div class="wrap"><p class="note">Bills, tax forms, bank papers and other private records stay in Dropbox and are not listed here.</p></div></section>`; }
 };
 
 const draft = (outId, subject, body) => {
-  const to = S.contact_email, href = mail(to, subject, body);
-  location.href = href;
-  document.getElementById(outId).innerHTML = `<p>Your mail app should open with the email ready to send. If it didn't, <a href="${href}">try again</a> or copy the text below to <b>${esc(to)}</b>.</p><div class="row"><button class="btn ghost" type="button" id="${outId}-copy">Copy text</button></div><div class="out">${esc('Subject: ' + subject + '\n\n' + body)}</div>`;
-  document.getElementById(outId + '-copy').onclick = () => navigator.clipboard?.writeText('Subject: ' + subject + '\n\n' + body).catch(() => {});
+  location.href = mail(S.contact_email, subject, body);
+  const el = document.getElementById(outId);
+  el.innerHTML = sendPanel(subject, body);
+  wirePanel(el, subject, body);
+  el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 };
 
 
@@ -742,6 +772,7 @@ function show() {
   on('[data-year]', b => state.year = +b.dataset.year);
   on('[data-sv]', b => state.schedView = b.dataset.sv);
   on('[data-cv]', b => state.calView = b.dataset.cv);
+  document.querySelectorAll('[data-reqfile]').forEach(b => b.onclick = () => requestFile(b.dataset.reqfile));
   on('[data-fv]', b => state.famView = b.dataset.fv);
   on('[data-tb]', b => state.treeBranch = b.dataset.tb);
   const ftb = document.querySelector('.ft'), g1 = ftb && ftb.querySelector('.gen1');
