@@ -32,7 +32,7 @@ const requestFile = (name) => {
   location.href = mail(S.contact_email, s, body);
   let d = document.getElementById('reqdlg');
   if (!d) { d = document.createElement('dialog'); d.id = 'reqdlg'; d.className = 'reqdlg'; document.body.appendChild(d); }
-  d.innerHTML = `<button type="button" class="lbx" aria-label="Close">&times;</button><h3>Request: ${esc(name)}</h3>${sendPanel(s, body)}`;
+  d.innerHTML = `<button type="button" class="lbx" aria-label="Close">&times;</button><h3>Email request: ${esc(name)}</h3>${sendPanel(s, body)}`;
   d.querySelector('.lbx').onclick = () => d.close();
   d.onclick = e => { if (e.target === d) d.close(); };
   wirePanel(d, s, body);
@@ -617,7 +617,7 @@ ${head('Files', 'Meeting notes, financials and legal documents in the family Dro
     <h2>Two ways in</h2>
     <ol class="steps">
       <li><b>With Dropbox.</b> Malcolm shares the Twicket folder with your Dropbox email. Once you're in, every file below is in the folder.<div class="row" style="margin-top:8px"><a class="btn small" href="${esc(S.dropbox_folder)}" target="_blank" rel="noopener">Open the Twicket folder</a></div><span class="note">This link only works for people the folder is shared with.</span></li>
-      <li><b>Without Dropbox.</b> Press "Request" next to any file. Once Malcolm approves, ${VA} emails you that one file.${HOW}</li>
+      <li><b>Without Dropbox.</b> Press "Email request" next to any file. Once Malcolm approves, ${VA} emails you that one file.${HOW}</li>
     </ol>
   </div>
   <div>
@@ -634,7 +634,7 @@ ${head('Files', 'Meeting notes, financials and legal documents in the family Dro
 </div></section>
 ${groups.map((g, i) => `<section class="band${i%2===0?' alt':''}"><div class="wrap">
   <h2>${g}</h2>
-  <ul class="files">${D.files.filter(f => f.group === g).map(f => `<li><span>${esc(f.name.replace(/\.(docx|pdf|xls)$/i,''))}</span><span class="row">${f.link ? `<a class="btn small" href="${esc(f.link)}" target="_blank" rel="noopener">Open</a>` : ''}<button type="button" class="btn small ghost" data-reqfile="${esc(f.name)}">Request</button></span></li>`).join('')}</ul>
+  <ul class="files">${D.files.filter(f => f.group === g).map(f => `<li><span>${esc(f.name.replace(/\.(docx|pdf|xls)$/i,''))}</span><span class="row">${f.link ? `<a class="btn small" href="${esc(f.link)}" target="_blank" rel="noopener">Open</a>` : ''}<button type="button" class="btn small ghost" data-reqfile="${esc(f.name)}">Email request</button></span></li>`).join('')}</ul>
 </div></section>`).join('')}
 <section class="band"><div class="wrap"><p class="note">Bills, tax forms, bank papers and other private records stay in Dropbox and are not listed here.</p></div></section>`; }
 };
