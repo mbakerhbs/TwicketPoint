@@ -96,6 +96,7 @@ window.TP = {
     { meeting: "Dec 20, 2026", item: "New board: Laura B and Myles", by: "Joel" },
     { meeting: "Dec 20, 2026", item: "Buildings and Grounds report for 2026, and the catboat Swallow", by: "Geoff" },
     { meeting: "Dec 20, 2026", item: "Waterfront and fire safety rules: what they should say, and where to post them", by: "Katharine" },
+    { meeting: "Dec 20, 2026", item: "Rodents at Granny's: birdseed found stored inside; what may be kept in the cabins over the winter, and rodent-proofing", by: "Philip" },
     { meeting: "Dec 20, 2026", item: "Carried over from 8/2: wood chips, motel cable and trench, gangway, Twicket logs and pests, Granny's window rollers, moorings, internet", by: "Various" }
   ],
 
@@ -140,6 +141,7 @@ window.TP = {
 
   // Files in the family Dropbox. link = a Dropbox link set to "only people with access".
   files: [
+    {"group": "Agendas", "name": "Agenda 2026-12-20 final rev.docx", "link": ""},
     {"group": "Agendas", "name": "Agenda 2026-12-20 final.docx", "link": ""},
     {"group": "Agendas", "name": "Agenda 2026-12-20.docx", "link": ""},
     {"group": "Agendas", "name": "Agenda 2026-8-2.docx", "link": ""},
