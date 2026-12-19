@@ -152,42 +152,35 @@ function familyTree() {
 
 const views = {
 home: () => `
-<section class="hero" style="background-image:url(${IMG('hero')})"><div class="wrap">
+<section class="hero" style="background-image:url(${IMG("hero")}?v=2)"><div class="wrap">
   <h1>Twicket Point</h1>
   <p>This family summer place is on Barton Island, Vinalhaven, ME. Mitchell and Barbara Gratwick started it in 1934. They had five children whose families now constitute the five ownership branches of the place. Five branches, one point, every summer.</p>
 </div></section>
-<section class="band story"><div class="wrap split">
-  <div class="telegram" aria-label="The 1935 telegram">
+<section class="band"><div class="wrap homegrid">
+  <div class="homemain">
+    <h2>Coming up</h2>
+    <div class="cal">${upcoming.slice(0,4).map(evRow).join('')}</div>
+    <p><a href="#calendar">Full calendar</a></p>
+    <div class="grid homecards"><div class="card"><h3>Book a week</h3><p>Saturday to Saturday, ${fmt(pd(S.season_first_saturday),{month:'short',day:'numeric'})} to ${fmt(addDays(pd(S.season_first_saturday),7*S.season_weeks),{month:'short',day:'numeric'})}. Whole point ${money(S.rate_whole)}, half ${money(S.rate_half)}, cleaning included.</p><a class="btn" href="#schedule">See open weeks</a></div>
+    <div class="card"><h3>Heading up?</h3><p>Ferry, arrival, house rules and closing-up steps, all in one place.</p><a class="btn ghost" href="#visit">Visitor guide</a></div></div>
+    <img class="photo homephoto" src="${IMG('boathouse')}" alt="Sunset reflected in the boathouse windows">
+  </div>
+  <aside class="homeside story">
+    <div class="telegram" aria-label="The 1935 telegram">
     <div class="tg-head">TELEGRAM · 1935</div>
     <div class="tg-body">MR AND MRS MICHAEL TWICKET</div>
     <div class="tg-foot">From Bill and H</div>
   </div>
-  <div>
     <h2>Why "Twicket"?</h2>
     <p>The Perkins family gave the land to Mit and Barbara after their wedding in 1933. Mit and Barbara asked Roy Combs, a local boat builder, to build them a log cabin, and over the winter of 1934, Roy floated 100 logs across to the island from the mainland, and made the cabin. In the summer of 1935, Mit and Barbara invited Mit's younger brother Bill Gratwick and his wife H to visit the new cabin. Bill and H sent a telegram to Dr. and Mrs. Mitchell Gratwick giving them their arrival time, and the telegram arrived several days later addressed to <b>Mr. and Mrs. Michael Twicket</b>.</p>
     <p>The name stuck. Mit and Barbara's place on Barton Island became Twicket, and the point became Twicket Point. Today Michael Twicket is also the name of our virtual assistant, who answers <a href="mailto:${S.contact_email}">${S.contact_email}</a>.${HOW}</p>
     <p><a href="#about">Where the family comes from</a></p>
-  </div>
-</div></section>
-<section class="band"><div class="wrap split">
-  <div>
-    <h2>Coming up</h2>
-    <div class="cal">${upcoming.slice(0,4).map(evRow).join('')}</div>
-    <p><a href="#calendar">Full calendar</a></p>
-  </div>
-  <div class="grid">
-    <div class="card"><h3>Book a week</h3><p>Saturday to Saturday, ${fmt(pd(S.season_first_saturday),{month:'short',day:'numeric'})} to ${fmt(addDays(pd(S.season_first_saturday),7*S.season_weeks),{month:'short',day:'numeric'})}. Whole point ${money(S.rate_whole)}, half ${money(S.rate_half)}, cleaning included.</p><a class="btn" href="#schedule">See open weeks</a></div>
-    <div class="card"><h3>Heading up?</h3><p>Ferry, arrival, house rules and closing-up steps, all in one place.</p><a class="btn ghost" href="#visit">Visitor guide</a></div>
-  </div>
-</div></section>
-<section class="band alt"><div class="wrap split">
-  <img class="photo" src="${IMG('boathouse')}" alt="Sunset reflected in the boathouse windows">
-  <div>
+    <hr class="sep">
     <h2>Run by the family, for the family</h2>
     <p>Five branch managers look after Twicket Point. Requests, bills, reminders and meeting notes go through Michael Twicket, our virtual assistant. Email <a href="mailto:${S.contact_email}">${S.contact_email}</a>.${HOW}</p>
     <div class="chips">${D.officers.map(o => `<span class="tag">${esc(o.name)}: ${esc(o.role)}</span>`).join('')}</div>
     <p><a href="#about">Family tree and bylaws</a> · <a href="#projects">Projects</a></p>
-  </div>
+  </aside>
 </div></section>
 <section class="band"><div class="wrap split">
   <div>

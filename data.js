@@ -214,6 +214,8 @@ window.TP = {
 
   // Photo gallery (img/gallery; thumbnails in img/gallery/t). No people.
   gallery: [
+    { f: "g-steve-pano", alt: "The view from the log cabin on a summer day (photo: Steve)", w: 1600, h: 679 },
+    { f: "g-oldhero", alt: "Evening at Twicket Point", w: 1600, h: 600 },
     { f: "g2005a", alt: "Granite ledge in the fog, 2005 (photo: Katharine)", w: 1280, h: 960 },
     { f: "g2005b", alt: "Basin picnic, 2005 (photo: Katharine)", w: 1280, h: 960 },
     { f: "g2005c", alt: "Sunset through the spruce, 2005 (photo: Katharine)", w: 1280, h: 960 },
