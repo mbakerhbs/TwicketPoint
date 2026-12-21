@@ -170,13 +170,13 @@ johnny: () => {
   const p = state.jp, n = JB.length, img = jbImg(p);
   const dots = `<div class="jbdots">${[...Array(n + 1)].map((_, i) => `<button type="button" data-jp="${i}" aria-label="${i ? 'Page ' + i : 'Cover'}" aria-pressed="${i === p}"></button>`).join('')}</div>`;
   const body = p === 0
-    ? `<div class="jbpage jbcover"><img src="${img}" alt="Cover: a young black bear beside a raspberry bush, a man in a cap, and the sea behind"><div class="jbtext"><span class="jb-kick">A Twicket storybook</span><h1>Johnny Bear and the Raspberries</h1><p class="jbsub">The remarkable and true story of a bear cub on Granite Island, summer 1956.</p><button type="button" class="btn jbgo" data-jp="1">Start reading &rarr;</button></div></div>`
+    ? `<div class="jbpage jbcover"><img src="${img}" alt="Cover: a young black bear beside a raspberry bush, a man in a cap, and the sea behind"><div class="jbtext"><span class="jb-kick">A Twicket storybook</span><h1>Johnny Bear and the Raspberries</h1><p class="jbsub">The remarkable and true story of a bear cub on Granite Island, summer 1956.</p><p class="jbby">By Harry Gratwick. First published in <i>Island Journal</i>; also in <i>Writings by Katharine Baker</i>. Illustrated with Gemini.</p><button type="button" class="btn jbgo" data-jp="1">Start reading &rarr;</button></div></div>`
     : `<div class="jbpage"><img src="${img}" alt="Illustration for page ${p}"><div class="jbtext"><span class="jb-kick">Page ${p} of ${n}</span><p class="jbstory">${esc(JB[p - 1])}</p>${p === n ? '<p class="jbend">The end.</p><p><a href="#home">Back to Twicket Point</a></p>' : ''}</div></div>`;
   return `<section class="band jbband"><div class="wrap">
   <p class="jbback"><a href="#home">&larr; Twicket Point</a></p>
   ${body}
   <div class="jbnav"><button type="button" class="btn ghost" data-jp="${Math.max(0, p - 1)}" ${p === 0 ? 'disabled' : ''}>&larr; Back</button>${dots}<button type="button" class="btn" data-jp="${Math.min(n, p + 1)}" ${p === n ? 'disabled' : ''}>Next &rarr;</button></div>
-  <p class="note jbcredit">Illustrated with Gemini from the family story.</p>
+  <p class="note jbcredit">By Harry Gratwick. First published in <i>Island Journal</i>; also in <i>Writings by Katharine Baker</i>. Illustrated with Gemini.</p>
 </div></section>`;
 },
 
@@ -224,7 +224,7 @@ home: () => `
     <hr class="sep">
     <h2>The remarkable and true story of Johnny Bear</h2>
     <a class="jbook" href="#johnny"><img src="img/johnny-bear.jpg?v=1" alt="Storybook cover: a young black bear on a chain beside a raspberry bush, a man in a cap, and the sea behind" loading="lazy"></a>
-    <p>A Twicket picture book: <i>Johnny Bear and the Raspberries</i>. Turn the pages on any phone or computer.</p>
+    <p>A Twicket picture book: <i>Johnny Bear and the Raspberries</i>, by Harry Gratwick. Turn the pages on any phone or computer.</p>
     <p><a href="#johnny">Read the storybook</a></p>
   </aside>
 </div></section>`,

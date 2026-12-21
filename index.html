@@ -260,6 +260,7 @@ a.how{text-decoration:underline}
 .jbdots{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
 .jbdots button{width:11px;height:11px;border-radius:50%;border:0;padding:0;background:#d8c7a4;cursor:pointer}
 .jbdots button[aria-pressed=true]{background:#c2304f;transform:scale(1.25)}
+.jbby{font:15px/1.45 Inter,system-ui,sans-serif;color:#6b5a44;margin:0}
 .jbcredit{text-align:center;color:#8a7a5e;margin-top:18px}
 @media (max-width:720px){.jbpage{grid-template-columns:1fr;gap:20px}.jbpage img{justify-self:center;max-width:340px}.jbtext{max-width:none}.jbtext h1{font-size:32px}.jbstory{font-size:19px}.jbdots{display:none}.jbnav{justify-content:space-between}}
 
@@ -300,6 +301,6 @@ h2.pri{margin-top:28px;font-size:24px;display:flex;align-items:center;gap:10px}
 
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script src="data.js?v=21"></script><script src="tree.js?v=19"></script>
-<script src="app.js?v=30"></script>
+<script src="app.js?v=31"></script>
 </body>
 </html>
