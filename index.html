@@ -241,6 +241,19 @@ a.how{text-decoration:underline}
 .homeside{background:var(--foam);border-radius:14px;padding:22px 22px 10px}
 .homeside .telegram{margin-bottom:18px}.homeside h2{font-size:24px}.homeside .sep{border:0;border-top:1px solid var(--line);margin:18px 0}
 .homephoto{margin-top:24px;width:100%;border-radius:14px}
+.jbook{--berry:#c2304f;margin-top:28px;display:grid;grid-template-columns:minmax(150px,210px) 1fr;gap:28px;align-items:center;padding:34px 30px;border-radius:16px;text-decoration:none;color:#2a2418;position:relative;overflow:hidden;background:radial-gradient(circle at 92% 14%,#e0577555 0 7px,transparent 8px),radial-gradient(circle at 86% 22%,#c2304f44 0 5px,transparent 6px),radial-gradient(circle at 96% 30%,#e0577544 0 4px,transparent 5px),radial-gradient(circle at 6% 92%,#7aa05a33 0 9px,transparent 10px),linear-gradient(135deg,#fbf5e6,#f3e7cc);box-shadow:0 10px 28px rgba(20,33,44,.13);transition:transform .2s,box-shadow .2s}
+.jbook:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(20,33,44,.18)}
+.jb-cover{display:block;transform:rotate(-3deg);transition:transform .25s}.jbook:hover .jb-cover{transform:rotate(-1deg) scale(1.03)}
+.jb-cover img{display:block;width:100%;border-radius:3px 8px 8px 3px;box-shadow:inset 8px 0 10px rgba(0,0,0,.25),-5px 0 0 #6b3b2a,0 10px 22px rgba(0,0,0,.28)}
+.jb-text{display:flex;flex-direction:column;gap:8px}
+.jb-kick{font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--berry)}
+.jb-lead{font:italic 600 26px/1.15 Newsreader,Georgia,serif;color:#1d2a20}
+.jb-title{font:16px/1.3 Newsreader,Georgia,serif;color:#5b4a33}
+.jb-btn{align-self:flex-start;margin-top:6px;background:var(--berry);color:#fff;border-radius:99px;padding:10px 20px;font-weight:600;font-size:15px}
+.jbook:hover .jb-btn{background:#a3243f}
+.jb-note{font-size:13px;color:#6b5a44}
+@media (max-width:640px){.jbook{grid-template-columns:1fr;text-align:center;padding:24px 20px}.jb-cover{width:62%;margin:0 auto}.jb-btn{align-self:center}.jb-lead{font-size:23px}}
+
 .homecards{margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 @media (max-width:860px){.homegrid{grid-template-columns:1fr}}
 .btn.small{min-height:34px;padding:0 12px;font-size:14px;border-radius:8px}
@@ -272,7 +285,7 @@ h2.pri{margin-top:28px;font-size:24px;display:flex;align-items:center;gap:10px}
 </div></footer>
 
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<script src="data.js?v=19"></script><script src="tree.js?v=18"></script>
-<script src="app.js?v=23"></script>
+<script src="data.js?v=20"></script><script src="tree.js?v=18"></script>
+<script src="app.js?v=24"></script>
 </body>
 </html>

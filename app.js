@@ -163,6 +163,16 @@ home: () => `
     <p><a href="#calendar">Full calendar</a></p>
     <div class="grid homecards"><div class="card"><h3>Book a week</h3><p>Saturday to Saturday, ${fmt(pd(S.season_first_saturday),{month:'short',day:'numeric'})} to ${fmt(addDays(pd(S.season_first_saturday),7*S.season_weeks),{month:'short',day:'numeric'})}. Whole point ${money(S.rate_whole)}, half ${money(S.rate_half)}, cleaning included.</p><a class="btn" href="#schedule">See open weeks</a></div>
     <div class="card"><h3>Heading up?</h3><p>Ferry, arrival, house rules and closing-up steps, all in one place.</p><a class="btn ghost" href="#visit">Visitor guide</a></div></div>
+    <a class="jbook" href="https://share.gemini.google/45hgEWtiX3ag" target="_blank" rel="noopener">
+      <span class="jb-cover"><img src="img/johnny-bear.jpg?v=1" alt="Storybook cover: a young black bear on a chain beside a raspberry bush, a man in a cap, and the sea behind" loading="lazy"></span>
+      <span class="jb-text">
+        <span class="jb-kick">A Twicket storybook</span>
+        <span class="jb-lead">The remarkable and 100% true story of Johnny Bear.</span>
+        <span class="jb-title">Johnny Bear and the Raspberries</span>
+        <span class="jb-btn">Open the storybook &rarr;</span>
+        <span class="jb-note">Opens Gemini's picture-book reader in a new tab. Turn the pages, or press Listen to have it read aloud.</span>
+      </span>
+    </a>
     <img class="photo homephoto" src="${IMG('boathouse')}" alt="Sunset reflected in the boathouse windows">
   </div>
   <aside class="homeside story">
