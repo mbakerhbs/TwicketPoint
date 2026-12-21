@@ -268,8 +268,11 @@ window.TP = {
   officers: [
     { role: "Chair", name: "Malcolm", branch: "Katharine" },
     { role: "Treasurer", name: "Joel", branch: "Joel" },
+    { role: "Bookkeeper, with Joel", name: "Laura B", branch: "Joel" },
     { role: "Buildings, grounds and waterfront", name: "Geoff", branch: "Geoff" },
-    { role: "Secretary; opening and closing", name: "Philip", branch: "Harry" },
+    { role: "Co-manager, with Geoff", name: "Myles", branch: "Geoff" },
+    { role: "Opening and closing", name: "Philip", branch: "Harry" },
+    { role: "Secretary (meeting notes)", name: "Steve", branch: "Harry" },
     { role: "Scheduler and weekly operations", name: "Nell", branch: "Jane" }
   ],
 
