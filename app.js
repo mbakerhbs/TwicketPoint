@@ -257,6 +257,9 @@ ${head('Calendar', 'Meetings, bills, deadlines and the season.', 'rays')}
   <div class="row legend" style="margin:14px 0">${[['meeting','Meetings'],['money','Bills and payments'],['schedule','Summer schedule'],['work','Opening, closing and upkeep']].map(([k,l]) => `<span><span class="dot" style="background:${kindColor[k]}"></span>${l}</span>`).join('')}</div>
   ${state.calView === 'list' ? `<div class="cal">${upcoming.map(evRow).join('')}</div>` : eventsCalendar()}
   <p class="note">Dates marked "to confirm" are set at the meeting before.</p>
+  <h3 style="margin-top:28px">For managers: what's due when</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>What</th><th>Who</th></tr></thead><tbody>${upcoming.filter(e => e.who).map(e => `<tr><td>${fmt(pd(e.date),{month:'short',day:'numeric',year:'numeric'})}</td><td>${esc(e.title)}${e.time ? ` <small class="note">${esc(e.time)}</small>` : ''}</td><td>${esc(e.who)}</td></tr>`).join('')}</tbody></table></div>
+  <p class="note">The treasurer's dates (taxes, K-1s) will be added once Joel and Laura send them.</p>
 </div></section>
 <section class="band alt"><div class="wrap split">
   <div>
@@ -422,6 +425,7 @@ ${head('Family and bylaws', 'Five branches, one place, and the rules we keep it 
 <section class="band alt"><div class="wrap">
   <h2>Help with the family tree</h2>
   <div class="grid">
+    <div class="card"><h3>Suggest an addition</h3><p>Know something the family pages should say? A bio, a story, the Gratwick concerts, a date or a correction. Email it to Michael Twicket; additions are checked with Geoff and Tinka before they go up.</p><a class="btn" href="${mail(S.contact_email, 'Family history: suggested addition', 'About (person or topic):\n\nWhat to add or correct:\n\nSource, if any:\n\nYour name:')}">Email a suggestion</a></div>
     <div class="card"><h3>Send a portrait</h3><p>A simple photo of yourself for the family tree, ideally taken at Twicket. Old photos of Mitchell and Barbara are very welcome too. Email it to Michael Twicket.</p><a class="btn" href="${mail(S.contact_email, 'Portrait for the family tree', 'Name:\nBranch:\n\n(Attach the photo to this email.)')}">Email a portrait</a></div>
     <div class="card"><h3>Help fill in the family list</h3><p>Missing someone? Send names and email addresses: spouses, children, grandchildren. Michael adds them to the private family list after the branch manager or chair confirms, and only people with an email address appear here.</p>
       <form id="fam">
