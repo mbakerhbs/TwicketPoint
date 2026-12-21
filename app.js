@@ -164,13 +164,6 @@ const JB = [
   "Years passed, and though people shared stories of a bear in the woods, no one knew for sure where Johnny went. I like to think he found a quiet, hidden corner of Vinalhaven Island, living happily for a long, long time—eating wild berries and chasing butterflies under the sun."
 ];
 const jbImg = k => `img/johnny/p${String(k).padStart(2, '0')}.jpg?v=1`;
-function jbRead(text) {
-  try {
-    const sy = window.speechSynthesis; if (!sy) return;
-    if (sy.speaking) { sy.cancel(); return; }
-    const u = new SpeechSynthesisUtterance(text); u.rate = 0.92; sy.speak(u);
-  } catch (e) {}
-}
 
 const views = {
 johnny: () => {
@@ -178,7 +171,7 @@ johnny: () => {
   const dots = `<div class="jbdots">${[...Array(n + 1)].map((_, i) => `<button type="button" data-jp="${i}" aria-label="${i ? 'Page ' + i : 'Cover'}" aria-pressed="${i === p}"></button>`).join('')}</div>`;
   const body = p === 0
     ? `<div class="jbpage jbcover"><img src="${img}" alt="Cover: a young black bear beside a raspberry bush, a man in a cap, and the sea behind"><div class="jbtext"><span class="jb-kick">A Twicket storybook</span><h1>Johnny Bear and the Raspberries</h1><p class="jbsub">The remarkable and true story of a bear cub on Granite Island, summer 1956.</p><button type="button" class="btn jbgo" data-jp="1">Start reading &rarr;</button></div></div>`
-    : `<div class="jbpage"><img src="${img}" alt="Illustration for page ${p}"><div class="jbtext"><span class="jb-kick">Page ${p} of ${n}</span><p class="jbstory">${esc(JB[p - 1])}</p><button type="button" class="jbread" data-jbread="${p}">&#128266; Read it aloud</button>${p === n ? '<p class="jbend">The end.</p><p><a href="#home">Back to Twicket Point</a></p>' : ''}</div></div>`;
+    : `<div class="jbpage"><img src="${img}" alt="Illustration for page ${p}"><div class="jbtext"><span class="jb-kick">Page ${p} of ${n}</span><p class="jbstory">${esc(JB[p - 1])}</p>${p === n ? '<p class="jbend">The end.</p><p><a href="#home">Back to Twicket Point</a></p>' : ''}</div></div>`;
   return `<section class="band jbband"><div class="wrap">
   <p class="jbback"><a href="#home">&larr; Twicket Point</a></p>
   ${body}
@@ -231,7 +224,7 @@ home: () => `
     <hr class="sep">
     <h2>The remarkable and true story of Johnny Bear</h2>
     <a class="jbook" href="#johnny"><img src="img/johnny-bear.jpg?v=1" alt="Storybook cover: a young black bear on a chain beside a raspberry bush, a man in a cap, and the sea behind" loading="lazy"></a>
-    <p>A Twicket picture book: <i>Johnny Bear and the Raspberries</i>. Turn the pages, or have it read aloud.</p>
+    <p>A Twicket picture book: <i>Johnny Bear and the Raspberries</i>. Turn the pages on any phone or computer.</p>
     <p><a href="#johnny">Read the storybook</a></p>
   </aside>
 </div></section>`,
@@ -809,8 +802,7 @@ function show() {
   on('[data-cv]', b => state.calView = b.dataset.cv);
   document.querySelectorAll('[data-reqfile]').forEach(b => b.onclick = () => requestFile(b.dataset.reqfile));
   on('[data-fv]', b => state.famView = b.dataset.fv);
-  on('[data-jp]', b => { try { speechSynthesis.cancel(); } catch (e) {} state.jp = +b.dataset.jp; show.last = null; });
-  document.querySelectorAll('[data-jbread]').forEach(b => b.onclick = () => jbRead(JB[+b.dataset.jbread - 1]));
+  on('[data-jp]', b => { state.jp = +b.dataset.jp; show.last = null; });
   on('[data-tb]', b => state.treeBranch = b.dataset.tb);
   const ftb = document.querySelector('.ft'), g1 = ftb && ftb.querySelector('.gen1');
   if (ftb && g1 && ftb.scrollWidth > ftb.clientWidth) { const r = g1.getBoundingClientRect(), f = ftb.getBoundingClientRect(); ftb.scrollLeft += (r.left + r.width / 2) - (f.left + f.width / 2); }
@@ -843,8 +835,8 @@ function show() {
 document.addEventListener('keydown', e => {
   if (show.last !== 'johnny' || e.target.closest('input,textarea,select')) return;
   const n = JB.length;
-  if (e.key === 'ArrowRight' && state.jp < n) { try { speechSynthesis.cancel(); } catch (x) {} state.jp++; show.last = null; show(); }
-  if (e.key === 'ArrowLeft' && state.jp > 0) { try { speechSynthesis.cancel(); } catch (x) {} state.jp--; show.last = null; show(); }
+  if (e.key === 'ArrowRight' && state.jp < n) { state.jp++; show.last = null; show(); }
+  if (e.key === 'ArrowLeft' && state.jp > 0) { state.jp--; show.last = null; show(); }
 });
 let jbX = null;
 document.addEventListener('touchstart', e => { if (show.last === 'johnny' && e.target.closest('.jbpage')) jbX = e.touches[0].clientX; }, { passive: true });
@@ -852,7 +844,7 @@ document.addEventListener('touchend', e => {
   if (jbX === null) return; const dx = e.changedTouches[0].clientX - jbX; jbX = null;
   if (Math.abs(dx) < 50) return;
   const n = JB.length; const np = dx < 0 ? Math.min(n, state.jp + 1) : Math.max(0, state.jp - 1);
-  if (np !== state.jp) { try { speechSynthesis.cancel(); } catch (x) {} state.jp = np; show.last = null; show(); }
+  if (np !== state.jp) { state.jp = np; show.last = null; show(); }
 });
 addEventListener('hashchange', show);
 show();
