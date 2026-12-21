@@ -44,10 +44,10 @@ const HOW = ` <a class="how" href="#michael">How Michael Twicket works</a>`;
 
 const pages = [
   ['home','Home'],['schedule','Summer schedule'],['calendar','Calendar'],['projects','Projects'],['visit','Visitor guide'],
-  ['island','Island guide'],['contacts','Contacts'],['about','Family and bylaws'],['access','Files'],['gallery','Gallery'],['michael','How Michael Twicket works']
+  ['island','Island guide'],['contacts','Contacts'],['about','Family and bylaws'],['access','Files'],['gallery','Gallery'],['michael','How Michael Twicket works'],['johnny','Johnny Bear and the Raspberries']
 ];
-const navPages = pages.filter(p => p[0] !== 'michael');
-const state = { year: S.season_year, schedView: 'list', calView: 'list', famView: 'list', treeBranch: 'All', islandTab: 'Getting here', pStatus: new Set(), pPri: new Set() };
+const navPages = pages.filter(p => p[0] !== 'michael' && p[0] !== 'johnny');
+const state = { jp: 0, year: S.season_year, schedView: 'list', calView: 'list', famView: 'list', treeBranch: 'All', islandTab: 'Getting here', pStatus: new Set(), pPri: new Set() };
 
 const head = (title, sub, img, credit) => `<section class="pagehead ph-${img}" style="background-image:url(${IMG(img)})"><div class="wrap"><h1>${title}</h1><p>${sub}</p>${credit ? `<p class="credit">${credit}</p>` : ''}</div></section>`;
 const toggle = (key, cur, opts = [['list','List'],['cal','Calendar']]) => `<div class="seg" role="group" aria-label="View">${opts.map(([v,l]) => `<button type="button" data-${key}="${v}" aria-pressed="${cur===v}">${l}</button>`).join('')}</div>`;
@@ -150,7 +150,43 @@ function familyTree() {
   <div class="ft"><ul>${top}</ul></div>`;
 }
 
+// ---------- Johnny Bear storybook (Malcolm's Gemini storybook, rebuilt here so it opens in any browser) ----------
+const JB = [
+  "In the summer of 1956 on Granite Island near Vinalhaven, Maine, our neighbor Pebble Rockefeller brought home a very unusual wedding present for his fiancée: a tiny black bear cub named Johnny. Johnny loved wandering through the lush evergreen woods, sniffing wild berries, and chasing butterflies under the warm sunshine.",
+  "When Pebble traveled away to get married, he asked my younger brothers, Joel and Geoffrey, to take care of Johnny. The cub was staying on nearby Raspberry Island. The two boys cheerfully rowed across the salty blue water carrying a big pot of warm oatmeal. But when they landed, Johnny was nowhere to be found!",
+  "At noon, our family was eating lunch on the porch when my ten-year-old sister, Jane, pointed down the grassy hill and cried, “Why, look! There’s Johnny!” Johnny had gotten lonely on his island, swum a quarter-mile through the chilly ocean water, and was now happily munching on our ripe garden raspberries.",
+  "My brothers and I tried to coax Johnny back, but he ignored us and went right on eating. It took us nearly an hour to corner him inside our wooden boathouse. Up close, Johnny didn't look like a small pet anymore—his sharp claws and shiny teeth made my heart race!",
+  "We safely secured Johnny’s long chain to a wire strung between two stout spruce trees. For days, Johnny paced back and forth, feeling homesick. He wouldn't touch a bite of his breakfast until my brother tried stirring a generous dollop of sweet Karo syrup into his oatmeal.",
+  "One dark night, Johnny climbed high up into a pine tree and his chain got tangled in the branches. He was stuck and couldn't get down! Mother held a bright flashlight beaming upward while Father climbed into the tree with a hand saw to saw off the branches and free him.",
+  "When Pebble and his new bride returned from their honeymoon, everyone was relieved—especially Johnny! As their wooden boat pulled away from our dock, Johnny sat proudly up in the front bow, looking like a brave sailor returning home across Long Cove.",
+  "Back home, Johnny roamed the woods freely, though he sometimes sneaked inside the house and was quite tough on the furniture. Mother baked a delicious lemon meringue pie as a welcome-home gift and left it on their doorstep. Guess who found the pie first?",
+  "By late August, Johnny had grown into a big, strong bear. He loved to explore far beyond the cove. One day he wandered all the way to the North Haven Thorofare. Before summer ended, he strolled deep into the island woods and didn't come back.",
+  "Years passed, and though people shared stories of a bear in the woods, no one knew for sure where Johnny went. I like to think he found a quiet, hidden corner of Vinalhaven Island, living happily for a long, long time—eating wild berries and chasing butterflies under the sun."
+];
+const jbImg = k => `img/johnny/p${String(k).padStart(2, '0')}.jpg?v=1`;
+function jbRead(text) {
+  try {
+    const sy = window.speechSynthesis; if (!sy) return;
+    if (sy.speaking) { sy.cancel(); return; }
+    const u = new SpeechSynthesisUtterance(text); u.rate = 0.92; sy.speak(u);
+  } catch (e) {}
+}
+
 const views = {
+johnny: () => {
+  const p = state.jp, n = JB.length, img = jbImg(p);
+  const dots = `<div class="jbdots">${[...Array(n + 1)].map((_, i) => `<button type="button" data-jp="${i}" aria-label="${i ? 'Page ' + i : 'Cover'}" aria-pressed="${i === p}"></button>`).join('')}</div>`;
+  const body = p === 0
+    ? `<div class="jbpage jbcover"><img src="${img}" alt="Cover: a young black bear beside a raspberry bush, a man in a cap, and the sea behind"><div class="jbtext"><span class="jb-kick">A Twicket storybook</span><h1>Johnny Bear and the Raspberries</h1><p class="jbsub">The remarkable and true story of a bear cub on Granite Island, summer 1956.</p><button type="button" class="btn jbgo" data-jp="1">Start reading &rarr;</button></div></div>`
+    : `<div class="jbpage"><img src="${img}" alt="Illustration for page ${p}"><div class="jbtext"><span class="jb-kick">Page ${p} of ${n}</span><p class="jbstory">${esc(JB[p - 1])}</p><button type="button" class="jbread" data-jbread="${p}">&#128266; Read it aloud</button>${p === n ? '<p class="jbend">The end.</p><p><a href="#home">Back to Twicket Point</a></p>' : ''}</div></div>`;
+  return `<section class="band jbband"><div class="wrap">
+  <p class="jbback"><a href="#home">&larr; Twicket Point</a></p>
+  ${body}
+  <div class="jbnav"><button type="button" class="btn ghost" data-jp="${Math.max(0, p - 1)}" ${p === 0 ? 'disabled' : ''}>&larr; Back</button>${dots}<button type="button" class="btn" data-jp="${Math.min(n, p + 1)}" ${p === n ? 'disabled' : ''}>Next &rarr;</button></div>
+  <p class="note jbcredit">Illustrated with Gemini from the family story.</p>
+</div></section>`;
+},
+
 home: () => `
 <section class="hero" style="background-image:url(${IMG("hero")}?v=2)"><div class="wrap">
   <h1>Twicket Point</h1>
@@ -194,9 +230,9 @@ home: () => `
     <p><a href="#about">Family tree and bylaws</a> · <a href="#projects">Projects</a></p>
     <hr class="sep">
     <h2>The remarkable and true story of Johnny Bear</h2>
-    <a class="jbook" href="https://share.gemini.google/45hgEWtiX3ag" target="_blank" rel="noopener"><img src="img/johnny-bear.jpg?v=1" alt="Storybook cover: a young black bear on a chain beside a raspberry bush, a man in a cap, and the sea behind" loading="lazy"></a>
-    <p>A Twicket picture book: <i>Johnny Bear and the Raspberries</i>. Turn the pages, or press Listen to hear it read aloud.</p>
-    <p><a href="https://share.gemini.google/45hgEWtiX3ag" target="_blank" rel="noopener">Read the storybook</a></p>
+    <a class="jbook" href="#johnny"><img src="img/johnny-bear.jpg?v=1" alt="Storybook cover: a young black bear on a chain beside a raspberry bush, a man in a cap, and the sea behind" loading="lazy"></a>
+    <p>A Twicket picture book: <i>Johnny Bear and the Raspberries</i>. Turn the pages, or have it read aloud.</p>
+    <p><a href="#johnny">Read the storybook</a></p>
   </aside>
 </div></section>`,
 
@@ -773,6 +809,8 @@ function show() {
   on('[data-cv]', b => state.calView = b.dataset.cv);
   document.querySelectorAll('[data-reqfile]').forEach(b => b.onclick = () => requestFile(b.dataset.reqfile));
   on('[data-fv]', b => state.famView = b.dataset.fv);
+  on('[data-jp]', b => { try { speechSynthesis.cancel(); } catch (e) {} state.jp = +b.dataset.jp; show.last = null; });
+  document.querySelectorAll('[data-jbread]').forEach(b => b.onclick = () => jbRead(JB[+b.dataset.jbread - 1]));
   on('[data-tb]', b => state.treeBranch = b.dataset.tb);
   const ftb = document.querySelector('.ft'), g1 = ftb && ftb.querySelector('.gen1');
   if (ftb && g1 && ftb.scrollWidth > ftb.clientWidth) { const r = g1.getBoundingClientRect(), f = ftb.getBoundingClientRect(); ftb.scrollLeft += (r.left + r.width / 2) - (f.left + f.width / 2); }
@@ -802,6 +840,20 @@ function show() {
   form('fb', () => draft('fb-out', `Island guide: ${g('fb-kind')}`, `From: ${g('fb-name')}\n\n${g('fb-note')}`));
   form('acc', () => draft('ac-out', 'Dropbox access request', `Name: ${g('ac-name')}\nDropbox email: ${g('ac-email')}\nBranch: ${g('ac-branch')}`));
 }
+document.addEventListener('keydown', e => {
+  if (show.last !== 'johnny' || e.target.closest('input,textarea,select')) return;
+  const n = JB.length;
+  if (e.key === 'ArrowRight' && state.jp < n) { try { speechSynthesis.cancel(); } catch (x) {} state.jp++; show.last = null; show(); }
+  if (e.key === 'ArrowLeft' && state.jp > 0) { try { speechSynthesis.cancel(); } catch (x) {} state.jp--; show.last = null; show(); }
+});
+let jbX = null;
+document.addEventListener('touchstart', e => { if (show.last === 'johnny' && e.target.closest('.jbpage')) jbX = e.touches[0].clientX; }, { passive: true });
+document.addEventListener('touchend', e => {
+  if (jbX === null) return; const dx = e.changedTouches[0].clientX - jbX; jbX = null;
+  if (Math.abs(dx) < 50) return;
+  const n = JB.length; const np = dx < 0 ? Math.min(n, state.jp + 1) : Math.max(0, state.jp - 1);
+  if (np !== state.jp) { try { speechSynthesis.cancel(); } catch (x) {} state.jp = np; show.last = null; show(); }
+});
 addEventListener('hashchange', show);
 show();
 }
