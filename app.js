@@ -164,6 +164,18 @@ home: () => `
     <div class="grid homecards"><div class="card"><h3>Book a week</h3><p>Saturday to Saturday, ${fmt(pd(S.season_first_saturday),{month:'short',day:'numeric'})} to ${fmt(addDays(pd(S.season_first_saturday),7*S.season_weeks),{month:'short',day:'numeric'})}. Whole point ${money(S.rate_whole)}, half ${money(S.rate_half)}, cleaning included.</p><a class="btn" href="#schedule">See open weeks</a></div>
     <div class="card"><h3>Heading up?</h3><p>Ferry, arrival, house rules and closing-up steps, all in one place.</p><a class="btn ghost" href="#visit">Visitor guide</a></div></div>
     <img class="photo homephoto" src="${IMG('boathouse')}" alt="Sunset reflected in the boathouse windows">
+    <div class="sitebetter">
+      <h2>Make this site better</h2>
+      <p>Something missing, wrong or hard to find? Suggest a change. Ideas go to the chair, and approved changes usually appear within a few days.</p>
+      <form id="web">
+        <label>Your name<input id="wb-name" required autocomplete="name"></label>
+        <label>Which page<select id="wb-page">${navPages.map(p => `<option>${p[1]}</option>`).join('')}<option>Something new</option></select></label>
+        <label>Your idea<textarea id="wb-note" rows="4" required></textarea></label>
+        <div class="row"><button class="btn">Email my idea</button></div>
+        ${MAILNOTE}
+      </form>
+      <div id="wb-out"></div>
+    </div>
   </div>
   <aside class="homeside story">
     <div class="telegram" aria-label="The 1935 telegram">
@@ -186,22 +198,6 @@ home: () => `
     <p>A Twicket picture book: <i>Johnny Bear and the Raspberries</i>. Turn the pages, or press Listen to hear it read aloud.</p>
     <p><a href="https://share.gemini.google/45hgEWtiX3ag" target="_blank" rel="noopener">Read the storybook</a></p>
   </aside>
-</div></section>
-<section class="band"><div class="wrap split">
-  <div>
-    <h2>Make this site better</h2>
-    <p>Something missing, wrong or hard to find? Suggest a change. Ideas go to the chair, and approved changes usually appear within a few days.</p>
-  </div>
-  <div>
-    <form id="web">
-      <label>Your name<input id="wb-name" required autocomplete="name"></label>
-      <label>Which page<select id="wb-page">${navPages.map(p => `<option>${p[1]}</option>`).join('')}<option>Something new</option></select></label>
-      <label>Your idea<textarea id="wb-note" rows="4" required></textarea></label>
-      <div class="row"><button class="btn">Email my idea</button></div>
-      ${MAILNOTE}
-    </form>
-    <div id="wb-out"></div>
-  </div>
 </div></section>`,
 
 schedule: () => {
