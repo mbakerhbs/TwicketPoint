@@ -113,7 +113,7 @@ function eventsCalendar() {
 // ---------- Projects ----------
 const PRI = [['High','This season'],['Medium','Next year or two'],['Low','Set aside for now'],['Someday','Someday']];
 // Family tree (data in tree.js).
-const ftName = p => `<span class="pn${p.e ? ' e' : ''}"><b>${esc(p.n || 'Partner')}</b>${p.y ? `<small>${p.d ? '† ' : ''}${esc(p.y)}</small>` : ''}${p.note ? `<i>${esc(p.note)}</i>` : ''}</span>`;
+const ftName = p => `<span class="pn${p.e ? ' e' : ''}"><b>${esc(p.n || 'Partner')}</b>${p.y ? `<small>${p.d ? '† ' : ''}${esc(p.y)}</small>` : ''}${p.r ? `<i>${esc(p.r)}</i>` : ''}${p.note ? `<i>${esc(p.note)}</i>` : ''}</span>`;
 const ftLabel = u => [u.m, u.end === 'div' ? 'divorced' : u.end === 'd' ? 'widowed' : ''].filter(Boolean).join(' · ');
 const ftKids = (u) => u.c.length ? `<ul class="ftk${u.st ? ' step' : ''}">${u.c.map(ftPerson).join('')}</ul>` : '';
 const ftUnion = (u, who) => `<li class="u"><div class="uh">${who ? `<span class="uw">${esc(who)}'s earlier marriage</span>` : ''}<span class="ring">&#9901;</span> ${ftName(u.s)}${ftLabel(u) ? `<em>${esc(ftLabel(u))}</em>` : ''}</div>${ftKids(u)}</li>`;
@@ -181,7 +181,7 @@ home: () => `
     <div class="chips">${D.officers.map(o => `<span class="tag">${esc(o.name)}: ${esc(o.role)}</span>`).join('')}</div>
     <p><a href="#about">Family tree and bylaws</a> · <a href="#projects">Projects</a></p>
     <hr class="sep">
-    <h2>The remarkable and 100% true story of Johnny Bear</h2>
+    <h2>The remarkable and true story of Johnny Bear</h2>
     <a class="jbook" href="https://share.gemini.google/45hgEWtiX3ag" target="_blank" rel="noopener"><img src="img/johnny-bear.jpg?v=1" alt="Storybook cover: a young black bear on a chain beside a raspberry bush, a man in a cap, and the sea behind" loading="lazy"></a>
     <p>A Twicket picture book: <i>Johnny Bear and the Raspberries</i>. Turn the pages, or press Listen to hear it read aloud.</p>
     <p><a href="https://share.gemini.google/45hgEWtiX3ag" target="_blank" rel="noopener">Read the storybook</a></p>
@@ -420,10 +420,10 @@ about: () => `
 ${head('Family and bylaws', 'Five branches, one place, and the rules we keep it by.', 'reflect')}
 <section class="band"><div class="wrap">
   <h2>The family</h2>
-  <div class="row" style="justify-content:space-between;align-items:center"><p style="margin:0">Five branches, one for each of Mitchell and Barbara's children. ${state.famView === 'list' ? 'Each branch names a manager; managers are shaded.' : 'The whole family, back to the famous ancestors.'}</p>${toggle('fv', state.famView, [['list','List'],['tree','Family tree']])}</div>
+  <div class="row" style="justify-content:space-between;align-items:center"><p style="margin:0">Five branches, one for each of Mitchell and Barbara's children. ${state.famView === 'list' ? 'Each branch names a manager; managers are shaded. Laura B, Myles and Steve help run things too.' : 'The whole family, back to the famous ancestors.'}</p>${toggle('fv', state.famView, [['list','List'],['tree','Family tree']])}</div>
   ${state.famView === 'tree' ? familyTree() : `<div class="scroll"><table class="famtable"><thead><tr><th></th>${D.family.branches.map(b => `<th>${b === 'Katharine' ? 'Katharine (Tinka)' : b} branch</th>`).join('')}</tr></thead><tbody>
     <tr><th>G1</th><td colspan="5" class="g1">${esc(D.family.G1)}</td></tr>
-    ${(rows => ['G2','G3','G4','G5'].map(g => `<tr><th>${g}</th>${D.family.branches.map(b => `<td>${(rows[g][b] || []).map(p => `<span class="fam${p.m ? ' mgr' : ''}${p.e ? '' : ' noe'}">${esc(p.n.replace(/ \("(.*)"\)/, ' ($1)'))}${p.d ? ' †' : ''}${p.m ? ' <small>manager</small>' : ''}</span>`).join('')}</td>`).join('')}</tr>`).join(''))(familyRows())}
+    ${(rows => ['G2','G3','G4','G5'].map(g => `<tr><th>${g}</th>${D.family.branches.map(b => `<td>${(rows[g][b] || []).map(p => `<span class="fam${p.m ? ' mgr' : ''}${p.e ? '' : ' noe'}">${esc(p.n.replace(/ \("(.*)"\)/, ' ($1)'))}${p.d ? ' †' : ''}${p.m ? ' <small>manager</small>' : ''}${p.r ? ` <small>${esc(p.r)}</small>` : ''}</span>`).join('')}</td>`).join('')}</tr>`).join(''))(familyRows())}
   </tbody></table></div>
   <p class="note">Mitchell and Barbara's descendants, by branch. Gray names aren't on the family email list yet; send their addresses to Michael Twicket below. Emails stay private, on the family list only.</p>`}
 </div></section>
@@ -511,7 +511,7 @@ michael: () => {
     ['2 weeks before','Asks Joel for the financials.'],
     ['1 week before','Drafts the agenda in the usual format, carrying over anything not clearly settled at the last meeting, with who proposed each new item. Once the chair approves, sends it with the financials and saves it to Dropbox as "Agenda YYYY-M-D".'],
     ['Day before','Reminder with the Zoom link.'],
-    ['Day after','Asks Philip for the notes, files them in Dropbox as "Meeting Notes YYYY-M-D", and updates projects and the calendar from them, with approval.']
+    ['Day after','Sends Steve a draft of the notes from the Zoom transcript, files the approved notes in Dropbox as "Meeting Notes YYYY-M-D", and updates projects and the calendar from them, with approval.']
   ];
   return `
 ${head('How Michael Twicket works', 'Our virtual assistant: what he does, when, and how fast.', 'fog')}

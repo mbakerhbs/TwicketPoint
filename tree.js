@@ -1,5 +1,5 @@
 // Twicket Point family tree, from "Baker-FamilyTree v2.pdf" (2024) plus updates from Malcolm (Dec 2026).
-// P(name, years, opts, ...unions). opts: e = on the email list (shown dark), m = branch manager, x = not a lineal descendant (a spouse's child), d = died (years show span), note = short note.
+// P(name, years, opts, ...unions). opts: e = on the email list (shown dark), m = branch manager, r = other role (shown as a label), x = not a lineal descendant (a spouse's child), d = died (years show span), note = short note.
 // U(spouse, label, opts, ...children). opts: end = 'div' (divorced/separated) or 'd' (ended by death); st = children are the spouse's, from another marriage.
 (function () {
   const P = (n, y, o, ...u) => ({ n, y: y || '', ...(o || {}), u });
@@ -40,7 +40,7 @@
             U(P('Marina', '1973', {}, U(P('', ''), '', {},
                 P('Oleg', '1992', { e: 1 }, U(P('Serafina', '1993'), '', {})))), 'm. 2001', {},
               P('Peter', '2006', { e: 1 }))),
-          P('Steve', '1968', { e: 1 }))),
+          P('Steve', '1968', { e: 1, r: 'secretary' }))),
 
       // Katharine branch
       P('Katharine ("Tinka")', '1938', { e: 1 },
@@ -75,7 +75,7 @@
       // Joel branch
       P('Joel', '1941', { e: 1, m: 1 },
         U(P('Laura', 'c. 1941'), '', { end: 'div' },
-          P('Laura', '1973', { e: 1 }),
+          P('Laura', '1973', { e: 1, r: 'bookkeeper' }),
           P('Katharine', '1975', { e: 1 },
             U(P('Niaz Farooqi', '1969'), '', {}, P('Ali', '2005'), P('Hasbi', '2008')))),
         U(P('Becky', '1950'), 'm. 1986', {},
@@ -85,7 +85,7 @@
       // Geoff branch
       P('Geoff', '1943', { e: 1, m: 1 },
         U(P('Lucy', '1944'), 'm. 1977', {},
-          P('Myles', '1981', { e: 1 },
+          P('Myles', '1981', { e: 1, r: 'co-manager' },
             U(P('Amanda', '1982'), '', {}, P('Seara', '2001'), P('Jason', '2005'), P('Damian', '2006'), P('Mark', '2008'), P('Brielle', '2012'))),
           P('Liz', '', { e: 1 },
             U(P('Justin Loson', '1984'), '', {}, P('Jade', '2014'), P('Jordyn', '2016'), P('Jeanna', '2021'))))),
