@@ -503,7 +503,8 @@ michael: () => {
     ['Monday before each arrival','Asks Nell again if a point person or email is missing','Nell'],
     ['Thursday before each arrival','Welcome email: arrival and departure times, ferry, directions, padlock code, Wi-Fi, house rules, services','Point person, Nell copied'],
     ['Friday of each stay','Departure reminder with the cleaning checklist','Point person, Nell copied'],
-    ['Two weeks before each meeting, and monthly in summer','Sends Geoff the project list to update','Geoff']
+    ['Two weeks before each meeting, and monthly in summer','Sends Geoff the project list to update','Geoff'],
+    ['Day after each meeting','Drafts the notes from the Zoom transcript for Steve, our secretary, to edit; follows up after 72 hours; then sends Steve\'s version to Malcolm to approve','Steve; Malcolm']
   ];
   const countdown = [
     ['When a meeting is set','Calendar invitation to the meeting invitees.'],
@@ -511,7 +512,7 @@ michael: () => {
     ['2 weeks before','Asks Joel for the financials.'],
     ['1 week before','Drafts the agenda in the usual format, carrying over anything not clearly settled at the last meeting, with who proposed each new item. Once the chair approves, sends it with the financials and saves it to Dropbox as "Agenda YYYY-M-D".'],
     ['Day before','Reminder with the Zoom link.'],
-    ['Day after','Sends Steve a draft of the notes from the Zoom transcript, files the approved notes in Dropbox as "Meeting Notes YYYY-M-D", and updates projects and the calendar from them, with approval.']
+    ['Day after','Sends Steve, our secretary, a draft of the notes from the Zoom transcript, files the approved notes in Dropbox as "Meeting Notes YYYY-M-D", and updates projects and the calendar from them, with approval.']
   ];
   return `
 ${head('How Michael Twicket works', 'Our virtual assistant: what he does, when, and how fast.', 'fog')}
