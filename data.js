@@ -142,9 +142,6 @@ window.TP = {
 
   // Files in the family Dropbox. link = a Dropbox link set to "only people with access".
   files: [
-    {"group": "Agendas", "name": "Agenda 2026-12-20 final rev2.docx", "link": ""},
-    {"group": "Agendas", "name": "Agenda 2026-12-20 final rev.docx", "link": ""},
-    {"group": "Agendas", "name": "Agenda 2026-12-20 final.docx", "link": ""},
     {"group": "Agendas", "name": "Agenda 2026-12-20.docx", "link": ""},
     {"group": "Agendas", "name": "Agenda 2026-8-2.docx", "link": ""},
     {"group": "Agendas", "name": "Agenda 2026-3-14.docx", "link": ""},
@@ -162,6 +159,7 @@ window.TP = {
     {"group": "Agendas", "name": "Agenda 2022-11-19.docx", "link": ""},
     {"group": "Agendas", "name": "Agenda 2022-9-17 v2.docx", "link": ""},
     {"group": "Agendas", "name": "Agenda 2022-9-17.docx", "link": ""},
+    {"group": "Meeting notes", "name": "Meeting Notes 2026-12-20 (preliminary).docx", "link": ""},
     {"group": "Meeting notes", "name": "Meeting Notes 2026-8-2.docx", "link": ""},
     {"group": "Meeting notes", "name": "Meeting Notes 2026-3-14.docx", "link": ""},
     {"group": "Meeting notes", "name": "Meeting Notes 2025-12-14.docx", "link": ""},
