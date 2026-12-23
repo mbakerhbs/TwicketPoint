@@ -537,7 +537,7 @@ michael: () => {
     ['1 week before','Drafts the agenda in the usual format, carrying over anything not clearly settled at the last meeting, with who proposed each new item. Once the chair approves, sends it with the financials and saves it to Dropbox as "Agenda YYYY-M-D".'],
     ['Day before','Reminder with the Zoom link, and a note to Malcolm to record the meeting on Zoom.'],
     ['Meeting day','Reminds Malcolm in the morning to record the meeting (to the cloud, with a transcript).'],
-    ['Day after','Asks Malcolm for the Zoom transcript if it hasn\'t arrived. Sends Steve, our secretary, a draft of the notes from the transcript, files the approved notes in Dropbox as "Meeting Notes YYYY-M-D", and updates projects and the calendar from them, with approval.']
+    ['Day after','Asks Malcolm for the Zoom transcript if it has not arrived. Sends Steve, our secretary, a draft of the notes from the transcript, files the approved notes in Dropbox as "Meeting Notes YYYY-M-D", and updates projects and the calendar from them, with approval.']
   ];
   return `
 ${head('How Michael Twicket works', 'Our virtual assistant: what he does, when, and how fast.', 'fog')}
