@@ -528,15 +528,16 @@ michael: () => {
     ['Thursday before each arrival','Welcome email: arrival and departure times, ferry, directions, padlock code, Wi-Fi, house rules, services','Point person, Nell copied'],
     ['Friday of each stay','Departure reminder with the cleaning checklist','Point person, Nell copied'],
     ['Two weeks before each meeting, and monthly in summer','Sends Geoff the project list to update','Geoff'],
-    ['Day after each meeting','Drafts the notes from the Zoom transcript for Steve, our secretary, to edit; follows up after 72 hours; then sends Steve\'s version to Malcolm to approve','Steve; Malcolm']
+    ['Day after each meeting','Asks Malcolm for the Zoom transcript, drafts the notes from it for Steve, our secretary, to edit; follows up after 72 hours; then sends Steve\'s version to Malcolm to approve','Steve; Malcolm']
   ];
   const countdown = [
     ['When a meeting is set','Calendar invitation to the meeting invitees.'],
     ['3 weeks before','Asks all five managers for agenda items. Anyone else can send items too.'],
     ['2 weeks before','Asks Joel for the financials.'],
     ['1 week before','Drafts the agenda in the usual format, carrying over anything not clearly settled at the last meeting, with who proposed each new item. Once the chair approves, sends it with the financials and saves it to Dropbox as "Agenda YYYY-M-D".'],
-    ['Day before','Reminder with the Zoom link.'],
-    ['Day after','Sends Steve, our secretary, a draft of the notes from the Zoom transcript, files the approved notes in Dropbox as "Meeting Notes YYYY-M-D", and updates projects and the calendar from them, with approval.']
+    ['Day before','Reminder with the Zoom link, and a note to Malcolm to record the meeting on Zoom.'],
+    ['Meeting day','Reminds Malcolm in the morning to record the meeting (to the cloud, with a transcript).'],
+    ['Day after','Asks Malcolm for the Zoom transcript if it hasn\'t arrived. Sends Steve, our secretary, a draft of the notes from the transcript, files the approved notes in Dropbox as "Meeting Notes YYYY-M-D", and updates projects and the calendar from them, with approval.']
   ];
   return `
 ${head('How Michael Twicket works', 'Our virtual assistant: what he does, when, and how fast.', 'fog')}
