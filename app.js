@@ -254,8 +254,8 @@ ${head(`Summer schedule`, 'Saturday to Saturday. Book the whole point or one hal
       <div class="card"><div class="big">${money(S.rate_whole)}</div><p>Whole point, per week</p></div>
       <div class="card"><div class="big">${money(S.rate_half)}</div><p>Half: ${units.t}, or ${units.g}</p></div>
     </div>
-    <p class="note">Rates include cleaning. Bills go out ${fmt(pd(S.bills_sent),{month:'long',day:'numeric'})}; payment is due ${fmt(pd(S.fees_due),{month:'long',day:'numeric'})}, to Joel. Arrive after ${S.arrival}, leave by ${S.departure}.</p>
-    <p class="note">Need Joel's mailing address and Venmo for payments? Email <a href="mailto:${S.contact_email}">${S.contact_email}</a> from an address on the family list, and Michael Twicket will send them to you.${HOW}</p>
+    <p class="note">Rates include cleaning. Bills go out ${fmt(pd(S.bills_sent),{month:'long',day:'numeric'})}; payment is due ${fmt(pd(S.fees_due),{month:'long',day:'numeric'})}, to Laura B, our bookkeeper. Arrive after ${S.arrival}, leave by ${S.departure}.</p>
+    <p class="note">Need the mailing address, Venmo or PayPal for payments? Email <a href="mailto:${S.contact_email}">${S.contact_email}</a> from an address on the family list, and Michael Twicket will send them to you.${HOW}</p>
   </div>
   <div>
     <h2>How weeks are assigned</h2>
@@ -289,7 +289,6 @@ ${head('Calendar', 'Meetings, bills, deadlines and the season.', 'rays')}
   <p class="note">Dates marked "to confirm" are set at the meeting before.</p>
   <h3 style="margin-top:28px">For managers: what's due when</h3>
   <div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>What</th><th>Who</th></tr></thead><tbody>${upcoming.filter(e => e.who).map(e => `<tr><td>${fmt(pd(e.date),{month:'short',day:'numeric',year:'numeric'})}</td><td>${esc(e.title)}${e.time ? ` <small class="note">${esc(e.time)}</small>` : ''}</td><td>${esc(e.who)}</td></tr>`).join('')}</tbody></table></div>
-  <p class="note">The treasurer's dates (taxes, K-1s) will be added once Joel and Laura send them.</p>
 </div></section>
 <section class="band alt"><div class="wrap split">
   <div>
@@ -390,7 +389,7 @@ ${head('Visitor guide', `Arrive after ${S.arrival}, leave by ${S.departure}. Lea
   <div class="grid">
     <div class="card"><h3>What you can use</h3><p>The float, the moorings, the Boathouse and the catboat Swallow (after a checkout with Geoff).</p></div>
     <div class="card"><h3>Good manners</h3><p>Check in with whoever has the point that week, leave the Boathouse as you found it, and don't leave boats on the ocean-facing side of the float.</p></div>
-    <div class="card"><h3>Questions</h3><p>Waterfront and boats: Geoff. Bills: Joel. Anything else: <a href="mailto:${S.contact_email}">${S.contact_email}</a>.${HOW}</p></div>
+    <div class="card"><h3>Questions</h3><p>Waterfront and boats: Geoff. Bills: Laura B (bookkeeper) and Joel. Anything else: <a href="mailto:${S.contact_email}">${S.contact_email}</a>.${HOW}</p></div>
   </div>
 </div></section>`,
 
@@ -438,7 +437,7 @@ ${head('Contacts', 'Who to call on the island, and who looks after what.', 'fog'
 <section class="band alt"><div class="wrap">
   <h2>In the family</h2>
   <div class="grid">${D.officers.map(o => `<div class="card"><h3>${esc(o.name)}</h3><p>${esc(o.role)}</p><p class="note">${esc(o.branch === 'Katharine' ? 'Katharine (Tinka)' : o.branch)} branch</p></div>`).join('')}</div>
-  <p>Need Nell's email for scheduling, or Joel's mailing address and Venmo for payments? Email <a href="mailto:${S.contact_email}">${S.contact_email}</a> from an address on the family list, and Michael Twicket will send them to you. Anything else: the same address.${HOW}</p>
+  <p>Need Nell's email for scheduling, or the mailing address, Venmo or PayPal for payments? Email <a href="mailto:${S.contact_email}">${S.contact_email}</a> from an address on the family list, and Michael Twicket will send them to you. Anything else: the same address.${HOW}</p>
 </div></section>`,
 
 about: () => `
@@ -520,10 +519,10 @@ michael: () => {
     ['January 15, then every two weeks to Labor Day','Sends Nell the current schedule to confirm or correct, and asks for any missing point person','Nell'],
     ['March 1','Open weeks offered to outside renters, through Nell','Nell'],
     ['April 1 and September 1','Reminders to plan the float launch and haul-out with Pete Gasperini','Geoff, Malcolm'],
-    ['April 15','Usage and waterfront bills, due May 1, Joel copied','Each household; satellite households'],
-    ['Joel\'s date','Branch assessment bills, Joel copied','Branch payers'],
+    ['May 15','Usage and waterfront bills, due June 1, Laura B and Joel copied','Each household; satellite households'],
+    ['A few weeks before May 1 and November 1','Branch assessment bills for the property taxes, Laura B and Joel copied','Branch payers'],
     ['May 1 and September 1','Draft opening and closing emails to the caretaker and plumber for Philip to edit and approve','Philip'],
-    ['From May 1, every two weeks','Asks Joel which payments have arrived; reminds anyone unpaid on May 1 and May 15','Joel; payers'],
+    ['From June 1, every two weeks','Asks Laura B which payments have arrived; reminds anyone unpaid on June 1 and June 15','Laura B; payers'],
     ['June 15','Checks every Island guide listing and proposes changes','Malcolm'],
     ['Monday before each arrival','Asks Nell again if a point person or email is missing','Nell'],
     ['Thursday before each arrival','Welcome email: arrival and departure times, ferry, directions, padlock code, Wi-Fi, house rules, services','Point person, Nell copied'],
@@ -561,7 +560,7 @@ ${head('How Michael Twicket works', 'Our virtual assistant: what he does, when, 
     <div class="card"><h3>Project updates</h3><p>Michael passes them to Geoff, who keeps the list. <a href="#projects">Projects</a></p></div>
     <div class="card"><h3>File requests</h3><p>Ask for any listed file; once the chair approves, Michael emails it to you. <a href="#access">Files</a></p></div>
     <div class="card"><h3>Website ideas and corrections</h3><p>Forms on the home page and the Island guide, or just email.</p></div>
-    <div class="card"><h3>"I've paid"</h3><p>Michael marks it; Joel confirms when the money arrives.</p></div>
+    <div class="card"><h3>"I've paid"</h3><p>Michael marks it; Laura B, the bookkeeper, confirms when the money arrives.</p></div>
   </div>
   <p class="note">Every form on this site opens an email in your own mail app, so you keep a copy of what you sent.</p>
 </div></section>
@@ -593,7 +592,7 @@ ${head('How Michael Twicket works', 'Our virtual assistant: what he does, when, 
   <div class="scroll"><table class="stack"><thead><tr><th>When</th><th>What Michael does</th><th>Who hears from him</th></tr></thead><tbody>
     ${duty.map(([w, t, who]) => `<tr><td><b>${w}</b></td><td>${t}</td><td>${who}</td></tr>`).join('')}
   </tbody></table></div>
-  <p class="note">Weeks booked after April 15 are billed when confirmed, due in two weeks. If two branches want the same week, Michael first suggests sharing; a tie-break order is proposed but not yet approved.</p>
+  <p class="note">Weeks booked after May 15 are billed when confirmed, due in two weeks. If two branches want the same week, Michael first suggests sharing; a tie-break order is proposed but not yet approved.</p>
 </div></section>
 <section class="band alt"><div class="wrap split">
   <div>
